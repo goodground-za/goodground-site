@@ -35,7 +35,7 @@ import {
   type OfferKey,
   type PlanKey,
 } from "@/lib/enquiryShared";
-import { allowAutoReply, checkAbuse, countLinks, releaseMessage } from "@/lib/abuse";
+import { allowAutoReply, checkAbuse, countLinks, looksLikeSpam, releaseMessage } from "@/lib/abuse";
 import { firstOfNextMonth, gateFreeCheck, longDate, releaseFreeCheck, type CheckGate } from "@/lib/freeCheck";
 import { getOfferSpots } from "@/lib/liveCounters";
 import { sendMail } from "@/lib/mailer";
@@ -220,6 +220,8 @@ export async function POST(request: Request) {
   if (get("website").trim() || tooFast) return silent();
   // Links: a real enquiry carries one at most (their own site). Several, or a link in the name, is spam.
   if (countLinks(get("message")) >= 3 || countLinks(get("fullName")) > 0 || countLinks(get("businessName")) > 0) return silent();
+  // Shortened links and text in scripts our visitors do not use (the spam seen so far is Cyrillic with a goo.su link).
+  if (looksLikeSpam([get("message"), get("fullName"), get("businessName"), get("mainService"), get("town")])) return silent();
 
   const forwarded = request.headers.get("x-forwarded-for") ?? "";
   const ip = request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() || forwarded.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";

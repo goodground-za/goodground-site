@@ -108,3 +108,24 @@ export async function allowAutoReply(input: { ip: string; email: string }): Prom
 
 /** Links in a message. Real enquiries carry one at most (their own website); spam carries several. */
 export const countLinks = (text: string) => (text.match(/https?:\/\/|www\.|\[url[=\]]|<a\s/gi) ?? []).length;
+
+/** Link shorteners hide where a link goes. An honest enquiry pastes the real address. */
+const SHORTENERS = [
+  "goo.su", "bit.ly", "tinyurl.com", "t.co", "cutt.ly", "is.gd", "rebrand.ly", "shorturl.at", "clck.ru", "vk.cc",
+  "ow.ly", "buff.ly", "tiny.cc", "rb.gy", "t.ly", "s.id", "v.gd", "u.to", "qr.ae", "lnkd.in", "soo.gd", "x.co",
+];
+const SHORT_LINK = new RegExp(`(?:https?://|www\\.|\\b)(?:${SHORTENERS.map((s) => s.replace(/\./g, "\\.")).join("|")})/`, "i");
+
+/** Scripts this studio's visitors do not write in (it serves South Africa in English and Afrikaans). */
+const FOREIGN_SCRIPT = /[\p{Script=Cyrillic}\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Arabic}\p{Script=Thai}\p{Script=Hebrew}]/gu;
+
+/**
+ * Cheap content checks that need no storage. True means: answer like a success and send nothing.
+ * `fields` are the free-text values the visitor typed (name, message, business).
+ */
+export function looksLikeSpam(fields: string[]): boolean {
+  const text = fields.join("\n");
+  if (SHORT_LINK.test(text)) return true;
+  if ((text.match(FOREIGN_SCRIPT) ?? []).length >= 4) return true;
+  return false;
+}
