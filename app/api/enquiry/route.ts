@@ -35,6 +35,7 @@ import {
   type OfferKey,
   type PlanKey,
 } from "@/lib/enquiryShared";
+import { allowAutoReply, checkAbuse, countLinks, releaseMessage } from "@/lib/abuse";
 import { firstOfNextMonth, gateFreeCheck, longDate, releaseFreeCheck, type CheckGate } from "@/lib/freeCheck";
 import { getOfferSpots } from "@/lib/liveCounters";
 import { sendMail } from "@/lib/mailer";
@@ -81,6 +82,8 @@ const MAX_BODY_BYTES = 24 * 1024;
 const RATE = { windowMs: 10 * 60 * 1000, max: 8 };
 const WINDOW = 10 * 60 * 1000;
 const MIN_FILL_MS = 3000;
+/** A form left open for longer than this is stale; a stamp older than this is not from this page load. */
+const MAX_FORM_AGE_MS = 3 * 24 * 60 * 60 * 1000;
 
 type Hit = { count: number; first: number };
 const hits = new Map<string, Hit>();
@@ -145,6 +148,10 @@ export async function POST(request: Request) {
   const bad = (status: number, kind: FormKind = "start-project") =>
     wantsJson ? json({ ok: false, message: FAILURE }, status) : NextResponse.redirect(new URL(`/thanks?form=${kind}&status=failed`, request.url), 303);
 
+  // Emergency stop: set FORMS_PAUSED=1 in the environment and redeploy to refuse every submission.
+  if (process.env.FORMS_PAUSED === "1") return bad(503);
+  // A browser always sends Origin or Sec-Fetch-Site on a form post. A bare script usually sends neither.
+  if (!origin && !fetchSite) return bad(403);
   if (origin && new URL(origin).host !== selfHost) return bad(403);
   if (fetchSite && fetchSite !== "same-origin" && fetchSite !== "none") return bad(403);
   if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) return bad(413);
@@ -199,13 +206,23 @@ export async function POST(request: Request) {
     return res;
   };
 
-  // Spam rules: answered like a success, nothing sent.
+  // Timing proof. The page script stamps the moment the form loaded; a post that carries no stamp
+  // (a bot posting the plain HTML form), or a stamp from the future or from days ago, did not come
+  // from a person using the page. Refused as a failure, so a real visitor whose script did not run
+  // is told to email instead of believing the message went.
   const loadedAt = Number(get("loadedAt"));
-  const tooFast = Number.isFinite(loadedAt) && loadedAt > 0 && now - loadedAt < MIN_FILL_MS;
-  if (get("website").trim() || tooFast) return done({ copy: false, name: get("fullName"), email: get("email"), result: kind === "ai-check" ? "booked" : undefined });
+  const stamped = Number.isFinite(loadedAt) && loadedAt > 0 && loadedAt <= now + 60_000 && now - loadedAt <= MAX_FORM_AGE_MS;
+  if (!stamped) return bad(400, kind);
+
+  // Spam rules: answered like a success, nothing sent. Never an error a bot can learn from.
+  const tooFast = now - loadedAt < MIN_FILL_MS;
+  const silent = () => done({ copy: false, name: get("fullName"), email: get("email"), result: kind === "ai-check" ? "booked" : undefined });
+  if (get("website").trim() || tooFast) return silent();
+  // Links: a real enquiry carries one at most (their own site). Several, or a link in the name, is spam.
+  if (countLinks(get("message")) >= 3 || countLinks(get("fullName")) > 0 || countLinks(get("businessName")) > 0) return silent();
 
   const forwarded = request.headers.get("x-forwarded-for") ?? "";
-  const ip = forwarded.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
+  const ip = request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() || forwarded.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
   if (rateLimited(ip, now)) return bad(429, kind);
 
   // Validation.
@@ -310,6 +327,16 @@ export async function POST(request: Request) {
     });
   }
 
+  // Flood control across every instance (Redis): per visitor, per email, repeated text, and an hourly ceiling.
+  // A repeated message is answered like a success with nothing sent; the rest are refused.
+  // Only the free-text message is compared for repeats: the picked options and the business name are the same for honest repeats.
+  const abuse = await checkAbuse({ ip, email, message });
+  if (!abuse.ok) {
+    console.warn("[enquiry] blocked:", abuse.reason, kind);
+    if (abuse.reason === "duplicate") return silent();
+    return wantsJson ? json({ ok: false, message: FAILURE }, 429) : bad(429, kind);
+  }
+
   // Free-check guardrails. The site never runs a scan; this only decides how the request is handled.
   let gate: CheckGate | null = null;
   if (kind === "ai-check") gate = await gateFreeCheck({ business, town, website: websiteUrl });
@@ -404,6 +431,7 @@ export async function POST(request: Request) {
   const sent = await sendMail({ subject, replyTo: email, text: lines.join("\n") }).catch(() => ({ ok: false as const, reason: "threw" as const }));
   if (!sent.ok) {
     await releaseFreeCheck(gate).catch(() => false);
+    await releaseMessage(abuse.release);
     return wantsJson ? json({ ok: false, message: FAILURE }, 502) : bad(502, kind);
   }
 
@@ -419,7 +447,7 @@ export async function POST(request: Request) {
   // Auto-reply. Best effort; never an error for the visitor.
   let copy = false;
   const emailKey = email.toLowerCase();
-  if (!duplicateWait && !recentReply.has(emailKey)) {
+  if (!duplicateWait && !recentReply.has(emailKey) && (await allowAutoReply({ ip, email }))) {
     recentReply.set(emailKey, now);
     try {
       const reply = buildAutoReply({
