@@ -42,6 +42,7 @@
 - [New Business Offer](https://www.goodground.co.za/website-launch): First month of Local Start free for new businesses, with this month's availability.
 - [Process](https://www.goodground.co.za/process): How a project runs step by step: what we do, what we need from you, how long it takes and when you pay.
 - [Projects](https://www.goodground.co.za/work): Case studies, each ending in numbers measured on the live site, with instructions to check them.
+  - [Renovation Solutions](https://www.goodground.co.za/work/renovation-solutions): Client website for a Brackenfell renovation contractor, with photo galleries for five real projects, before and after sliders, area pages and a quote form. Lighthouse 100 for accessibility, best practices and SEO.
   - [B3TTER](https://www.goodground.co.za/work/b3tter-bottle): Concept product page for an insulated bottle brand. Lighthouse 100 for accessibility and best practices.
   - [Point Break Surf Academy](https://www.goodground.co.za/work/point-break-surf): Concept booking site for a fictional surf school, with a price calculator that runs in the browser and no backend.
   - [GoodGround](https://www.goodground.co.za/work/goodground-site): This site, built and audited the same way we build for clients.
@@ -63,5 +64,5 @@
 
 - GoodGround was founded in 2026 and is based in George, Garden Route, Western Cape, South Africa.
 - Contact: hello@goodground.co.za
-- The projects on /work are concept builds and the studio's own site, and each one says so. There are no client testimonials or client case studies yet.
+- The projects on /work are one client website (Renovation Solutions), concept builds and the studio's own site, and each one says which it is. There are no client testimonials yet.
 - Package prices are starting prices; every project gets one fixed price in a quote before work begins.

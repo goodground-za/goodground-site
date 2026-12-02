@@ -20,6 +20,13 @@ export type WorkProject = {
 };
 
 const COPY: Record<string, { title: string; summary: string; short: string; result: string }> = {
+  "renovation-solutions": {
+    title: "Renovation Solutions",
+    summary:
+      "A website for a Brackenfell renovation contractor, built around five real jobs: photo galleries with a lightbox, before and after sliders, area pages, a quote form, and call and WhatsApp buttons.",
+    short: "A contractor’s site built around five real jobs, with photo galleries, before and after sliders and a quote form.",
+    result: "100 Accessibility, Best Practices and SEO · 1.1 s LCP",
+  },
   "b3tter-bottle": {
     title: "B3TTER",
     summary:

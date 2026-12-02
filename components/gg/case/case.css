@@ -177,6 +177,18 @@
   display: none;
 }
 
+/* A case study with a portrait hero swaps it in on phones (the card is 4:5
+   there, so the wide image would otherwise be cropped to a strip). */
+@media (max-width: 767px) {
+  .cs-media__poster:has(.cs-media__img--m) .cs-media__img:not(.cs-media__img--m) {
+    display: none;
+  }
+
+  .cs-media__poster:has(.cs-media__img--m) .cs-media__img--m {
+    display: block;
+  }
+}
+
 .cs-media__video {
   position: absolute;
   inset: 0;

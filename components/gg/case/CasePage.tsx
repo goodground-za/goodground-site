@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
-import { caseStudies, type CaseStudy } from "@/content/caseStudies";
+import { caseStudies, caseStudyKindLabel, type CaseStudy } from "@/content/caseStudies";
 import { site } from "@/content/site";
 
 import { ButtonLink } from "../Button";
@@ -176,6 +176,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
 
             <CaseVideo
               poster={poster}
+              mobilePoster={study.heroImageMobile}
               videoSrc={study.video?.src}
               liveUrl={study.liveUrl}
               label={study.video ? "Full walkthrough · recorded end to end, no cuts" : `${study.client} · live site screenshot`}
@@ -363,7 +364,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
                 <span className="gg-kicker">NEXT CASE STUDY</span>
                 <span className="cs-nextcard__title">{next.client}</span>
                 <span className="cs-nextcard__meta hm-hide-phone">
-                  {next.kind === "studio" ? "Our own site" : "Concept build"}  ·  {next.tags.join(" · ")}
+                  {caseStudyKindLabel(next.kind)}  ·  {next.tags.join(" · ")}
                 </span>
               </span>
               <ArrowChip size={64} className="cs-nextcard__chip" />

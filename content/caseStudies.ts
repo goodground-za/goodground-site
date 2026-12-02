@@ -110,6 +110,9 @@ export type CaseStudy = {
    * `image` on the page itself — `image` above still supplies the /work
    * card and is the fallback OG image. */
   heroImage?: GalleryImage;
+  /** Optional portrait version of `heroImage`, shown instead of it below 768px,
+   * where the hero card is 4:5 and a wide image would be cropped to a strip. */
+  heroImageMobile?: GalleryImage;
   /** Right-hand meta column under the title, one line each. */
   service?: string;
   details?: string;
@@ -134,6 +137,147 @@ export type CaseStudy = {
 };
 
 export const caseStudies: CaseStudy[] = [
+  /**
+   * Renovation Solutions: the first real client build (kind: "client"). Facts
+   * come from the client project's own build-status.md and the live site, not
+   * from memory. Only the project pages are shown in screenshots and mockups:
+   * other pages still carry illustrative stand-in photos and must not be shown
+   * as the client's work. Results are build-quality measurements; the site
+   * went live on 2026-11-27 and there is no traffic or enquiry data to quote.
+   */
+  {
+    slug: "renovation-solutions",
+    kind: "client",
+    client: "Renovation Solutions",
+    title: "A renovation contractor’s website, built around their real jobs",
+    metaTitle: "Renovation Solutions: a contractor’s website",
+    metaDescription:
+      "A website for a Brackenfell renovation contractor: five real projects with photo galleries, before and after sliders, area pages and a quote form.",
+    standfirst:
+      "Renovation Solutions is a turnkey renovation and building contractor in Brackenfell, Cape Town. We built their website around finished jobs: five real projects photographed from the first day on site to handover, area pages for the places they serve, and a short quote form.",
+    summary:
+      "A website for a Brackenfell renovation contractor, built around five real jobs: photo galleries with a lightbox, before and after sliders, area pages, a quote form, and call and WhatsApp buttons.",
+    tags: ["Design", "Development", "SEO", "Performance"],
+    year: "2026",
+    datePublished: "2026-12-02",
+    liveUrl: "https://renovationsolutions.co.za/",
+    image: "/images/case-renovation-solutions-hero.webp",
+    imageAlt:
+      "The Renovation Solutions website shown on a laptop, a tablet and a phone, each open on a before and after photo of a renovated Brackenfell house",
+    heroImage: {
+      src: "/images/case-renovation-solutions-hero-wide.webp",
+      alt: "The Renovation Solutions website shown on a laptop, a tablet and a phone, each open on a before and after photo of a renovated Brackenfell house",
+      width: 2400,
+      height: 1360,
+    },
+    heroImageMobile: {
+      src: "/images/case-renovation-solutions-hero-mobile.webp",
+      alt: "The Renovation Solutions website shown on a laptop above a tablet and a phone, each open on a before and after photo of a renovated Brackenfell house",
+      width: 1000,
+      height: 1250,
+    },
+    service: "Design, Front-End Development & Local SEO",
+    details:
+      "Hand-written HTML, CSS and JavaScript, with GSAP for motion. Built to static pages and hosted on Cloudflare Pages.",
+    briefText: [
+      "Renovation Solutions is a turnkey renovation contractor based in Brackenfell. They work across the northern and southern suburbs, the Winelands, the Helderberg and the Swartland, for homeowners planning a kitchen, a bathroom, an extension or a whole-house renovation. Most of those homeowners are comparing a few contractors and want proof before they pick up the phone.",
+      "So the site has one job: turn that comparison into a quote request. It leads with the finished work, and it keeps the next step close: a sticky Call and Get a quote bar on phones, a WhatsApp button, and a short quote form.",
+    ],
+    snapshot: [
+      { label: "Client", value: "Renovation Solutions, Brackenfell, Cape Town" },
+      { label: "Industry", value: "Home renovation and building" },
+      { label: "Services", value: "Design, front-end build, photo preparation, local SEO, quote form" },
+      {
+        label: "Build",
+        value: "Hand-written HTML, CSS and JavaScript with GSAP for motion. Static pages on Cloudflare Pages.",
+      },
+    ],
+    challenge: [
+      "A renovation contractor sells something a customer cannot see until it is done, and the best proof they have is the job itself. Most contractor sites bury that proof: a few cropped photos, no sense of what was actually done, and a contact form that asks for everything up front.",
+      "The client had a large set of phone photos taken on site, from the first day to handover. Some showed house numbers, number plates and other people’s signs. The site had to show the work honestly, stay fast on a phone with dozens of photos on a page, and protect the privacy of the homeowners and neighbours in the shots.",
+    ],
+    solutionIntro: [
+      "We built the site around that photo record: a page for every project, a lightbox for every photo, and a page for every area the client serves. Here is how each part works.",
+    ],
+    solution: [
+      {
+        heading: "Every project, from the first day on site to handover",
+        body: [
+          "Each project page shows its photos in the order the job happened: before, the build, then the finished rooms. The five galleries run from 20 to 67 photos. Tap any photo and it opens large in a lightbox you can move through with arrows, the keyboard or a swipe.",
+          "Every photo is converted to responsive WebP in several sizes, and everything below the first screen loads as you scroll, so a 67-photo page still opens quickly on a phone. House numbers, number plates and other contractors’ signs were blurred or painted out on the web copies. The originals are never uploaded.",
+        ],
+        image: "/images/case-renovation-solutions-lightbox.webp",
+        imageAlt:
+          "The lightbox open on a Renovation Solutions project page, showing photo 1 of 67 with a caption describing the house before the renovation",
+        imageDimensions: { width: 1440, height: 900 },
+      },
+      {
+        heading: "Before and after, side by side",
+        body: [
+          "Where the client had a matching before and after photo, the project page gets a slider you can drag or move with the arrow keys. Projects without a matching pair simply don’t show one, rather than faking it.",
+          "Beside it sit the basics a homeowner looks for: the area, the type of work and the year, written plainly instead of in a block of marketing copy.",
+        ],
+        image: "/images/case-renovation-solutions-slider.webp",
+        imageAlt:
+          "A project page on a laptop: a before and after slider of a Brackenfell house next to the project title, area and a button to see all the photos",
+        imageDimensions: { width: 1440, height: 900 },
+      },
+      {
+        heading: "Find the right job, or the right area",
+        body: [
+          "The projects page filters by service and by area, and the filters only appear once there is enough work to filter. Five area pages (Northern Suburbs, Southern Suburbs, Winelands, Helderberg and Swartland) give each region its own page, written for that area, so someone searching for a renovation in their town has a page to land on.",
+          "Google Search Console is set up with the sitemap submitted, and a Google Business Profile pack, with a description, services, post ideas and photos, is prepared for the client to publish from their own account.",
+        ],
+        image: "/images/case-renovation-solutions-filters.webp",
+        imageAlt:
+          "The Renovation Solutions projects page: the headline Renovation Projects, a count of completed projects, and filter buttons for kitchens, bathrooms, extensions, whole-home, roofing and outdoor with an area menu",
+        imageDimensions: { width: 1440, height: 900 },
+      },
+      {
+        heading: "A quote request that works on a phone",
+        body: [
+          "Most people will meet the site on a phone, so the quote form is short: name, phone, email, suburb, what needs doing and a few lines about the job. It posts to a small server function that checks the details, quietly drops spam without asking visitors to prove they are human, and emails the client with the customer set as the reply-to address.",
+          "Next to the form are a Call button and WhatsApp, and the client also has a digital business card page they can save to their phone and share with a QR code.",
+        ],
+        image: "/images/case-renovation-solutions-mobile.webp",
+        imageAlt:
+          "The Renovation Solutions quote page on a 390px-wide phone: the headline Get a quote, a line about a free site visit and the start of the form",
+        imageDimensions: { width: 780, height: 1688 },
+        imageFit: "phone",
+      },
+    ],
+    results: [
+      {
+        value: "100",
+        label: "Lighthouse Accessibility",
+        verify:
+          "Run Lighthouse in mobile mode in Chrome DevTools on the home page, the projects page or any project page of renovationsolutions.co.za.",
+      },
+      {
+        value: "100",
+        label: "Lighthouse Best Practices",
+        verify: "Same audit, same run.",
+      },
+      {
+        value: "100",
+        label: "Lighthouse SEO",
+        verify: "Same audit, same run.",
+      },
+      {
+        value: "1.1 s",
+        label: "Largest Contentful Paint, heaviest page",
+        verify:
+          "Record a performance trace of /projects/sandsteen-street/ (67 photos) in Chrome DevTools at 390px wide, with Slow 4G and a 4× CPU slowdown.",
+      },
+      {
+        value: "5",
+        label: "Real projects with photo galleries",
+        verify: "Open /projects/ on the live site. Each project page states its photo total.",
+      },
+    ],
+    resultsCaveat:
+      "These are build-quality measurements, not business outcomes. The site went live on 27 November 2026, and we are not quoting traffic, enquiry or ranking figures because there is nothing meaningful to report yet. The project pages are the client’s own work and photos. Elsewhere on the site some photography is still illustrative while the client supplies more of their own, and some wording is still being confirmed with them. Every figure above can be checked in your own browser.",
+  },
   {
     slug: "b3tter-bottle",
     kind: "concept",
