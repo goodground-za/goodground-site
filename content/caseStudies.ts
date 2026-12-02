@@ -163,16 +163,16 @@ export const caseStudies: CaseStudy[] = [
     liveUrl: "https://renovationsolutions.co.za/",
     image: "/images/case-renovation-solutions-hero.webp",
     imageAlt:
-      "The Renovation Solutions website shown on a laptop, a tablet and a phone, each open on a before and after photo of a renovated Brackenfell house",
+      "The Renovation Solutions website shown on a laptop, a tablet and a phone, each open on a before and after photo of a renovated Bellville house",
     heroImage: {
       src: "/images/case-renovation-solutions-hero-wide.webp",
-      alt: "The Renovation Solutions website shown on a laptop, a tablet and a phone, each open on a before and after photo of a renovated Brackenfell house",
+      alt: "The Renovation Solutions website shown on a laptop, a tablet and a phone, each open on a before and after photo of a renovated Bellville house",
       width: 2400,
       height: 1360,
     },
     heroImageMobile: {
       src: "/images/case-renovation-solutions-hero-mobile.webp",
-      alt: "The Renovation Solutions website shown on a laptop above a tablet and a phone, each open on a before and after photo of a renovated Brackenfell house",
+      alt: "The Renovation Solutions website shown on a laptop above a tablet and a phone, each open on a before and after photo of a renovated Bellville house",
       width: 1000,
       height: 1250,
     },
@@ -219,7 +219,7 @@ export const caseStudies: CaseStudy[] = [
         ],
         image: "/images/case-renovation-solutions-slider.webp",
         imageAlt:
-          "A project page on a laptop: a before and after slider of a Brackenfell house next to the project title, area and a button to see all the photos",
+          "A project page on a laptop: a before and after slider of a Bellville house next to the project title, area and a button to see all the photos",
         imageDimensions: { width: 1440, height: 900 },
       },
       {
