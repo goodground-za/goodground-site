@@ -19,7 +19,24 @@ const projectOf = (slug: string) => {
   return project;
 };
 
+/**
+ * The featured card shows the client site's own home page hero (a live-site
+ * screenshot), not the case-study mockup. That hero photo is an illustrative
+ * stand-in on the client's site, so it must never be captioned as one of their
+ * projects here.
+ */
+const FEATURED_IMAGE = {
+  src: "/images/case-renovation-solutions-home-hero.webp",
+  alt: "The home page of the Renovation Solutions website: the headline Renovations & Construction over a photograph of a suburban house, with a Book a site visit button",
+};
+
 const PROJECTS = [
+  {
+    slug: "b3tter-bottle",
+    name: "B3TTER",
+    desktop: "Concept build  ·  Design · Development · Accessibility",
+    phone: "Concept build",
+  },
   {
     slug: "point-break-surf",
     name: "Point Break Surf Academy",
@@ -68,12 +85,12 @@ export function WorkShowcase() {
         />
 
         <div className="hm-feature-wrap" data-reveal="group">
-          <LinkedCard href="/work/b3tter-bottle" className="hm-proj hm-feature">
+          <LinkedCard href="/work/renovation-solutions" className="hm-proj hm-feature">
             <FeaturedParallax>
               <span className="hm-feature__img">
                 <Image
-                  src={projectOf("b3tter-bottle").image}
-                  alt={projectOf("b3tter-bottle").imageAlt}
+                  src={FEATURED_IMAGE.src}
+                  alt={FEATURED_IMAGE.alt}
                   fill
                   sizes="(min-width: 1200px) 560px, (min-width: 768px) 50vw, 100vw"
                   priority={false}
@@ -85,17 +102,17 @@ export function WorkShowcase() {
                 <Tag tone="coral">
                   <Resp long="LATEST PROJECT" short="LATEST" />
                 </Tag>
-                <Tag tone="on-dark">CONCEPT BUILD</Tag>
+                <Tag tone="on-dark">CLIENT WORK</Tag>
               </div>
-              <SplitHeading as="h3" className="hm-feature__name" text="B3TTER" />
+              <SplitHeading as="h3" className="hm-feature__name" text="RENOVATION SOLUTIONS" />
               <p className="hm-feature__desc hm-fu" style={{ "--gg-i": 1 } as CSSProperties}>
                 <Resp
-                  long="A complete product website for an insulated bottle, designed to look expensive, work for every visitor, and still load fast with dozens of high-resolution photos on the page."
-                  short="A product website for an insulated bottle that looks expensive and still loads fast with dozens of high-res photos."
+                  long="A website for a Brackenfell renovation contractor, built around five real jobs: photo galleries with a lightbox, before and after sliders, area pages and a quote form."
+                  short="A contractor’s website built around five real jobs, with photo galleries and a quote form."
                 />
               </p>
               <ul className="hm-feature__ticks hm-fu" style={{ "--gg-i": 2 } as CSSProperties}>
-                {["Design", "Development", "Accessibility"].map((t) => (
+                {["Design", "Development", "SEO"].map((t) => (
                   <li key={t}>
                     <Icon name="check" size={14} stroke={2.4} />
                     {t}
