@@ -57,7 +57,7 @@ const FAQ: [string, string][] = [
 
 export default function PricingPage() {
   return (
-    <Shell tone="soil" here={path} close={<Close title="Not sure which?" action={{ label: "Help me pick", href: "/start-project" }} />}>
+    <Shell tone="soil" here={path} close={<Close title="Not sure which?" action={{ label: "Help me pick", href: "/start-project?plan=local-help" }} />}>
       <BreadcrumbSchema trail={[{ name: "Plans", path }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <FAQSchema items={FAQ.map(([question, answer]) => ({ question, answer }))} id="pricing-faq" />
@@ -98,7 +98,7 @@ export default function PricingPage() {
           </h2>
           <div>
             <p className="lead">On the Start plan, with a business mailbox free for 12 months. Two new businesses a month.</p>
-            <Btn href="/start-project?plan=local-start&ref=new-business" tone="blue">
+            <Btn href="/start-project?offer=new-business&ref=pricing-monthly" tone="blue">
               Claim the offer
             </Btn>
           </div>

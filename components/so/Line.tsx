@@ -11,7 +11,9 @@ import { useEffect, useRef } from "react";
  *
  *   start  begin here, on side data-x ("l", "r", or a number of design units)
  *   to     cross to side data-x at this height
- *   box    frame this element, then carry on down the same side
+ *   box    frame this element, then carry on down the same side. With
+ *          data-gate (0 to 1) only that much of the frame is painted, and the
+ *          line waits there: the start form uses it as its progress bar
  *   loop   circle this element, leaving from its right
  *   path   draw data-d (design units, relative to this element)
  *   end    stop here
@@ -43,6 +45,7 @@ export function Line() {
     let frame = 0;
     let last = 0;
     let lead = 0;
+    let gate: { el: HTMLElement; i: number } | null = null;
 
     const build = () => {
       const box = page.getBoundingClientRect();
@@ -69,6 +72,7 @@ export function Line() {
       const routes: string[] = [];
       // A frame with no line leading to it is drawn as soon as its top is in view.
       const early: Record<number, number> = {};
+      gate = null;
       let x = 0;
       let y = 0;
       let d = "";
@@ -122,6 +126,19 @@ export function Line() {
           const s = other < mine ? -1 : 1;
           const r = Number(c.el.dataset.r ?? (phone ? 30 : 70)) * u;
           const cw = s < 0 ? 1 : 0;
+          if (c.el.dataset.gate) {
+            pen(mine, b);
+            early[routes.length] = t;
+            gate = { el: c.el, i: routes.length };
+            go(mine, t + r);
+            arc(r, 1 - cw, mine + s * r, t);
+            go(other - s * r, t);
+            arc(r, 1 - cw, other, t + r);
+            go(other, b - r);
+            arc(r, 1 - cw, other - s * r, b);
+            go(mine, b);
+            return pen(mine, b - 1);
+          }
           if (d && Math.abs(x - mine) < 2) go(mine, b);
           else {
             pen(mine, b);
@@ -244,6 +261,12 @@ export function Line() {
           p.setAttribute("stroke", stroke.startsWith("url") && !strip ? "#efe8de" : stroke);
           p.setAttribute("stroke-width", String(w));
           p.setAttribute("stroke-linejoin", "round");
+          if (gate?.i === i) {
+            // The part still to paint.
+            const faint = p.cloneNode() as SVGPathElement;
+            faint.setAttribute("opacity", "0.4");
+            p.before(faint);
+          }
           p.style.strokeDasharray = `${len + 1} ${len + 1}`;
           copies.push(p);
         });
@@ -252,13 +275,20 @@ export function Line() {
       });
       man.style.display = pieces.length ? "" : "none";
       aim();
-      if (still()) cur = total;
+      if (still()) cur = target;
       else cur = Math.min(cur, total);
       paint();
       wake();
     };
 
     const aim = () => {
+      follow();
+      const p = gate && pieces[gate.i];
+      const open = Number(gate?.el.dataset.gate);
+      if (p && open < 1) target = Math.min(target, p.from + p.len * open);
+    };
+
+    const follow = () => {
       if (still()) return void (target = total);
       const r = page.getBoundingClientRect();
       const vh = window.innerHeight;
@@ -303,6 +333,10 @@ export function Line() {
       frame = cur === target ? 0 : requestAnimationFrame(tick);
     };
     const wake = () => {
+      if (still()) {
+        cur = target;
+        return paint();
+      }
       if (!frame && cur !== target) {
         last = 0;
         frame = requestAnimationFrame(tick);
@@ -323,11 +357,13 @@ export function Line() {
     ro.observe(page);
     document.fonts?.ready.then(rebuild);
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("so-step", onScroll);
     reduce.addEventListener("change", rebuild);
     return () => {
       ro.disconnect();
       window.clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("so-step", onScroll);
       reduce.removeEventListener("change", rebuild);
       if (frame) cancelAnimationFrame(frame);
     };

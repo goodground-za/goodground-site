@@ -219,7 +219,7 @@ export function Plots({ as: H = "h2" }: { as?: "h1" | "h2" }) {
         ))}
       </ul>
       <p className="so-plots__foot">
-        <Link href="/start-project" className="so-link">
+        <Link href="/start-project?intent=quote&service=new-website" className="so-link">
           Need something custom? Ask for a fixed quote
         </Link>
       </p>

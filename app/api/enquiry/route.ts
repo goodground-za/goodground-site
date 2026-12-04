@@ -430,7 +430,7 @@ export async function POST(request: Request) {
   // Nothing counts until the team has the email. A failed or thrown send gives
   // back whatever the gate claimed, so the visitor's retry is a first request
   // (never "we've re-sent your report" for a report nobody asked us to send).
-  const sent = await sendMail({ subject, replyTo: email, text: lines.join("\n") }).catch(() => ({ ok: false as const, reason: "threw" as const }));
+  const sent = await sendMail({ subject: process.env.VERCEL_ENV === "preview" ? `[STAGING] ${subject}` : subject, replyTo: email, text: lines.join("\n") }).catch(() => ({ ok: false as const, reason: "threw" as const }));
   if (!sent.ok) {
     await releaseFreeCheck(gate).catch(() => false);
     await releaseMessage(abuse.release);

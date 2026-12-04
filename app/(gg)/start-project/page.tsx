@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
-import { StartForm } from "@/components/so/StartForm";
-import { Close, Ln, Sec, Shell } from "@/components/so/ui";
+import { StartJourney } from "@/components/so/StartJourney";
+import { Close, Shell } from "@/components/so/ui";
 import { site } from "@/content/site";
+import { typedOfferSpots } from "@/lib/liveCounters";
 import { pageSocialMeta } from "@/lib/metadata";
 
 const title = { absolute: "Start Your Website | GoodGround Website Development" };
-const description = "Start your website with GoodGround. Four quick answers and we reply within 1 to 2 business days with a clear price and a start date.";
+const description = "Start your website with GoodGround. Four quick steps, and we reply within 1 to 2 business days with your next step.";
 const path = "/start-project";
 
 export const metadata: Metadata = {
@@ -27,28 +28,14 @@ const schema = {
 };
 
 export default function StartPage() {
+  // The typed count, so the page stays static. The live one replaces it after load.
+  const { left, total, taken, month, nextMonth, soldOut } = typedOfferSpots();
+  const spots = { left, total, taken, month, nextMonth, soldOut };
   return (
     <Shell tone="canola" close={<Close />}>
       <BreadcrumbSchema trail={[{ name: "Start your website", path }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <StartForm />
-      <Sec tone="blue" className="l so-next">
-        <Ln x="l" at={180} on="d" />
-        <ol>
-          <li>
-            <h2>1. We reply</h2>
-            <p className="lead">Within 1 to 2 business days.</p>
-          </li>
-          <li>
-            <h2>2. We talk</h2>
-            <p className="lead">One short call about your business.</p>
-          </li>
-          <li>
-            <h2>3. You decide</h2>
-            <p className="lead">You get a clear price and a start date.</p>
-          </li>
-        </ol>
-      </Sec>
+      <StartJourney spots={spots} />
     </Shell>
   );
 }
