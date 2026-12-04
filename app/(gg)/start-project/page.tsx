@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
 import { StartForm } from "@/components/so/StartForm";
@@ -32,9 +31,7 @@ export default function StartPage() {
     <Shell tone="canola" close={<Close />}>
       <BreadcrumbSchema trail={[{ name: "Start your website", path }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Suspense>
-        <StartForm />
-      </Suspense>
+      <StartForm />
       <Sec tone="blue" className="l so-next">
         <Ln x="l" at={180} on="d" />
         <ol>

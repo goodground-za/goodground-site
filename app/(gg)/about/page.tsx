@@ -78,8 +78,9 @@ export default function AboutPage() {
           ))}
         </ol>
         <Ln t="start" x="r" at={960} on="d" />
+        <Ln t="start" x="l" at={0} on="m" />
       </section>
-      <Sec tone="blue" className="so-why">
+      <Sec tone="blue" className="l so-why">
         <p className="say">
           <Lines text="Too many websites look good and do nothing./We started GoodGround to fix that." />
         </p>
@@ -88,7 +89,7 @@ export default function AboutPage() {
             <h2>We are based in George, on the Garden Route.</h2>
             <p className="lead">GoodGround was founded in 2026 by a web developer with more than 10 years in UX/UI, website and graphic design.</p>
           </div>
-          <div className="face" data-ln="box" data-x="r">
+          <div className="face" data-ln="box" data-x="r" data-mx="l">
             <p className="lead">
               Founder photo
               <br />

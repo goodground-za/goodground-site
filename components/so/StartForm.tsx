@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { site } from "@/content/site";
@@ -22,10 +21,9 @@ type State = "idle" | "sending" | "failed" | "sent";
 
 /** The start page: heading, form inside the line's frame, and its three outcomes. */
 export function StartForm() {
-  const params = useSearchParams();
-  const asked = (params.get("plan") ?? "").replace("local-", "");
+  const [asked, setAsked] = useState({ plan: "", ref: "" });
   const [plan, setPlan] = useState<string | null>(null);
-  const chosen = plan ?? (PLANS.some((p) => p.key === asked) ? asked : "unsure");
+  const chosen = plan ?? (PLANS.some((p) => p.key === asked.plan) ? asked.plan : "unsure");
   const [state, setState] = useState<State>("idle");
   const [wrong, setWrong] = useState<Partial<Record<Field, string>>>({});
   const loadedAt = useRef(0);
@@ -33,6 +31,10 @@ export function StartForm() {
 
   useEffect(() => {
     loadedAt.current = Date.now();
+    // Read after load, not with useSearchParams, so the form is in the static HTML.
+    const q = new URLSearchParams(window.location.search);
+    const frame = requestAnimationFrame(() => setAsked({ plan: (q.get("plan") ?? "").replace("local-", ""), ref: q.get("ref") ?? "" }));
+    return () => cancelAnimationFrame(frame);
   }, []);
   useEffect(() => {
     if (state === "sent") result.current?.focus();
@@ -56,7 +58,7 @@ export function StartForm() {
       const res = await fetch("/api/start", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, loadedAt: loadedAt.current, ref: params.get("ref") ?? "" }),
+        body: JSON.stringify({ ...data, loadedAt: loadedAt.current, ref: asked.ref }),
       });
       setState(res.ok ? "sent" : "failed");
     } catch {

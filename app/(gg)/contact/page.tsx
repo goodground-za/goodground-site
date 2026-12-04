@@ -64,12 +64,15 @@ export default function ContactPage() {
           <strong>WhatsApp us</strong>
           <span>Opens a chat.</span>
         </a>
-        <Ln x="r" on="d" />
+        <Ln x="r" />
         <a href={`mailto:${site.email}`}>
-          <strong>{site.email}</strong>
+          <strong>
+            {site.email.split("@")[0]}@<wbr />
+            {site.email.split("@")[1]}
+          </strong>
           <span>Opens your email.</span>
         </a>
-        <Ln x="l" on="d" />
+        <Ln x="l" />
         <Link href="/start-project">
           <strong>Start my website</strong>
           <span>A short form. It takes about a minute.</span>

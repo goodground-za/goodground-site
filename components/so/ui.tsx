@@ -122,18 +122,16 @@ export function Close({
   action = { label: "Start my website", href: "/start-project" },
   extra,
   top,
-  side = "r",
   end = true,
 }: {
   title?: string;
   action?: { label: string; href: string };
   extra?: ReactNode;
   top?: ReactNode;
-  side?: "l" | "r";
   end?: boolean;
 }) {
   return (
-    <section className={`so-close soil ${title ? "" : "bare"} ${side}`} aria-label={title ? undefined : "More"}>
+    <section className={`so-close soil ${title || top ? "" : "bare"} ${title && end ? "l" : ""}`} aria-label={title ? undefined : "More"}>
       <div className="in">
         {top}
         {end ? (

@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     template: "%s | GoodGround",
   },
   description:
-    "GoodGround is a website development studio building custom, fast business websites across South Africa. Pay a 50% deposit and the rest on completion, or split it over 12 monthly instalments.",
+    "AI-assisted web design, start to finish. One South African team plans, builds, launches and looks after your website. Monthly plans from R950.",
   // No site-wide canonical: every indexable page sets its own (Home in
   // app/page.tsx), and a root "/" leaked onto the noindex pages and 404s as
   // a canonical pointing at the homepage.

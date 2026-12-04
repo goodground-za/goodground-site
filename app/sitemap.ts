@@ -16,7 +16,17 @@ const buildTime = new Date();
  * if git isn't available (e.g. a shallow checkout with no history for that
  * path) so the sitemap never breaks over this.
  */
+const seen = new Map<string, Date>();
 function lastModifiedFor(relativeFile: string): Date {
+  // Many routes share one content file: ask git once per file, not once per route.
+  const known = seen.get(relativeFile);
+  if (known) return known;
+  const date = gitDate(relativeFile);
+  seen.set(relativeFile, date);
+  return date;
+}
+
+function gitDate(relativeFile: string): Date {
   try {
     // Quoted: the route-group folders are named `(gg)`, and an unquoted
     // parenthesis is a shell syntax error, which silently fell back to build time.

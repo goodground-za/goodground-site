@@ -60,7 +60,7 @@ export default function InsightsPage() {
         <h1>Straight answers.</h1>
         <div className="lead-story">
           <div>
-            <h2>{first.title}</h2>
+            <h2>{first.title.split(" (")[0]}</h2>
             <p className="lead">Real 2026 prices for DIY builders, freelancers, agencies and us. {first.minutes} min read.</p>
             <Btn href={`/insights/${first.slug}`}>Read the article</Btn>
           </div>

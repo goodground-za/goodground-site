@@ -30,7 +30,10 @@ const STORIES: Record<string, Story> = {
         <p className="n">56 MB</p>
         <p>of photos to start with.</p>
         <Ln x="r" />
-        <p className="n small">1.5 MB</p>
+        <p className="n small">
+          <i className="bit" aria-hidden="true" />
+          1.5 MB
+        </p>
         <p>on the finished page.</p>
       </div>
     ),
@@ -125,17 +128,18 @@ export function Case({ slug, live, schema }: { slug: string; live?: string; sche
       </Sec>
 
       <Sec tone={s.tones[1]} className="so-case-a">
-        <Ln t="start" x="r" at={10} on="m" />
+        <Ln t="start" x="l" at={10} on="m" />
         <Photo src={s.a.pic.src} w={s.a.pic.w} h={s.a.pic.h} alt={s.a.pic.alt} width={780} rot={-3} />
         <div>
           <h2>{s.a.title}</h2>
-          <Ln x="l" />
+          <Ln x="l" on="d" />
           <p className="lead">{s.a.text}</p>
         </div>
       </Sec>
 
       <Sec tone={s.tones[2]} className="so-case-n">
         {s.num}
+        <Ln x="l" on="m" />
       </Sec>
 
       <Sec tone={s.tones[3]} className="so-case-b">
@@ -173,6 +177,7 @@ function Renovation({ live, schema }: { live?: string; schema: ReactNode }) {
       </Sec>
       <Sec tone="ink" className="so-reno-drag">
         <Ln t="start" x={720} at={10} on="d" />
+        <Ln t="start" x={195} at={10} on="m" />
         <div className="so-split">
           <h2 className="h64">
             <Lines text="Drag the old/house away." />
@@ -180,9 +185,9 @@ function Renovation({ live, schema }: { live?: string; schema: ReactNode }) {
           <p className="lead">Sliders show each job before and after.</p>
         </div>
         <BeforeAfter />
+        <Ln x="l" on="m" />
       </Sec>
       <Sec tone="blue" className="so-reno-jobs">
-        <Ln t="start" x="r" at={10} on="m" />
         <Photo src="/so/reno-projects.webp" w={1440} h={900} width={820} rot={-2} alt="The projects page" className="bare one" />
         <div className="one-t">
           <h2>
@@ -190,7 +195,6 @@ function Renovation({ live, schema }: { live?: string; schema: ReactNode }) {
           </h2>
           <p className="lead">Each gallery holds 20 to 67 photos, from the first day on site to handover.</p>
         </div>
-        <Ln x="l" on="m" />
         <Ln x={130} at={780} on="d" />
         <Photo src="/so/reno-mobile.webp" w={700} h={1515} width={318} rot={4} alt="The quote form on a phone" className="bare two" />
         <div className="two-t">
@@ -201,14 +205,15 @@ function Renovation({ live, schema }: { live?: string; schema: ReactNode }) {
         </div>
       </Sec>
       <Sec tone="crop" className="so-reno-score">
-        <div className="ring" data-ln="loop">
+        <div className="score" data-ln="loop">
           <strong>100</strong>
         </div>
+        <Ln x="l" on="m" />
         <div>
           <h2>out of 100 for accessibility, best practices and SEO.</h2>
           <p>Scored by Google Lighthouse. The site went live on 27 November 2026, so it is too early to quote enquiry numbers.</p>
         </div>
-        <Ln x="r" />
+        <Ln x="r" on="d" />
       </Sec>
     </Shell>
   );

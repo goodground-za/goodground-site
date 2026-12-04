@@ -32,6 +32,9 @@ export default function HomePage() {
           top={
             <div className="so-home-plots" id="plans">
               <Plots />
+              <Ln t="start" x="r" />
+              <div className="rest" />
+              <Ln t="end" />
             </div>
           }
         />
@@ -78,7 +81,7 @@ export default function HomePage() {
         </ol>
       </Sec>
 
-      <Sec tone="canola" className="l">
+      <Sec tone="canola" className="l so-look">
         <h2 className="h100 so-look-title">
           <Lines text="Have a look/around." />
         </h2>

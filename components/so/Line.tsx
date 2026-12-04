@@ -62,11 +62,13 @@ export function Line() {
         .filter((el) => el.getClientRects().length > 0)
         .map((el) => {
           const r = el.getBoundingClientRect();
-          return { t: el.dataset.ln!, x: el.dataset.x ?? "r", y: Math.round(r.top - box.top), el, r };
+          return { t: el.dataset.ln!, x: (phone && el.dataset.mx) || (el.dataset.x ?? "r"), y: Math.round(r.top - box.top), el, r };
         });
 
       // --- route ------------------------------------------------------------
       const routes: string[] = [];
+      // A frame with no line leading to it is drawn as soon as its top is in view.
+      const early: Record<number, number> = {};
       let x = 0;
       let y = 0;
       let d = "";
@@ -85,7 +87,10 @@ export function Line() {
           const s = c.r.width / Number(c.el.dataset.w);
           const ox = c.r.left - box.left;
           const strokes = c.el.dataset.d!.split("|");
-          strokes.forEach((stroke) => {
+          strokes.forEach((stroke, k) => {
+            // Already drawing on this side: run down to where the shape begins.
+            const from = stroke.match(/-?[\d.]+/g)!.map(Number);
+            if (k === 0 && d && Math.abs(ox + from[0] * s - x) < 3) go(x, c.y + from[1] * s);
             cut();
             let odd = 0;
             let lx = 0;
@@ -118,7 +123,10 @@ export function Line() {
           const r = Number(c.el.dataset.r ?? (phone ? 30 : 70)) * u;
           const cw = s < 0 ? 1 : 0;
           if (d && Math.abs(x - mine) < 2) go(mine, b);
-          else pen(mine, b);
+          else {
+            pen(mine, b);
+            early[routes.length] = t;
+          }
           go(other - s * r, b);
           if (r) arc(r, cw, other, b - r);
           go(other, t + r);
@@ -189,11 +197,10 @@ export function Line() {
 
       svg.replaceChildren();
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-      svg.style.height = `${H}px`;
       const defs = svg.appendChild(document.createElementNS(NS, "defs"));
       const pw = 40 * (phone ? 0.42 : 1) * u;
       const gap = right - left;
-      defs.innerHTML = `<pattern id="so-paint" patternUnits="userSpaceOnUse" x="${left - pw / 2}" y="0" width="${gap}" height="${pw * 17.8}"><image href="/so/paint.webp" width="${pw}" height="${pw * 17.8}" preserveAspectRatio="none"/></pattern>`;
+      defs.innerHTML = `<pattern id="so-paint" patternUnits="userSpaceOnUse" x="${left - pw / 2}" y="0" width="${gap}" height="${pw * 16.6}"><image href="/so/paint.webp" y="${-pw * 0.6}" width="${pw}" height="${pw * 17.8}" preserveAspectRatio="none"/></pattern>`;
       const group = (id: string, rects: [number, number][]) => {
         if (!rects.length) return null;
         defs.insertAdjacentHTML("beforeend", `<clipPath id="so-${id}">${rects.map(([a, b]) => `<rect x="0" y="${a}" width="${W}" height="${b - a}"/>`).join("")}</clipPath>`);
@@ -210,20 +217,23 @@ export function Line() {
       total = 0;
       marks = [];
       let top = -Infinity;
-      pieces = routes.map((route) => {
+      pieces = routes.map((route, i) => {
         const probe = document.createElementNS(NS, "path");
         probe.setAttribute("d", route);
         const len = probe.getTotalLength();
         const from = total;
         let lo = Infinity;
         let hi = -Infinity;
+        // The painted texture is a vertical strip on each side: anything else on soil is plain paint.
+        let strip = true;
         const steps = Math.max(2, Math.ceil(len / 50));
-        for (let i = 0; i <= steps; i++) {
-          const p = probe.getPointAtLength((len * i) / steps);
-          top = Math.max(top, p.y);
+        for (let k = 0; k <= steps; k++) {
+          const p = probe.getPointAtLength((len * k) / steps);
+          top = Math.max(top, early[i] ?? p.y);
+          if (Math.abs(p.x - left) > 2 && Math.abs(p.x - right) > 2 && zones.paint.some(([a, b]) => p.y > a && p.y < b)) strip = false;
           lo = Math.min(lo, p.y);
           hi = Math.max(hi, p.y);
-          marks.push({ l: from + (len * i) / steps, y: top });
+          marks.push({ l: from + (len * k) / steps, y: top });
         }
         const copies: SVGPathElement[] = [];
         groups.forEach(({ g, rects, stroke, w }) => {
@@ -231,7 +241,7 @@ export function Line() {
           const p = g.appendChild(document.createElementNS(NS, "path"));
           p.setAttribute("d", route);
           p.setAttribute("fill", "none");
-          p.setAttribute("stroke", stroke);
+          p.setAttribute("stroke", stroke.startsWith("url") && !strip ? "#efe8de" : stroke);
           p.setAttribute("stroke-width", String(w));
           p.setAttribute("stroke-linejoin", "round");
           p.style.strokeDasharray = `${len + 1} ${len + 1}`;
