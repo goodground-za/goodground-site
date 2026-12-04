@@ -1,27 +1,14 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
-import { CountUp } from "@/components/gg/CountUp";
-import { GgShell } from "@/components/gg/GgShell";
-import { GradientCta } from "@/components/gg/GradientCta";
-import { PAGE_TRACKS } from "@/content/funnel";
-import { Icon, type IconName } from "@/components/gg/Icon";
-import { SectionHeader } from "@/components/gg/SectionHeader";
-import { SplitHeading } from "@/components/gg/SplitHeading";
-import { Tag } from "@/components/gg/Tag";
-import { workCounts, workProjects } from "@/components/gg/work/data";
-import { WorkListing } from "@/components/gg/work/WorkListing";
+import { Btn, Card, Close, Lines, Ln, Sec, Shell, type Tone } from "@/components/so/ui";
 import { site } from "@/content/site";
 import { pageSocialMeta } from "@/lib/metadata";
-import "@/components/gg/work/work.css";
 
-const title = { absolute: "Our Projects | GoodGround Website Development" };
-const description =
-  "Case studies from GoodGround, a website studio in South Africa. Every project ends in numbers measured on the live site, with instructions to check them.";
+const title = { absolute: "Our Work | GoodGround Website Development" };
+const description = "Websites built by GoodGround, a web design agency in South Africa. Every one opens in your browser, so you can click around.";
 const path = "/work";
 
-// Filtered views (?type=…&service=…) canonicalise to /work (see alternates).
 export const metadata: Metadata = {
   title,
   description,
@@ -29,130 +16,61 @@ export const metadata: Metadata = {
   ...pageSocialMeta({ title, description, path }),
 };
 
-const MEASURE: { n: string; icon: IconName; title: string; body: string; short: string }[] = [
-  { n: "01", icon: "code", title: "Built", body: "Every site is custom-coded, then deployed to a public URL you can open.", short: "Custom-coded and deployed to a public URL." },
-  {
-    n: "02",
-    icon: "chart",
-    title: "Measured on the live URL",
-    body: "Lighthouse, page weight, third-party requests and console errors, taken from the live site.",
-    short: "Lighthouse, page weight, requests and errors.",
-  },
-  {
-    n: "03",
-    icon: "eye",
-    title: "Checkable by you",
-    body: "Each figure comes with instructions to verify it in your own browser in under a minute.",
-    short: "Instructions to verify each figure in your browser.",
-  },
+const WORK: { tone: Tone; slug: string; src: string; name: string; kind: string; w: number; x: number; y: number; rot: number; side: "l" | "r" | null; at: number }[] = [
+  { tone: "canola", slug: "renovation-solutions", src: "/so/renovation.webp", name: "Renovation Solutions", kind: "Client build", w: 1060, x: 79, y: 410, rot: -3.2, side: null, at: 0 },
+  { tone: "crop", slug: "point-break-surf", src: "/so/point-break.webp", name: "Point Break Surf Academy", kind: "Concept build", w: 820, x: 526, y: 100, rot: 2.8, side: "l", at: 370 },
+  { tone: "blue", slug: "b3tter-bottle", src: "/so/b3tter.webp", name: "B3TTER", kind: "Concept build", w: 780, x: 103, y: 30, rot: -2.9, side: "r", at: 320 },
+  { tone: "canola", slug: "sunbird-early-learners", src: "/so/sunbird.webp", name: "Sunbird Early Learners", kind: "Concept build", w: 900, x: 407, y: 38, rot: 2.3, side: "l", at: 360 },
 ];
 
-/**
- * /work: every project the same size, in the order content/caseStudies.ts lists
- * them (no featured card), then how the numbers are measured. The
- * no-fabrication rule still governs it: a project only appears once it is
- * live, concept builds say so, and the only numbers quoted are checkable.
- */
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "GoodGround projects",
+  numberOfItems: WORK.length,
+  itemListElement: WORK.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${site.url}/work/${p.slug}`, name: p.name })),
+};
+
 export default function WorkPage() {
-  const summary: { value: number; suffix?: string; label: string; short?: string }[] = [
-    { value: workCounts.total, label: "case studies", short: "case studies" },
-    { value: workCounts.concept, label: "concept builds", short: "concept" },
-    { value: workCounts.studio, label: "our own site", short: "own site" },
-    ...(workCounts.client ? [{ value: workCounts.client, label: "client projects", short: "client" }] : []),
-    { value: 100, suffix: "%", label: "numbers you can check" },
-  ];
-
-  const listSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "GoodGround case studies",
-    numberOfItems: workProjects.length,
-    itemListElement: workProjects.map((p, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      url: `${site.url}/work/${p.slug}`,
-      name: p.title,
-    })),
-  };
-
   return (
-    <GgShell crumbs={[{ label: "OUR PROJECTS" }]}>
-      <BreadcrumbSchema trail={[{ name: "Projects", path: "/work" }]} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listSchema) }} />
-
-      <div className="wk-page">
-        <section className="hm-section hm-section--canvas wk-hero" aria-labelledby="wk-title">
-          <div className="gg-wrap wk-hero__grid">
-            <div className="wk-hero__copy" data-reveal="header">
-              <Tag tone="coral" data-part="tag">
-                OUR PROJECTS
-              </Tag>
-              <SplitHeading as="h1" id="wk-title" className="gg-display-l wk-h1" text={"BUILT,\nTHEN MEASURED."} />
-              <p className="gg-lead wk-hero__lead" data-part="sub">
-                <span className="gg-resp-long">
-                  Every case study here ends in numbers taken from the live site, each with instructions for checking it yourself. Where a project was a concept build rather than client work, it says so at the top.
-                </span>
-                <span className="gg-resp-short">
-                  Every case study ends in numbers taken from the live site, with instructions for checking them yourself. Concept builds are labelled as concept builds.
-                </span>
-              </p>
+    <Shell
+      tone="canola"
+      here={path}
+      close={
+        <Close
+          end={false}
+          top={
+            <div className="so-open" data-ln="box" data-x="l" data-r="0">
+              <h2 className="h110">
+                <Lines text="This plot/is open." />
+              </h2>
+              <Btn href="/start-project">Start my website</Btn>
             </div>
-            <dl className="wk-summary" data-reveal="stagger" style={{ "--gg-stagger-step": "70ms" } as CSSProperties}>
-              {summary.map((row, i) => (
-                <div key={row.label} className={i === summary.length - 1 ? "wk-summary__row wk-summary__row--last" : "wk-summary__row"}>
-                  <dd>
-                    <CountUp to={row.value} suffix={row.suffix} delay={i * 100} />
-                  </dd>
-                  <dt>
-                    <span className="gg-resp-long">{row.label}</span>
-                    <span className="gg-resp-short">{row.short ?? row.label}</span>
-                  </dt>
-                </div>
-              ))}
-            </dl>
+          }
+        />
+      }
+    >
+      <BreadcrumbSchema trail={[{ name: "Work", path }]} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      {WORK.map((p, i) => (
+        <Sec tone={p.tone} className={`so-work w${i}`} key={p.slug}>
+          {i === 0 ? (
+            <>
+              <div className="so-work-top">
+                <h1>Our work.</h1>
+                <p className="lead">Every one opens in your browser. Have a click.</p>
+              </div>
+              <Ln t="start" x={1000} at={700} on="d" />
+              <Ln x="r" at={700} on="d" />
+              <Ln t="start" x="l" at={480} on="m" />
+            </>
+          ) : null}
+          <div className="so-cards">
+            <Card href={`/work/${p.slug}`} src={p.src} name={p.name} kind={p.kind} w={p.w} x={p.x} y={p.y} rot={p.rot} priority={i === 0} sizes="(min-width: 760px) 74vw, 90vw" />
           </div>
-        </section>
-
-        <WorkListing projects={workProjects} />
-
-        <section className="hm-section hm-section--surface" aria-labelledby="wk-measure-title">
-          <div className="gg-wrap hm-stack">
-            <SectionHeader
-              id="wk-measure-title"
-              layout="split"
-              tag="HOW WE MEASURE"
-              tagTone="plum"
-              heading={"No vanity metrics.\nOnly numbers you can check."}
-              headingClass="gg-h2 hm-h2"
-              sub="If a project has no customers yet, we say so and report build quality instead of inventing results."
-              subClassName="hm-hide-phone"
-            />
-            <div className="wk-measure" data-reveal="stagger" style={{ "--gg-stagger-step": "120ms" } as CSSProperties}>
-              {MEASURE.map((card) => (
-                <article key={card.n} className="wk-m">
-                  <div className="wk-m__top">
-                    <span className="wk-m__icon" aria-hidden="true">
-                      <Icon name={card.icon} size={24} stroke={2} />
-                    </span>
-                    <span className="wk-m__n" aria-hidden="true">
-                      {card.n}
-                    </span>
-                  </div>
-                  <div className="wk-m__text">
-                    <h3>{card.title}</h3>
-                    <p>
-                      <span className="gg-resp-long">{card.body}</span>
-                      <span className="gg-resp-short">{card.short}</span>
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <GradientCta variant="home" split size="m" track={PAGE_TRACKS.work} refSource="work" />
-    </GgShell>
+          {p.side ? <Ln x={p.side} at={p.at} on="d" /> : null}
+        </Sec>
+      ))}
+    </Shell>
   );
 }

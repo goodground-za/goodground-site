@@ -1,94 +1,99 @@
 import type { Metadata } from "next";
-import { HomeSchema, ServicesSchema } from "@/components/Schema";
-import { GgMotion } from "@/components/gg/motion/GgMotion";
-import { GradientCta } from "@/components/gg/GradientCta";
-import { PAGE_TRACKS } from "@/content/funnel";
-import { HomeFaq } from "@/components/gg/home/HomeFaq";
-import { Industries } from "@/components/gg/home/Industries";
-import { MonthlyOffer } from "@/components/gg/home/MonthlyOffer";
-import { PayYourWay } from "@/components/gg/home/PayYourWay";
-import { ProcessStepper } from "@/components/gg/home/ProcessStepper";
-import { ServicesBento } from "@/components/gg/home/ServicesBento";
-import { StoryReasons } from "@/components/gg/home/StoryReasons";
-import { TrustBar } from "@/components/gg/home/TrustBar";
-import { WhyBento } from "@/components/gg/home/WhyBento";
-import { WorkShowcase } from "@/components/gg/home/WorkShowcase";
-import { SiteFooter } from "@/components/gg/SiteFooter";
-import { Hero } from "@/components/home2026/Hero";
-import { HomeChrome } from "@/components/home2026/HomeChrome";
-import { services } from "@/content/services";
-import "@/components/gg/home/home.css";
-import "@/components/home2026/home2026.css";
+import Image from "next/image";
 
-/**
- * Homepage — Figma redesign (Oct 2026), sections 00–11.
- *
- * The hero (section 00) is the existing live hero and is NOT rebuilt: it keeps
- * its own header and menu (HomeChrome) and its styles, both scoped under
- * .home-2026. Everything after it is the new system (.gg, components/gg/home).
- * The two scopes sit side by side, never nested, so home2026.css's bare-element
- * rules cannot reach the new sections.
- *
- * The page is only partly on the new chrome: its header is the hero's, so the
- * shared SiteHeader is not used here. The footer and the closing CTA are.
- *
- * Title/description are carried over unchanged from the previous homepage:
- * they target "website development South Africa" (the primary keyword) and are
- * tuned SEO copy, not part of the visual design that changed. Same for the
- * schema below.
- */
+import { HomeSchema, ServicesSchema } from "@/components/Schema";
+import { Btn, Card, Close, Ln, Lines, PaintedLogo, Plots, Quote, Sec, Shell } from "@/components/so/ui";
+import { services } from "@/content/services";
+
 export const metadata: Metadata = {
   title: "Website Development in South Africa | GoodGround",
   description:
-    "A South African studio building custom, fast business websites. Pay a 50% deposit and the rest on completion, or split it over 12 monthly instalments.",
+    "An AI-assisted web design agency in South Africa. One team plans, builds, launches and looks after your website, from R950 a month on a 12-month plan.",
   alternates: { canonical: "/" },
 };
 
+const STEPS = [
+  { title: "1. Brief", text: "Tell us about your business. We collect everything the site needs.", src: "/so/stage1.webp" },
+  { title: "2. Plan", text: "You see the skeleton and design direction in Figma.", src: "/so/stage2.webp" },
+  { title: "3. Set up", text: "Hosting, domain and the technical backend go in.", src: "/so/stage3.webp" },
+  { title: "4. Build and test", text: "We build on a test site and check every page.", src: "/so/renovation-grey.webp" },
+  { title: "5. Launch", text: "You approve, we go live, you get a full handoff pack.", src: "/so/renovation.webp" },
+];
+
 export default function HomePage() {
   return (
-    <>
-      <div className="home-2026">
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        <HomeChrome />
-      </div>
-
-      <main id="main">
-        <div className="home-2026">
-          <HomeSchema />
-          <ServicesSchema services={services} />
-          {/* No FAQPage node here: /faq already emits the canonical FAQPage schema
-              for this same question set (see Schema.tsx's HomeSchema comment).
-              Repeating it put duplicate FAQPage content on two indexed URLs. */}
-          <Hero />
+    <Shell
+      tone="soil"
+      home
+      close={
+        <Close
+          title="Let’s grow yours."
+          end={false}
+          top={
+            <div className="so-home-plots" id="plans">
+              <Plots />
+            </div>
+          }
+        />
+      }
+    >
+      <HomeSchema />
+      <ServicesSchema services={services} />
+      <section className="soil so-home-hero">
+        <PaintedLogo first />
+        <div className="in">
+          <h1>
+            <Lines text="AI-assisted/web design,/start to finish." />
+          </h1>
+          <div className="go">
+            <p className="lead">One team plans it, builds it, launches it and looks after it.</p>
+            <Btn href="/start-project" tone="blue">
+              Start my website
+            </Btn>
+            <p>From R950 a month on a 12-month plan.</p>
+          </div>
+          <Ln t="start" x="r" at={748} on="d" />
+          <Ln t="start" x="r" at={716} on="m" />
         </div>
+      </section>
 
-        <div className="gg">
-          <TrustBar />
-          <WhyBento />
-          <MonthlyOffer />
-          <ServicesBento />
-          <WorkShowcase />
-          <ProcessStepper />
-          <PayYourWay />
-          <StoryReasons />
-          <Industries />
-          <HomeFaq />
-          <GradientCta
-            variant="home"
-            track={PAGE_TRACKS.home}
-            refSource="home"
-            sub="Tell us about your business and we’ll set up your monthly plan, or send a fixed price for a custom build."
-            nextLink={{ label: "Need a custom website? Start your project →", href: "/start-project?ref=home" }}
-          />
+      <Sec tone="blue" className="so-how">
+        <div className="so-steps-head">
+          <h2 className="h100">
+            <Lines text="One line from/brief to live." />
+          </h2>
         </div>
-      </main>
+        <Ln x="l" at={196} on="m" />
+        <ol className="so-steps">
+          {STEPS.map((s, i) => (
+            <li className="so-step" key={s.title}>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+              <Image src={s.src} width={960} height={600} alt="" sizes="(min-width: 760px) 34vw, 82vw" />
+              <Ln x={i % 2 ? "r" : "l"} on="d" />
+            </li>
+          ))}
+        </ol>
+      </Sec>
 
-      <div className="gg">
-        <SiteFooter />
-        <GgMotion />
-      </div>
-    </>
+      <Sec tone="canola" className="l">
+        <h2 className="h100 so-look-title">
+          <Lines text="Have a look/around." />
+        </h2>
+        <div className="so-cards">
+          <Card href="/work/renovation-solutions" src="/so/renovation.webp" name="Renovation Solutions" kind="Client build" w={760} x={120} y={557} rot={-3.1} />
+          <Card href="/work/point-break-surf" src="/so/point-break.webp" name="Point Break Surf Academy" kind="Concept build" w={540} x={821} y={69} rot={3.7} />
+          <Card href="/work/b3tter-bottle" src="/so/b3tter.webp" name="B3TTER" kind="Concept build" w={480} x={835} y={509} rot={-2} />
+          <Card href="/work/sunbird-early-learners" src="/so/sunbird.webp" name="Sunbird Early Learners" kind="Concept build" w={520} x={821} y={884} rot={-3.4} />
+        </div>
+        <Ln x="r" at={640} on="d" />
+      </Sec>
+
+      <Sec tone="crop" className="l so-said">
+        <Quote />
+      </Sec>
+    </Shell>
   );
 }

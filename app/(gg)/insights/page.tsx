@@ -1,27 +1,18 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Fragment } from "react";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
-import { CountUp } from "@/components/gg/CountUp";
-import { GgShell } from "@/components/gg/GgShell";
-import { GradientCta } from "@/components/gg/GradientCta";
-import { PAGE_TRACKS } from "@/content/funnel";
-import { Resp } from "@/components/gg/Resp";
-import { SplitHeading } from "@/components/gg/SplitHeading";
-import { Tag } from "@/components/gg/Tag";
-import { articleCards, formatShort, latestDate, topicsPresent } from "@/components/gg/insights/data";
-import { InsightsListing } from "@/components/gg/insights/InsightsListing";
+import { articleCards } from "@/components/gg/insights/data";
+import { Btn, Close, Ln, Photo, Sec, Shell } from "@/components/so/ui";
 import { site } from "@/content/site";
 import { pageSocialMeta } from "@/lib/metadata";
-import "@/components/gg/insights/insights.css";
 
-// Kept under ~60 chars so it doesn't truncate in search results (the live title).
+// Kept under ~60 chars so it doesn't truncate in search results.
 const title = { absolute: "Website Advice for South African Businesses | GoodGround" };
-const description =
-  "Practical articles on website design, online presence and growth for South African small businesses. No jargon, no spam.";
+const description = "Straight answers on website prices, design and getting found online, for small businesses in South Africa.";
 const path = "/insights";
 
-// ?topic= URLs canonicalise to /insights.
 export const metadata: Metadata = {
   title,
   description,
@@ -59,58 +50,39 @@ const schema = {
 };
 
 export default function InsightsPage() {
+  const first = articleCards.find((a) => a.slug.includes("cost")) ?? articleCards[0];
+  const rest = articleCards.filter((a) => a !== first);
   return (
-    <GgShell crumbs={[{ label: "INSIGHTS" }]}>
-      <div className="in-page">
-        <BreadcrumbSchema trail={[{ name: "Insights", path }]} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-
-        <section className="hm-section hm-section--canvas in-hero" aria-labelledby="in-title">
-          <div className="gg-wrap in-hero__grid">
-            <div className="in-hero__copy" data-reveal="header">
-              <Tag tone="coral" data-part="tag">
-                INSIGHTS
-              </Tag>
-              <SplitHeading as="h1" id="in-title" className="gg-display-l in-h1" text="PRACTICAL IDEAS FOR BUILDING ONLINE." />
-              <p className="gg-lead in-hero__lead" data-part="sub">
-                <Resp
-                  long="Straight-talking articles on website design, online presence and growth for South African small businesses. No jargon, no filler."
-                  short="Straight-talking articles for South African small businesses. No jargon, no filler."
-                />
-              </p>
-            </div>
-            <dl className="in-summary" data-reveal="stagger" style={{ "--gg-stagger-step": "70ms" } as CSSProperties}>
-              <div>
-                <dd className="gg-number">
-                  <CountUp to={articleCards.length} />
-                </dd>
-                <dt>articles</dt>
-              </div>
-              <div>
-                <dd className="gg-number">
-                  <CountUp to={topicsPresent.length} />
-                </dd>
-                <dt>topics</dt>
-              </div>
-              <div>
-                <dd className="gg-number in-summary__date">{formatShort(latestDate)}</dd>
-                <dt>latest article</dt>
-              </div>
-            </dl>
+    <Shell tone="crop" here={path} close={<Close title="Ask us/anything." action={{ label: "WhatsApp us", href: site.whatsapp.link }} />}>
+      <BreadcrumbSchema trail={[{ name: "Articles", path }]} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <Sec tone="crop" className="so-top so-answers">
+        <h1>Straight answers.</h1>
+        <div className="lead-story">
+          <div>
+            <h2>{first.title}</h2>
+            <p className="lead">Real 2026 prices for DIY builders, freelancers, agencies and us. {first.minutes} min read.</p>
+            <Btn href={`/insights/${first.slug}`}>Read the article</Btn>
           </div>
-        </section>
-
-        <InsightsListing cards={articleCards} />
-      </div>
-
-      <GradientCta
-        variant="home"
-        tag="GET IN TOUCH"
-        sub="Read enough? Tell us about your business and we’ll come back with a fixed price and a clear plan."
-        track={PAGE_TRACKS.insights}
-        refSource="insights"
-        secondary={{ label: "hello@goodground.co.za", href: "mailto:hello@goodground.co.za" }}
-      />
-    </GgShell>
+          <Photo src="/so/market.webp" w={1536} h={864} width={760} rot={3} alt="From above: a crowded market, and one stall on its own plot" priority />
+          <Ln t="start" x={1250} at={230} on="d" />
+          <Ln x="r" at={230} on="d" />
+        </div>
+      </Sec>
+      <Sec tone="blue" className="l so-rows">
+        <Ln t="start" x="r" at={0} on="m" />
+        <Ln x="l" />
+        {rest.map((a, i) => (
+          <Fragment key={a.slug}>
+            <Link href={`/insights/${a.slug}`}>
+              <strong>{a.title}</strong>
+              <span>{a.minutes} min</span>
+            </Link>
+            <Ln x={i % 2 ? "l" : "r"} on="d" />
+          </Fragment>
+        ))}
+        {rest.length % 2 ? null : <Ln x="r" on="d" />}
+      </Sec>
+    </Shell>
   );
 }

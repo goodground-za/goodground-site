@@ -2,30 +2,15 @@ import type { Metadata } from "next";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
 import { FAQSchema } from "@/components/Schema";
-import { GgShell } from "@/components/gg/GgShell";
-import { Icon } from "@/components/gg/Icon";
-import { Resp } from "@/components/gg/Resp";
-import { FaqBlock } from "@/components/gg/shared/FaqBlock";
-import { SplitHeading } from "@/components/gg/SplitHeading";
-import { Tag } from "@/components/gg/Tag";
-import { formatRand } from "@/components/gg/format";
-import { packageViews } from "@/components/gg/pricing/data";
-import { pricingFaqItems } from "@/components/gg/pricing/faq";
-import { Plans } from "@/components/gg/pricing/Plans";
-import { PricingProvider } from "@/components/gg/pricing/PricingProvider";
-import { QuoteForm } from "@/components/gg/pricing/QuoteForm";
-import { ReviewCard } from "@/components/gg/pricing/ReviewCard";
-import { fullServicePackage, localFromMonthly, localPlans } from "@/content/pricing";
+import { Btn, Close, Faq, Lines, Ln, Plots, Quote, Sec, Shell } from "@/components/so/ui";
+import { localPlans } from "@/content/pricing";
 import { site } from "@/content/site";
-import { typedOfferSpots } from "@/lib/liveCounters";
 import { pageSocialMeta } from "@/lib/metadata";
-import "@/components/gg/pricing/pricing.css";
 
-const title = { absolute: "Pricing | Website Design Packages, South Africa | GoodGround" };
-const description = `12-month website plans from ${formatRand(localFromMonthly)} a month, four custom website packages from ${formatRand(packageViews[0].total)}, and Full Service from ${formatRand(fullServicePackage.monthlyFrom)}/mo.`;
+const title = { absolute: "Website Plans and Prices, South Africa | GoodGround" };
+const description = "Website plans from R950 a month on a 12-month term. Hosting, backups, a .co.za domain and monthly changes included. See what is in each plan.";
 const path = "/pricing";
 
-// Links from the retired build menu still open the page; the canonical tag drops any query.
 export const metadata: Metadata = {
   title,
   description,
@@ -33,126 +18,97 @@ export const metadata: Metadata = {
   ...pageSocialMeta({ title, description, path }),
 };
 
-const JUMP = [
-  { href: "#plans", label: "Plans" },
-  { href: "#monthly", label: "Monthly plans" },
-  { href: "#custom", label: "Custom builds" },
-  { href: "#faq", label: "FAQ" },
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${site.url}/pricing#service`,
+  name: "Monthly website plans",
+  provider: { "@id": `${site.url}/#organization` },
+  areaServed: { "@type": "Country", name: "South Africa" },
+  url: `${site.url}${path}`,
+  offers: localPlans.map((plan) => ({
+    "@type": "Offer",
+    name: `${plan.name} monthly plan`,
+    description: plan.tagline,
+    priceCurrency: "ZAR",
+    url: `${site.url}${path}`,
+    priceSpecification: { "@type": "UnitPriceSpecification", price: plan.monthly, priceCurrency: "ZAR", unitCode: "MON" },
+  })),
+};
+
+const ROWS: [string, string, string, string][] = [
+  ["Pages", "Up to 5", "Up to 10", "Up to 15"],
+  ["Changes", "1 a month", "3 a month", "6 a month"],
+  ["Hosting, backups and a .co.za domain in your name", "Included", "Included", "Included"],
+  ["Google Business Profile", "Set up for you", "2 posts a month", "Weekly posts"],
+  ["AI visibility report", "Quarterly", "Monthly", "Monthly, with competitors"],
+  ["Payment link and review QR code", "Not included", "Included", "Included"],
+  ["New page every quarter", "Not included", "Not included", "Included"],
+  ["AI visibility Fix Pack", "R2 950 once-off", "R1 450 once-off", "Included"],
 ];
 
-/**
- * Service with an Offer per Local plan (price per month, ZAR), an Offer per
- * custom package ("starting from" via minPrice) and Full Service as a monthly offer.
- */
-function PricingSchema() {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": `${site.url}/pricing#service`,
-    name: "Website plans, packages and Full Service",
-    provider: { "@id": `${site.url}/#organization` },
-    areaServed: { "@type": "Country", name: "South Africa" },
-    url: `${site.url}${path}`,
-    offers: [
-      ...localPlans.map((plan) => ({
-        "@type": "Offer",
-        name: `${plan.name} monthly plan`,
-        description: plan.tagline,
-        priceCurrency: "ZAR",
-        url: `${site.url}/pricing#plan-${plan.slug}`,
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: plan.monthly,
-          priceCurrency: "ZAR",
-          unitCode: "MON",
-        },
-      })),
-      ...packageViews.map((pkg) => ({
-        "@type": "Offer",
-        name: `${pkg.name} website package`,
-        description: pkg.tagline,
-        priceCurrency: "ZAR",
-        url: `${site.url}/pricing#package-${pkg.slug}`,
-        priceSpecification: { "@type": "PriceSpecification", minPrice: pkg.total, priceCurrency: "ZAR" },
-      })),
-      {
-        "@type": "Offer",
-        name: "Full Service",
-        description: fullServicePackage.pitch,
-        priceCurrency: "ZAR",
-        url: `${site.url}/pricing#full-service`,
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          minPrice: fullServicePackage.monthlyFrom,
-          priceCurrency: "ZAR",
-          unitCode: "MON",
-        },
-      },
-    ],
-  };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
-}
+const FAQ: [string, string][] = [
+  ["What do I pay to start?", "One month’s fee as a deposit. No VAT is added."],
+  ["How long does it take?", "10 to 15 working days, once we have your deposit and your brief."],
+  ["What if I cancel early?", "Plans run for 12 months. Cancel before then and you pay what is left of the website’s full price, then take over the hosting and domain."],
+  ["Can I add business email?", "Yes, R49 a month for each mailbox."],
+  ["What if I need something bigger?", "Ask us for a fixed quote on a custom build."],
+];
 
 export default function PricingPage() {
-  // Static page: the typed count here, swapped for the live one after load (components/gg/useLiveCounters.ts).
-  const spots = typedOfferSpots();
-
   return (
-    <GgShell crumbs={[{ label: "PRICING" }]}>
-      <div className="pr-page">
-        <BreadcrumbSchema trail={[{ name: "Pricing", path }]} />
-        <FAQSchema items={pricingFaqItems.map((i) => ({ question: i.question, answer: i.answer.join(" ") }))} id="pricing-faq" />
-        <PricingSchema />
-
-        <section className="hm-section hm-section--canvas pr-hero" aria-labelledby="pr-title">
-          <div className="gg-wrap">
-            <div className="pr-hero__stack" data-reveal="header">
-              <Tag tone="coral" data-part="tag">
-                PRICING
-              </Tag>
-              <SplitHeading as="h1" id="pr-title" className="gg-display-l pr-h1" text="SIMPLE PRICING, BUILT AROUND WHAT YOU ACTUALLY NEED." />
-              <div className="pr-hero__row" data-part="sub">
-                <p className="gg-lead pr-hero__lead">
-                  <Resp
-                    long="Two ways to work with us: a monthly plan that gets you found on Google, Maps and AI, or a custom website built to your brief. Every price is a real number, and nothing gets added at the end."
-                    short="A monthly plan to get found online, or a custom website built to your brief."
-                  />
-                </p>
-                <nav className="pr-jump" aria-label="On this page">
-                  {JUMP.map((link, i) => (
-                    <a key={link.href} href={link.href} className={i === 0 ? "pr-jump__pill is-first" : "pr-jump__pill"}>
-                      {link.label}
-                      <Icon name="down" size={14} stroke={2.2} />
-                    </a>
-                  ))}
-                </nav>
-              </div>
-            </div>
+    <Shell tone="soil" here={path} close={<Close title="Not sure which?" action={{ label: "Help me pick", href: "/start-project" }} />}>
+      <BreadcrumbSchema trail={[{ name: "Plans", path }]} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <FAQSchema items={FAQ.map(([question, answer]) => ({ question, answer }))} id="pricing-faq" />
+      <Sec tone="soil" className="so-plans-top">
+        <Plots as="h1" />
+        <Ln t="start" x="r" />
+      </Sec>
+      <Sec tone="blue" className="l so-table">
+        <h2 className="h80">What’s in each plan.</h2>
+        <Ln x="l" />
+        <table className="beside">
+          <thead>
+            <tr>
+              <td />
+              <th scope="col">Start</th>
+              <th scope="col">Plus</th>
+              <th scope="col">Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map(([name, ...cells]) => (
+              <tr key={name}>
+                <th scope="row">{name}</th>
+                {cells.map((c, i) => (
+                  <td key={i} data-plan={["Start", "Plus", "Pro"][i]} className={c === "Not included" ? "no" : undefined}>
+                    {c}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Sec>
+      <Sec tone="canola" className="l so-offer">
+        <div className="so-split beside">
+          <h2 className="h80">
+            <Lines text="New business?/First month free." />
+          </h2>
+          <div>
+            <p className="lead">On the Start plan, with a business mailbox free for 12 months. Two new businesses a month.</p>
+            <Btn href="/start-project?plan=local-start&ref=new-business" tone="blue">
+              Claim the offer
+            </Btn>
           </div>
-        </section>
-
-        <PricingProvider>
-          <Plans offer={spots} />
-
-          <section className="hm-section hm-section--surface pr-review-section" aria-label="From a client">
-            <div className="gg-wrap">
-              <ReviewCard />
-            </div>
-          </section>
-
-          <section className="hm-section hm-section--canvas pr-faq-section" aria-label="Common questions">
-            <div className="gg-wrap">
-              <FaqBlock tag="COMMON QUESTIONS" heading="Before you send that enquiry." items={pricingFaqItems} />
-            </div>
-          </section>
-
-          <section id="quote" className="hm-section hm-section--plum pr-quote-section" aria-labelledby="quote-title">
-            <div className="gg-wrap">
-              <QuoteForm />
-            </div>
-          </section>
-        </PricingProvider>
-      </div>
-    </GgShell>
+        </div>
+        <Ln x="r" at={353} on="d" />
+      </Sec>
+      <Sec tone="crop" className="l so-terms">
+        <Quote size={52} />
+        <Faq title="The terms,/plainly." items={FAQ} />
+      </Sec>
+    </Shell>
   );
 }

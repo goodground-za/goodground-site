@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { BreadcrumbSchema } from "@/components/Breadcrumbs";
 import { CasePage } from "@/components/gg/case/CasePage";
+import { Case, hasStory } from "@/components/so/Case";
 import { caseStudies, getCaseStudy } from "@/content/caseStudies";
 import { site } from "@/content/site";
 
@@ -43,5 +45,34 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) notFound();
-  return <CasePage study={study} />;
+  if (!hasStory(slug)) return <CasePage study={study} />;
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": `${site.url}/work/${slug}`,
+    name: `${study.client}: ${study.title}`,
+    headline: `${study.client}: ${study.title}`,
+    description: study.standfirst,
+    creator: { "@id": `${site.url}/#organization` },
+    datePublished: study.datePublished,
+    dateCreated: study.year,
+    genre: "Case study",
+    keywords: study.tags.join(", "),
+    url: study.liveUrl ?? `${site.url}/work/${slug}`,
+    mainEntityOfPage: `${site.url}/work/${slug}`,
+    isPartOf: { "@id": `${site.url}/#website` },
+  };
+  return (
+    <Case
+      slug={slug}
+      live={study.liveUrl}
+      schema={
+        <>
+          <BreadcrumbSchema trail={[{ name: "Projects", path: "/work" }, { name: study.client, path: `/work/${slug}` }]} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+        </>
+      }
+    />
+  );
 }

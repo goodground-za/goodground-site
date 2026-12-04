@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { IndustryPage } from "@/components/gg/industry/IndustryPage";
+import { Industry } from "@/components/so/Industry";
 import { industryPages } from "@/content/industryPages";
 import { pageSocialMeta } from "@/lib/metadata";
 
@@ -15,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <IndustryPage slug="trades-and-home-services" />;
+  return <Industry slug="trades-and-home-services" />;
 }

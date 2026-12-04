@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
-import { GgShell } from "@/components/gg/GgShell";
-import { Legal } from "@/components/gg/legal/LegalClient";
+import { LegalDocs } from "@/components/so/LegalDocs";
+import { Close, Ln, Sec, Shell } from "@/components/so/ui";
+import { site } from "@/content/site";
 import { pageSocialMeta } from "@/lib/metadata";
-import "@/components/gg/legal/legal.css";
 
 const title = { absolute: "Legal Notice, Privacy Policy & Terms | GoodGround" };
 const description =
@@ -20,11 +20,21 @@ export const metadata: Metadata = {
 
 export default function LegalPage() {
   return (
-    <GgShell crumbs={[{ label: "LEGAL" }]}>
-      <div className="lg-page">
-        <BreadcrumbSchema trail={[{ name: "Legal", path }]} />
-        <Legal />
-      </div>
-    </GgShell>
+    <Shell tone="crop" close={<Close title="Any questions?" action={{ label: "Email us", href: `mailto:${site.email}` }} />}>
+      <BreadcrumbSchema trail={[{ name: "Legal", path }]} />
+      <Sec tone="crop" className="so-top so-legal-top">
+        <h1>Legal.</h1>
+        <nav aria-label="Legal documents">
+          <a href="#notice">Legal notice</a>
+          <a href="#privacy">Privacy policy</a>
+          <a href="#terms">Terms</a>
+        </nav>
+      </Sec>
+      <Sec tone="white" className="l so-legal">
+        <Ln t="start" x="l" />
+        <LegalDocs />
+        <Ln x="r" on="d" />
+      </Sec>
+    </Shell>
   );
 }
