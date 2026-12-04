@@ -222,7 +222,7 @@ export function ArticleBlocks({ blocks, slug }: { blocks: Block[]; slug: string 
           case "plans":
             return (
               <Soft key={i}>
-                <PlanCards asOf={pricesAsOf} ids={block.ids} />
+                <PlanCards asOf={pricesAsOf} />
               </Soft>
             );
           case "addons": {
@@ -237,7 +237,7 @@ export function ArticleBlocks({ blocks, slug }: { blocks: Block[]; slug: string 
                 <ul>
                   {monthly.map(({ addOn, price }) => (
                     <li key={addOn.id}>
-                      <Link href="/pricing#monthly" className="ar-chip">
+                      <Link href="/pricing" className="ar-chip">
                         <Icon name="plus" size={14} stroke={2.4} />
                         <span>{addOn.name}</span>
                         <strong>{price}</strong>
@@ -245,7 +245,7 @@ export function ArticleBlocks({ blocks, slug }: { blocks: Block[]; slug: string 
                     </li>
                   ))}
                 </ul>
-                <ButtonLink href="/pricing#monthly" variant="outline">
+                <ButtonLink href="/pricing" variant="outline">
                   See monthly plans
                 </ButtonLink>
               </Soft>
@@ -260,8 +260,8 @@ export function ArticleBlocks({ blocks, slug }: { blocks: Block[]; slug: string 
                   <p>Half upfront secures the project; the other half on completion, before handover.</p>
                 </div>
                 <div className="ar-pay__card ar-pay__card--blush">
-                  <span className="ar-pay__big gg-number">12 ×</span>
-                  <strong>12-month plan</strong>
+                  <span className="ar-pay__big gg-number">12</span>
+                  <strong>12 monthly instalments</strong>
                   <p>The first instalment secures your booking; the other 11 start once the project is complete.</p>
                 </div>
               </Soft>

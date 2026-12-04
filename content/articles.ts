@@ -4,7 +4,9 @@
  * by prepending to `articles` (newest first).
  */
 
+import { formatRand } from "@/components/gg/format";
 import type { PrimaryTrack } from "@/content/funnel";
+import { localFromMonthly } from "@/content/pricing";
 
 export type Block =
   | { type: "p"; text: string }
@@ -23,11 +25,10 @@ export type Block =
   | { type: "bars"; title: string; sub: string; unit: string; bars: { label: string; value: number }[]; note: string }
   /**
    * Plan cards and add-on chips are pulled from content/pricing.ts, never typed here.
-   * `plans`: `ids` may mix custom packages (micro | launch | grow | scale) and monthly plans
-   * (local-start | local-plus | local-pro); without `ids` it shows the four custom packages.
+   * `plans`: the three monthly plans.
    * `addons`: "fixpack" and "watch", the monthly add-ons.
    */
-  | { type: "plans"; ids?: string[] }
+  | { type: "plans" }
   | { type: "addons"; ids: string[]; intro: string }
   /** The shared 50/50 vs 12-month component. */
   | { type: "payment" }
@@ -76,7 +77,7 @@ export const articles: Article[] = [
     slug: "how-much-does-a-website-cost-in-south-africa",
     title: "How much does a website cost in South Africa? (2026 guide, with real numbers)",
     excerpt:
-      "Most website pricing pages hide the number behind a quote form. This one doesn’t. Real 2026 prices for DIY builders, freelancers, agencies, and GoodGround’s own fixed packages, so you know what you’re actually paying for before you enquire.",
+      "Most website pricing pages hide the number behind a quote form. This one doesn’t. Real 2026 prices for DIY builders, freelancers, agencies, and GoodGround’s own monthly plans, so you know what you’re actually paying for before you enquire.",
     metaTitle: "Website Cost in South Africa: 2026 Guide",
     metaDescription:
       "What does a website actually cost in South Africa? Real 2026 prices from R12 000: DIY builders vs freelancers vs agencies.",
@@ -106,13 +107,13 @@ export const articles: Article[] = [
         { label: "Large agency", range: "R30 000 – R150 000+", shortRange: "R30k – R150k+", from: 30000, to: 150000 },
       ],
       legend: "Where most small businesses land: R21 000 – R32 000",
-      note: "DIY builders aren’t on this chart: they’re rented, at R150 – R500 a month, for as long as you run the site.",
-      shortNote: "DIY builders: R150 – R500 a month, rented.",
+      note: "DIY builders aren’t on this chart: they cost R150 – R500 a month, for as long as you run the site.",
+      shortNote: "DIY builders: R150 – R500 a month.",
     },
     body: [
       {
         type: "lead",
-        text: "That’s the real range. Nobody else publishes it this plainly, because most studios want you on a call before they say a number. This guide breaks down what decides the price, what GoodGround charges for each package in 2026, and how to avoid paying for the wrong thing.",
+        text: `That’s the range if you pay for the whole site at once. You can also pay monthly: our plans start at ${formatRand(localFromMonthly)} a month. This guide covers what decides the price, what GoodGround charges in 2026, and how to avoid paying for the wrong thing.`,
       },
 
       { type: "h2", text: "The short answer: real 2026 price ranges" },
@@ -126,7 +127,7 @@ export const articles: Article[] = [
           {
             label: "DIY builder",
             sub: "Wix, Squarespace, GoDaddy",
-            text: "No upfront cost, but you rent the site for as long as you run it, and you build it yourself.",
+            text: "No upfront cost, but you pay for as long as you run it, and you build it yourself.",
             value: "R150 – R500 / month",
             shortValue: "R150 – R500 /mo",
           },
@@ -139,7 +140,7 @@ export const articles: Article[] = [
           {
             label: "Small studio",
             sub: "Fixed-price, custom-coded",
-            text: "One quoted price, no monthly rental, built by a team you can hold to a contract.",
+            text: "One quoted price, built by a team you can hold to a contract.",
             value: "R12 000 – R45 000",
             highlight: true,
           },
@@ -203,32 +204,32 @@ export const articles: Article[] = [
       },
       {
         type: "p",
-        text: "Every GoodGround package answers all five on [the pricing page](/pricing#packages) itself, not in a follow-up email after you’ve already committed.",
+        text: "Get the answers in writing before you pay a deposit.",
       },
 
       { type: "h2", text: "GoodGround’s actual 2026 pricing" },
       {
         type: "p",
-        text: "Each package price is where that package starts. Your own number is confirmed in the quote and fixed before we start, with no surprise invoice at the end.",
+        text: "We sell three monthly plans. Each one runs for 12 months and covers the website, hosting, backups and a .co.za domain in your name. A deposit of one month’s fee starts the build, and no VAT is added.",
       },
       { type: "plans" },
       {
         type: "addons",
         ids: ["fixpack", "watch"],
-        intro: "Going monthly instead? The plans take two add-ons, only when you need them:",
+        intro: "Two add-ons, only if you need them:",
       },
 
-      { type: "h2", text: "Two ways to pay for it" },
+      { type: "h2", text: "If you need something bigger" },
       {
         type: "p",
-        text: "The price is fixed either way. How you pay it is your choice, and neither option changes the total.",
+        text: "A custom website gets [one fixed quote](/start-project?intent=quote&service=new-website). You can pay it in two ways, and the total is the same.",
       },
       { type: "payment" },
 
       { type: "h2", text: "The costs nobody mentions until after you’ve paid" },
       {
         type: "p",
-        text: "A build price and a running cost are two different numbers. Hosting, a domain and ongoing maintenance sit outside the build price almost everywhere, including on GoodGround’s four packages. Full Service and the monthly Local plans are the exceptions: both include hosting.",
+        text: "A build price and a running cost are two different numbers. Hosting, a domain and ongoing maintenance usually sit outside the build price, and that includes our custom websites. Our monthly plans include the hosting and the domain.",
       },
       {
         type: "table",
@@ -236,22 +237,22 @@ export const articles: Article[] = [
         rows: [
           [".co.za domain", "R150 – R300", "Per year"],
           ["Hosting", "R100 – R500", "Per month"],
-          ["Maintenance", "Varies, or included in Full Service", "Ongoing"],
+          ["Maintenance", "Varies", "Ongoing"],
         ],
       },
       {
         type: "p",
-        text: "If you’d rather not manage hosting, mailboxes and maintenance yourself, GoodGround’s [Full Service package](/pricing#full-service) bundles all of it, plus ongoing SEO work, into one monthly price instead of piling up until something breaks.",
+        text: "If you’d rather not manage any of that yourself, [compare the monthly plans](/pricing). Each one also includes changes to your site every month.",
       },
 
       { type: "h2", text: "Why the cheapest option often costs more" },
       {
         type: "p",
-        text: "A R200-a-month builder looks cheaper than a R32 000 fixed build on the day you sign up. Run the maths past year three and the picture changes.",
+        text: "A R200-a-month builder looks like the cheapest website you can get. But that price only covers the software. The design, the writing and every fix are still your job.",
       },
       {
         type: "bars",
-        title: "Builder rent, paid so far",
+        title: "Builder fees, paid so far",
         sub: "at R200 / month",
         unit: "R",
         bars: [
@@ -259,11 +260,11 @@ export const articles: Article[] = [
           { label: "Year 2", value: 4800 },
           { label: "Year 3", value: 7200 },
         ],
-        note: "…and you still don’t own the site, can’t take it elsewhere, and built it yourself. A fixed-price build costs more on day one and belongs to you outright from day one.",
+        note: "Your own time isn’t on this chart. Add the hours you spend building and fixing the site, at what an hour of your work is worth.",
       },
       {
         type: "quote",
-        text: "You’re not comparing a cheap website to an expensive one. You’re comparing rent to ownership.",
+        text: "Ask what the price leaves out, and who ends up doing it.",
       },
       {
         type: "p",
@@ -276,27 +277,27 @@ export const articles: Article[] = [
         items: [
           {
             question: "Does the price include hosting and a domain?",
-            answer: "No. Those are arranged separately from the build price, and we’ll point you in the right direction when you enquire.",
+            answer: "Yes on a monthly plan: hosting and a .co.za domain in your name are included. With a custom website you arrange them separately, and we’ll point you in the right direction.",
           },
           {
             question: "Is there a deposit?",
-            answer: "Yes, if you choose that option: 50% upfront, 50% on completion. Or spread the same total over 12 monthly instalments instead.",
+            answer: "A monthly plan starts with one month’s fee. A custom website starts with 50%, or with the first of 12 monthly instalments.",
           },
           {
-            question: "What if my project needs more than a package includes?",
-            answer: "Anything beyond a package is quoted separately, and priced and confirmed before we build it.",
+            question: "What if I need more than a plan includes?",
+            answer: "We quote it separately, and you confirm the price before we build it.",
           },
-          { question: "How long does a build take?", answer: "1 week for Micro, up to 6 weeks for Scale, depending on scope." },
+          { question: "How long does a build take?", answer: "A monthly plan takes 10 to 15 working days, once we have your deposit and your brief. A custom website takes 1 to 6 weeks, depending on its size." },
           {
             question: "How do I get an exact number for my project?",
             answer:
-              "Look at the [four custom packages](/pricing#custom), or [tell us about your project](/start-project) and we’ll come back with a firm quote within 1 to 2 business days.",
+              "The monthly prices are fixed. For a custom website, tell us about your project and we’ll send a firm quote within 1 to 2 business days.",
           },
         ],
       },
       {
         type: "p",
-        text: "A website is one of the few business expenses you can actually price before you commit to it. [See every package and monthly plan](/pricing), or [start your project](/start-project) and get a firm number back within two business days.",
+        text: "A website is one of the few business expenses you can actually price before you commit to it. [See the monthly plans](/pricing), or [start your project](/start-project).",
       },
     ],
   },
@@ -383,7 +384,7 @@ export const articles: Article[] = [
       },
       {
         type: "p",
-        text: "A website doesn’t have that constraint. A dedicated pricing page lays out exactly what something costs and what’s included, the way [our own pricing page](/pricing) breaks down monthly plans and fixed packages so a visitor never has to guess. A services page explains what you do in the order that makes sense for a stranger, not in the order you happened to post about it. Structure is not a nice-to-have. It’s the difference between a visitor finding an answer in ten seconds and a visitor giving up and moving to the next search result.",
+        text: "A website doesn’t have that constraint. A dedicated pricing page lays out exactly what something costs and what’s included, the way [our own pricing page](/pricing) lists every monthly plan so a visitor never has to guess. A services page explains what you do in the order that makes sense for a stranger, not in the order you happened to post about it. Structure is not a nice-to-have. It’s the difference between a visitor finding an answer in ten seconds and a visitor giving up and moving to the next search result.",
       },
 
       { type: "h2", text: "The right order: website first, Facebook page as the megaphone" },
@@ -794,7 +795,7 @@ export const articles: Article[] = [
       },
       {
         type: "p",
-        text: "You do not need to touch it weekly. But somebody should be checking that it still loads quickly, that the forms still deliver, and that what it says about your business is still true. If nobody in the business is going to do that, it is worth having someone do it for you. Our [Full Service package](/pricing#full-service) exists for exactly this reason.",
+        text: "You do not need to touch it weekly. But somebody should be checking that it still loads quickly, that the forms still deliver, and that what it says about your business is still true. If nobody in the business is going to do that, it is worth having someone do it for you. Our [monthly plans](/pricing) include hosting, backups and changes every month for this reason.",
       },
 
       { type: "h2", text: "7. Spending the entire budget on day one" },

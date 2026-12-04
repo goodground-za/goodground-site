@@ -16,8 +16,8 @@ import type { IconName } from "../Icon";
 export const termsLive = true;
 
 /** "Last updated": changed only when the wording changes (README: from the CMS). */
-export const lastUpdated = { notice: "27 OCT 2026", privacy: "4 NOV 2026", terms: "4 NOV 2026" } as const;
-export const lastUpdatedShort = "4 NOV 2026";
+export const lastUpdated = { notice: "27 OCT 2026", privacy: "4 NOV 2026", terms: "4 DEC 2026" } as const;
+export const lastUpdatedShort = "4 DEC 2026";
 
 export type DocKey = "notice" | "privacy" | "terms";
 
@@ -387,14 +387,14 @@ export const termsSections: TermsSection[] = [
     n: "02",
     title: "Quotes and fixed prices",
     summary:
-      "Every website project gets one fixed price before work begins. Package prices are starting points; your quote confirms the real number, and it doesn’t change once you accept it.",
+      "Every custom website gets one fixed price before work begins. Your quote confirms it, and it doesn’t change once you accept it. Monthly plans are covered under “Monthly plans”.",
   },
   {
     id: "terms-payment",
     n: "03",
     title: "Payment options",
     summary:
-      "Pay a 50% deposit and 50% on completion, before handover; or 12 equal monthly instalments, where the first secures your booking and the other 11 start once the project is completed. The total is the same either way. This section is about custom website projects; monthly plans are covered in Section 17.",
+      "Pay a 50% deposit and 50% on completion, before handover; or 12 equal monthly instalments, where the first secures your booking and the other 11 start once the project is completed. The total is the same either way. This section is about custom website projects; monthly plans are covered under “Monthly plans”.",
   },
   {
     id: "terms-scope",
@@ -408,7 +408,7 @@ export const termsSections: TermsSection[] = [
     n: "05",
     title: "Pausing and cancelling a project",
     summary:
-      "The project price is fixed. If you cancel partway through, the outstanding balance of the agreed price becomes payable, whichever payment option you chose. If you are paying a custom build over 12 instalments, Section 18 sets out what applies when you end it early. For a monthly plan, Section 17 sets out what applies when you cancel.",
+      "The project price is fixed. If you cancel partway through, the outstanding balance of the agreed price becomes payable, whichever payment option you chose. If you are paying a custom build over 12 instalments, “Ending a 12-instalment build early” sets out what applies when you end it early. For a monthly plan, “Monthly plans” sets out what applies when you cancel.",
   },
   {
     id: "terms-responsibilities",
@@ -421,7 +421,7 @@ export const termsSections: TermsSection[] = [
     id: "terms-revisions",
     n: "07",
     title: "Revisions",
-    summary: "Each package includes set revision rounds (Micro and Launch: 1, Grow: 2, Scale: 3). Extra rounds are R1 500 each.",
+    summary: "Your quote for a custom website says how many revision rounds are included. Extra rounds are R1 500 each.",
   },
   {
     id: "terms-timelines",
@@ -441,7 +441,7 @@ export const termsSections: TermsSection[] = [
     n: "10",
     title: "Hosting, domains and third-party services",
     summary:
-      "Hosting, domains and email are arranged separately unless you’re on Full Service or a monthly Local plan. Third-party tools are governed by their own terms.",
+      "Hosting, domains and email are arranged separately unless you’re on a monthly plan or Full Service. Third-party tools are governed by their own terms.",
   },
   {
     id: "terms-monthly",
@@ -487,7 +487,7 @@ export const termsSections: TermsSection[] = [
     n: "17",
     title: "Monthly plans",
     summary:
-      `A Local Start, Local Plus or Local Pro plan runs for 12 months. A deposit of one month’s fee starts the build. We build the site in ${buildTime} once the deposit is paid and your onboarding brief is in. If you cancel the plan during the 12 months, you are liable to pay the outstanding amount of the website’s full price, and you take over ownership of your hosting, your domain and everything that goes with it. The New Business Offer gives a new business its first month free and a business mailbox free for 12 months, for two new businesses a month. You still pay the one-month deposit to start, and it is credited against your second month, which is your first paid month. We work to improve the signals that search engines and AI assistants read, but we do not guarantee that any AI assistant will recommend your business or where it ranks.`,
+      `A Start, Plus or Pro plan runs for 12 months. A deposit of one month’s fee starts the build. We build the site in ${buildTime} once the deposit is paid and your onboarding brief is in. If you cancel the plan during the 12 months, you are liable to pay the outstanding amount of the website’s full price, and you take over ownership of your hosting, your domain and everything that goes with it. The New Business Offer gives a new business its first month free and a business mailbox free for 12 months, for two new businesses a month. You still pay the one-month deposit to start, and it is credited against your second month, which is your first paid month. We work to improve the signals that search engines and AI assistants read, but we do not guarantee that any AI assistant will recommend your business or where it ranks.`,
   },
   {
     id: "terms-early-exit",

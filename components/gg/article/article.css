@@ -1317,6 +1317,14 @@
 
   .ar-plans li {
     flex: none;
+    min-width: 0;
+  }
+
+  /* The text column is too narrow for two prices side by side on a tablet. */
+  @media (max-width: 1099px) {
+    .ar-plans {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   /* Three monthly plans: the last card spans the row instead of leaving a hole. */
@@ -1464,7 +1472,7 @@
   gap: 12px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1100px) {
   .ar-pay {
     grid-template-columns: 1fr 1fr;
   }

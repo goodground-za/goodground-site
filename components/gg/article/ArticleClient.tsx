@@ -7,7 +7,7 @@ import { Icon } from "../Icon";
 import { LinkedCard } from "../LinkedCard";
 import { formatRand } from "../format";
 import { useMedia } from "../useMedia";
-import { planCardsFor, type PlanCardData } from "./plans";
+import { PLAN_CARDS, type PlanCardData } from "./plans";
 
 const motionOff = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "off";
@@ -410,8 +410,8 @@ function PlanCard({ plan }: { plan: PlanCardData }) {
 }
 
 /** Plan cards, from the pricing data. A 2 x 2 grid; a swipe row with dots on phones. */
-export function PlanCards({ asOf, ids }: { asOf: string; ids?: string[] }) {
-  const cards = planCardsFor(ids);
+export function PlanCards({ asOf }: { asOf: string }) {
+  const cards = PLAN_CARDS;
   const track = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
 
