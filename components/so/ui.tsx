@@ -225,6 +225,9 @@ export function Plots({ as: H = "h2" }: { as?: "h1" | "h2" }) {
               ))}
             </ul>
             <Btn href={`/start-project?plan=local-${p.slug}`}>Choose {p.name}</Btn>
+            <Link href={`/pricing#${p.slug}`} className="so-link">
+              What’s in {p.name}
+            </Link>
           </li>
         ))}
       </ul>

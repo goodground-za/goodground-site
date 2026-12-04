@@ -310,13 +310,21 @@ html[data-motion="off"] .so-painted.first div { animation: none; }
 /* Plans */
 .so-plans-top > .in { padding-top: calc(var(--u) * 110); }
 .so-table h2 { margin-bottom: calc(var(--u) * 26); }
-.so-table .so-ln { margin-bottom: calc(var(--u) * 14); }
 .so-table table { width: 100%; border-collapse: collapse; text-align: left; }
-.so-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-.so-table tr { display: block; border-bottom: 2px solid rgb(255 255 255 / 0.5); padding: calc(var(--u) * 16) 0; }
-.so-table tbody th { display: block; font-weight: 600; margin-bottom: calc(var(--u) * 8); }
-.so-table td { display: grid; grid-template-columns: calc(var(--u) * 60) 1fr; padding: calc(var(--u) * 2) 0; }
-.so-table td::before { content: attr(data-plan); font-weight: 600; }
+.so-table tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 4) calc(var(--u) * 10); border-bottom: 2px solid rgb(255 255 255 / 0.5); padding: calc(var(--u) * 14) 0; }
+.so-table thead td { display: none; }
+.so-table thead th { font: 400 calc(var(--u) * 20)/1 var(--so-display), sans-serif; }
+.so-table tbody th { grid-column: 1 / -1; font-weight: 600; }
+.so-table td { line-height: 1.25; padding: 0; }
+.so-plan .lead { margin-top: calc(var(--u) * 8); padding-right: calc(var(--u) * 36); }
+.so-plan .so-ln { margin: calc(var(--u) * 26) 0 calc(var(--u) * 48); }
+.so-plan.flip .what { margin: 0 calc(var(--u) * 32) 0 calc(var(--u) * -32); }
+.so-plan .plus { font-weight: 600; margin-bottom: calc(var(--u) * 26); }
+.so-plan dl { display: grid; gap: calc(var(--u) * 24); margin: 0; }
+.so-plan dt { font: 400 calc(var(--u) * 23)/1.1 var(--so-display), sans-serif; letter-spacing: -0.015em; }
+.so-plan dd { margin: calc(var(--u) * 6) 0 0; }
+.so-plan .so-btn { margin-top: calc(var(--u) * 38); }
+.so-plots .so-link { align-self: start; margin-top: calc(var(--u) * 14); }
 .so-terms > .in { display: grid; gap: calc(var(--u) * 72); }
 
 /* Start */
@@ -587,16 +595,25 @@ html[data-motion="off"] .so-painted.first div { animation: none; }
   .so-pack ul { margin: calc(var(--u) * 6) 0 0; gap: calc(var(--u) * 26); font-size: max(17px, calc(var(--u) * 28)); align-content: start; }
 
   .so-plans-top > .in { padding: calc(var(--u) * 130) calc(var(--u) * 48) calc(var(--u) * 64); }
-  .so-table h2 { margin-bottom: calc(var(--u) * 56); }
-  .so-table .so-ln { margin-bottom: calc(var(--u) * 44); }
+  .so-table h2 { margin: 0 0 calc(var(--u) * 40) calc(var(--u) * 92); }
   .so-table table { width: calc(var(--u) * 1252); font-size: max(15px, calc(var(--u) * 20)); }
-  .so-table thead { position: static; clip-path: none; }
+  .so-table thead td { display: table-cell; }
   .so-table tr { display: table-row; }
   .so-table thead th { font: 400 calc(var(--u) * 28)/1.2 var(--so-display), sans-serif; padding: calc(var(--u) * 20) 0; }
   .so-table tbody tr { border-bottom: 1px solid rgb(255 255 255 / 0.5); }
   .so-table tbody th { display: table-cell; width: calc(var(--u) * 420); padding: calc(var(--u) * 22) calc(var(--u) * 40) calc(var(--u) * 22) 0; line-height: 1.2; }
   .so-table td { display: table-cell; padding: calc(var(--u) * 22) calc(var(--u) * 20) calc(var(--u) * 22) 0; }
-  .so-table td::before { content: none; }
+  .so-plan .lead { width: calc(var(--u) * 620); margin-top: calc(var(--u) * 14); }
+  .so-plan .so-ln { margin: calc(var(--u) * 50) 0 calc(var(--u) * 84); }
+  .so-plan .what { margin: 0 0 0 calc(var(--u) * 92); }
+  .so-plan.flip .top { margin-left: calc(var(--u) * 92); }
+  .so-plan.flip .what { margin: 0 calc(var(--u) * 140) 0 0; }
+  .so-plan dl { grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 48) calc(var(--u) * 56); }
+  .so-plan dt { font-size: max(18px, calc(var(--u) * 28)); }
+  .so-plan dd { margin-top: calc(var(--u) * 10); font-size: max(16px, calc(var(--u) * 20)); line-height: 1.35; }
+  .so-plan .plus { margin-bottom: calc(var(--u) * 36); }
+  .so-plan .so-btn { margin-top: calc(var(--u) * 60); }
+  .so-plots .so-link { margin-top: calc(var(--u) * 18); }
   .so-offer .so-btn { margin-top: calc(var(--u) * 32); }
   .so-offer > .in { min-height: calc(var(--u) * 560); }
   .so-terms > .in { gap: calc(var(--u) * 152); }

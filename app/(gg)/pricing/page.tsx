@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
 import { FAQSchema } from "@/components/Schema";
 import { Btn, Close, Faq, Lines, Ln, Plots, Quote, Sec, Shell } from "@/components/so/ui";
+import { formatRand } from "@/components/gg/format";
 import { localPlans } from "@/content/pricing";
 import { site } from "@/content/site";
 import { pageSocialMeta } from "@/lib/metadata";
@@ -37,6 +38,51 @@ const schema = {
   })),
 };
 
+/** What each plan includes, in plain words. The facts come from localPlans in content/pricing.ts. */
+const DETAIL: { name: string; tone: "canola" | "blue" | "crop"; who: string; plus?: string; items: [string, string][] }[] = [
+  {
+    name: "Start",
+    tone: "canola",
+    who: "For trades and solo businesses that need to be found.",
+    items: [
+      ["Up to 5 pages", "Such as home, services and contact. Polished by hand, with POPIA notices."],
+      ["Your web address", "A .co.za domain, registered in your name."],
+      ["Hosting and backups", "We keep your site online and backed up."],
+      ["Google profile", "We set up and verify your Google Business Profile."],
+      ["AI snapshot", "Every quarter, we check if AI assistants mention your business."],
+      ["1 change a month", "New prices, photos or opening hours? Send them and we update the site."],
+    ],
+  },
+  {
+    name: "Plus",
+    tone: "blue",
+    who: "For local businesses competing for “near me” searches.",
+    plus: "Everything in Start, and:",
+    items: [
+      ["Up to 10 pages", "Including a page for each service in your town."],
+      ["Google updates", "We update your Google profile every month and add 2 posts."],
+      ["Monthly AI report", "How often ChatGPT, Gemini and Google’s AI name you, and who they name instead."],
+      ["Payment link", "Customers can pay you from your site."],
+      ["Review QR code", "Customers scan it to leave you a review."],
+      ["3 changes a month", "Instead of 1."],
+    ],
+  },
+  {
+    name: "Pro",
+    tone: "crop",
+    who: "For busy businesses, or more than one location.",
+    plus: "Everything in Plus, and:",
+    items: [
+      ["Up to 15 pages", "We add a new page every quarter."],
+      ["Weekly Google posts", "We keep your Google profile busy for you."],
+      ["Review replies", "We draft the replies to your Google reviews."],
+      ["Bigger AI report", "Checked from 3 locations, next to your competitors."],
+      ["AI Visibility Fix Pack", "We fix what AI reads about you: your Google profile, service pages and listings."],
+      ["6 changes a month", "Instead of 3."],
+    ],
+  },
+];
+
 const ROWS: [string, string, string, string][] = [
   ["Pages", "Up to 5", "Up to 10", "Up to 15"],
   ["Changes", "1 a month", "3 a month", "6 a month"],
@@ -66,9 +112,31 @@ export default function PricingPage() {
         <Plots as="h1" />
         <Ln t="start" x="r" />
       </Sec>
-      <Sec tone="blue" className="l so-table">
-        <h2 className="h80">What’s in each plan.</h2>
-        <Ln x="l" />
+      {DETAIL.map((p, i) => (
+        <Sec key={p.name} tone={p.tone} id={p.name.toLowerCase()} className={`l so-plan ${i % 2 ? "flip" : ""}`}>
+          <div className="top">
+            <h2 className="h104">{p.name}</h2>
+            <p className="lead">{p.who}</p>
+          </div>
+          <Ln x={i % 2 ? "r" : "l"} />
+          <div className="what">
+            {p.plus ? <p className="plus">{p.plus}</p> : null}
+            <dl>
+              {p.items.map(([what, how]) => (
+                <div key={what}>
+                  <dt>{what}</dt>
+                  <dd>{how}</dd>
+                </div>
+              ))}
+            </dl>
+            <Btn href={`/start-project?plan=local-${p.name.toLowerCase()}`} tone={p.tone === "canola" ? "blue" : undefined}>
+              Choose {p.name}, {formatRand(localPlans[i].monthly)} a month
+            </Btn>
+          </div>
+        </Sec>
+      ))}
+      <Sec tone="soil" className="l so-table">
+        <h2 className="h80">Side by side.</h2>
         <table className="beside">
           <thead>
             <tr>
@@ -108,7 +176,7 @@ export default function PricingPage() {
             </Btn>
           </div>
         </div>
-        <Ln x="r" at={430} on="d" />
+        <Ln x="r" at={470} on="d" />
       </Sec>
       <Sec tone="crop" className="l so-terms">
         <Quote size={52} />
