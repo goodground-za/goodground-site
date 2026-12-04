@@ -53,7 +53,7 @@ export default function InsightsPage() {
   const first = articleCards.find((a) => a.slug.includes("cost")) ?? articleCards[0];
   const rest = articleCards.filter((a) => a !== first);
   return (
-    <Shell tone="crop" here={path} close={<Close title="Ask us/anything." action={{ label: "WhatsApp us", href: site.whatsapp.link }} />}>
+    <Shell tone="crop" here={path} close={<Close title="Ask us/anything." action={{ label: "Contact us", href: "/contact" }} />}>
       <BreadcrumbSchema trail={[{ name: "Articles", path }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <Sec tone="crop" className="so-top so-answers">

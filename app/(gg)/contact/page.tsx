@@ -7,7 +7,7 @@ import { site } from "@/content/site";
 import { pageSocialMeta } from "@/lib/metadata";
 
 const title = { absolute: "Contact GoodGround | Website Development, South Africa" };
-const description = "WhatsApp, email or a one-minute form. GoodGround replies within 1 to 2 business days. Web design from George, for businesses across South Africa.";
+const description = "Email us or fill in a one-minute form. GoodGround replies within 1 to 2 business days. Web design from George, for businesses across South Africa.";
 const path = "/contact";
 
 export const metadata: Metadata = {
@@ -60,11 +60,6 @@ export default function ContactPage() {
       </Sec>
       <Sec tone="blue" className="l so-rows big">
         <Ln x="l" />
-        <a href={site.whatsapp.link}>
-          <strong>WhatsApp us</strong>
-          <span>Opens a chat.</span>
-        </a>
-        <Ln x="r" />
         <a href={`mailto:${site.email}`}>
           <strong>
             {site.email.split("@")[0]}@<wbr />
@@ -72,11 +67,12 @@ export default function ContactPage() {
           </strong>
           <span>Opens your email.</span>
         </a>
-        <Ln x="l" />
+        <Ln x="r" />
         <Link href="/start-project">
           <strong>Start my website</strong>
           <span>A short form. It takes about a minute.</span>
         </Link>
+        <Ln x="l" />
       </Sec>
       <Sec tone="canola" className="l so-where">
         <div className="so-split beside">

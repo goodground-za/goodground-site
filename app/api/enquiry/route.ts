@@ -405,12 +405,10 @@ export async function POST(request: Request) {
     if (websiteUrl) lines.push(`Website: ${websiteUrl}`);
   }
   if (kind === "local-preview" && gbp) lines.push(`Google Business Profile: ${GBP[gbp]}`);
-  if (phone) lines.push(`${kind === "ai-check" ? "WhatsApp" : "Phone"}: ${phone}`);
+  if (phone) lines.push(`Phone: ${phone}`);
   if (plan && isLocal) lines.push(`Plan: ${planSummary(plan)}`, `Deposit: ${depositSummary(plan)}${offer === "new-business" ? ", credited against month 2" : ""}`);
   if (offer) lines.push(`Offer: ${OFFERS[offer]}${offer === "new-business" ? ` (${newBusinessOffer.summary})` : ""}`);
-  if (isLocal || kind === "ai-check") {
-    lines.push(`WhatsApp updates: ${whatsappOptIn ? `YES, consent given ${new Date(now).toISOString()}` : "no"}`);
-  }
+  if (whatsappOptIn) lines.push(`WhatsApp updates: YES, consent given ${new Date(now).toISOString()}`);
   if (kind === "ai-check") lines.push("Consent to run the check: yes", `Marketing opt-in: ${marketingOptIn ? "yes" : "no"}`);
   if (kind === "new-business-offer" && launchTiming) lines.push(`Would like to launch: ${launchTiming}`);
   if (kind === "start-project") {
@@ -613,7 +611,6 @@ function buildAutoReply(input: ReplyInput) {
     "",
     "The GoodGround team",
     site.email,
-    `WhatsApp: ${site.whatsapp.link}`,
   ].join("\n");
 
   const rows = summary
@@ -634,7 +631,7 @@ ${rows ? `<p style="font-size:12px;letter-spacing:0.08em;color:#5f5b66;margin:0 
 <p style="font-size:12px;letter-spacing:0.08em;color:#5f5b66;margin:0 0 6px">WHAT HAPPENS NEXT</p>
 <ol style="margin:0 0 20px;padding-left:20px;font-size:14px;line-height:1.6">${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
 ${links}
-<p style="font-size:14px;line-height:1.6;margin:8px 0 0">The GoodGround team<br>${escapeHtml(site.email)}<br>WhatsApp: ${escapeHtml(site.whatsapp.link)}</p>
+<p style="font-size:14px;line-height:1.6;margin:8px 0 0">The GoodGround team<br>${escapeHtml(site.email)}</p>
 </div></div></body></html>`;
 
   return { subject, text, html };

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRef } from "react";
 
-import { site } from "@/content/site";
 import { mainLinks } from "./links";
 
 /** Phone menu: a full-screen dialog, so focus, Escape and scroll lock come from the browser. */
@@ -39,9 +38,6 @@ export function Menu() {
         <Link href="/start-project" className="so-btn white" onClick={close}>
           Start my website
         </Link>
-        <a href={site.whatsapp.link} className="so-link">
-          WhatsApp us
-        </a>
       </dialog>
     </>
   );

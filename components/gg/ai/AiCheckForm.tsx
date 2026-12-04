@@ -258,7 +258,7 @@ export function AiCheckForm({ full: typedFull, nextRun: typedNextRun }: { full: 
       />
       <div className="ai-form__row">
         <Field label="Email" name="email" idPrefix="ai" type="email" inputMode="email" placeholder="name@business.co.za" autoComplete="email" required maxLength={LIMITS.email} error={errors.email} />
-        <Field label="WhatsApp" name="whatsapp" idPrefix="ai" type="tel" inputMode="tel" placeholder="082 000 0000" autoComplete="tel" optional maxLength={LIMITS.phone} error={errors.whatsapp} />
+        <Field label="Phone" name="whatsapp" idPrefix="ai" type="tel" inputMode="tel" placeholder="082 000 0000" autoComplete="tel" optional maxLength={LIMITS.phone} error={errors.whatsapp} />
       </div>
 
       {/* POPIA: consent to run the check is required; the marketing opt-in is separate and unticked. */}

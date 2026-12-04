@@ -60,7 +60,6 @@ function Header({ tone, home, here }: { tone: Tone; home?: boolean; here?: strin
             {l.label}
           </Link>
         ))}
-        <a href={site.whatsapp.link}>WhatsApp</a>
         <Btn href="/start-project" tone={tone === "canola" ? "blue" : "white"}>
           Start my website
         </Btn>

@@ -388,8 +388,8 @@ export function Onboarding({ token, track = "full", plan = "" }: { token: string
           <p>Your answers are saved on this device. Open this page again in the same browser to carry on where you left off.</p>
           <p>Prefer to carry on from another device? {local ? "Message us" : "Message your project lead"} and we’ll sort it out.</p>
           <div className="ob-later__actions">
-            <ButtonLink href={site.whatsapp.link} variant="outline">
-              WhatsApp us
+            <ButtonLink href={`mailto:${site.email}`} variant="outline">
+              Email us
             </ButtonLink>
             <Button onClick={() => laterSheet.current?.close()}>Got it</Button>
           </div>
@@ -520,9 +520,9 @@ export function Onboarding({ token, track = "full", plan = "" }: { token: string
         <div className="ob-help__need">
           <strong>Stuck on a question?</strong>
           <p>{local ? "Skip it and keep going, or message us." : "Skip it and keep going, or message your GoodGround project lead."}</p>
-          <a href={site.whatsapp.link} target="_blank" rel="noopener noreferrer" className="ob-help__wa">
-            <Icon name="chat" size={16} stroke={2} />
-            WhatsApp us
+          <a href={`mailto:${site.email}`} className="ob-help__wa">
+            <Icon name="mail" size={16} stroke={2} />
+            Email us
           </a>
         </div>
       )}

@@ -96,7 +96,7 @@ const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matche
 const routeOf = (a: Answers) => (a.service === "local" ? "local" : "custom");
 const isPick = (k: StepKey): k is PickKey => k in CHOICES;
 
-function problems(step: StepKey, v: Values, whatsapp: boolean): Wrong {
+function problems(step: StepKey, v: Values): Wrong {
   const bad: Wrong = {};
   const need = (...keys: Key[]) =>
     keys.forEach((k) => {
@@ -109,7 +109,6 @@ function problems(step: StepKey, v: Values, whatsapp: boolean): Wrong {
   if (step === "details") {
     need("fullName", "email");
     if (!bad.email && !EMAIL_RE.test(v.email.trim())) bad.email = "Please check this";
-    if (whatsapp) need("phone");
   }
   return bad;
 }
@@ -117,7 +116,7 @@ function problems(step: StepKey, v: Values, whatsapp: boolean): Wrong {
 /** The first step still waiting for an answer: no link or Back button goes past it. */
 function reach(a: Answers, v: Values) {
   const route = ROUTES[routeOf(a)];
-  const i = route.findIndex((k) => (isPick(k) ? !a[k] : k === "business" ? Object.keys(problems(k, v, false)).length > 0 : true));
+  const i = route.findIndex((k) => (isPick(k) ? !a[k] : k === "business" ? Object.keys(problems(k, v)).length > 0 : true));
   return i < 0 ? route.length - 1 : i;
 }
 
@@ -133,7 +132,6 @@ export function StartJourney({ spots: typed }: { spots: LiveOffer }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [v, setV] = useState<Values>(EMPTY);
-  const [whatsapp, setWhatsapp] = useState(false);
   const [context, setContext] = useState<Context>({ utm: {} });
   const [wrong, setWrong] = useState<Wrong>({});
   const [state, setState] = useState<"idle" | "sending" | "failed" | "sent">("idle");
@@ -252,7 +250,6 @@ export function StartJourney({ spots: typed }: { spots: LiveOffer }) {
     window.history.replaceState(window.history.state, "", url);
     setAnswers({});
     setV(EMPTY);
-    setWhatsapp(false);
     go(0);
   };
 
@@ -265,7 +262,7 @@ export function StartJourney({ spots: typed }: { spots: LiveOffer }) {
       const first = (Object.keys(EMPTY) as Key[]).find((k) => bad[k] && form.elements.namedItem(k));
       if (first) (form.elements.namedItem(first) as HTMLElement).focus();
     };
-    const bad = problems(now, v, track === "local" && whatsapp);
+    const bad = problems(now, v);
     if (Object.keys(bad).length) return show(bad);
     if (now === "business") return go(step + 1);
 
@@ -284,7 +281,7 @@ export function StartJourney({ spots: typed }: { spots: LiveOffer }) {
     };
     const result = await postEnquiry(
       track === "local"
-        ? { ...common, formType: "local-preview", plan: answers.plan, offer, town: v.town, mainServices: v.mainServices, websiteUrl: v.websiteUrl, gbp: v.gbp, whatsappOptIn: whatsapp ? "yes" : undefined }
+        ? { ...common, formType: "local-preview", plan: answers.plan, offer, town: v.town, mainServices: v.mainServices, websiteUrl: v.websiteUrl, gbp: v.gbp }
         : { ...common, formType: "start-project", service: answers.service, size: answers.size, timeline: answers.timeline, intent: context.intent, package: context.pkg },
     );
     if (result.status === "invalid") {
@@ -403,7 +400,7 @@ export function StartJourney({ spots: typed }: { spots: LiveOffer }) {
       </ul>
       {key === "service" ? (
         <p className="alt">
-          Rather talk? <a href={site.whatsapp.link}>WhatsApp us</a>, or email <a href={`mailto:${site.email}`}>{site.email}</a>
+          Rather email? <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
       ) : null}
       {key === "plan" ? (
@@ -458,7 +455,7 @@ export function StartJourney({ spots: typed }: { spots: LiveOffer }) {
       {field("fullName", "Your name", { auto: "name", max: LIMITS.name, full: track === "local" })}
       {track === "custom" ? field("businessName", "Business", { auto: "organization", optional: true, max: LIMITS.business }) : null}
       {field("email", "Email", { auto: "email", type: "email", max: LIMITS.email })}
-      {field("phone", "Phone", { auto: "tel", type: "tel", optional: !(track === "local" && whatsapp), max: LIMITS.phone })}
+      {field("phone", "Phone", { auto: "tel", type: "tel", optional: true, max: LIMITS.phone })}
       <div className="full">
         <label htmlFor="so-message">
           <span>
@@ -467,12 +464,6 @@ export function StartJourney({ spots: typed }: { spots: LiveOffer }) {
         </label>
         <textarea id="so-message" name="message" rows={3} maxLength={LIMITS.message} value={v.message} onChange={(e) => setV((old) => ({ ...old, message: e.target.value }))} />
       </div>
-      {track === "local" ? (
-        <label className="full check">
-          <input type="checkbox" checked={whatsapp} onChange={(e) => setWhatsapp(e.target.checked)} />
-          <span>WhatsApp me updates about my plan. I can stop at any time.</span>
-        </label>
-      ) : null}
       <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="full" role="status">
         {state === "failed" ? (
