@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import type { Metadata } from "next";
 
+import { Old } from "@/components/gg/Old";
 import { Button, ButtonLink } from "@/components/gg/Button";
 import { GgShell } from "@/components/gg/GgShell";
 import { SplitHeading } from "@/components/gg/SplitHeading";
@@ -88,6 +89,7 @@ function Spec({ rows }: { rows: [string, string][] }) {
 
 export default function BrandGuidePage() {
   return (
+    <Old>
     <GgShell crumbs={[{ label: "BRAND GUIDE" }]}>
       <div className="bgd-page">
         {/* Hero --------------------------------------------------------------------------- */}
@@ -423,5 +425,6 @@ export default function BrandGuidePage() {
         </Section>
       </div>
     </GgShell>
+    </Old>
   );
 }

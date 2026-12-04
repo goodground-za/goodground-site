@@ -404,7 +404,7 @@ export function Onboarding({ token, track = "full", plan = "" }: { token: string
       <section className="ob-hero" aria-labelledby="ob-welcome-title">
         <Tag tone="on-dark">{who ? `WELCOME, ${who.toUpperCase()}` : "WELCOME"}</Tag>
         <h1 id="ob-welcome-title" className="ob-hero__title">
-          {local ? "LET’S GET YOUR SITE LIVE." : "LET’S BUILD YOUR BRIEF."}
+          {local ? "Let’s get your site live." : "Let’s build your brief."}
         </h1>
         <p className="ob-hero__lead">
           <span className="ob-hide-phone">
@@ -702,7 +702,7 @@ export function Onboarding({ token, track = "full", plan = "" }: { token: string
           <Icon name="check" size={34} stroke={2.6} />
         </span>
         <h1 id="ob-sent-title" ref={title} tabIndex={-1}>
-          {local ? (who ? `GOT IT. THANK YOU, ${who.toUpperCase()}.` : "GOT IT. THANK YOU.") : who ? `BRIEF RECEIVED. THANK YOU, ${who.toUpperCase()}.` : "BRIEF RECEIVED. THANK YOU."}
+          {who ? `Got it. Thank you, ${who}.` : "Got it. Thank you."}
         </h1>
         <p>
           {local

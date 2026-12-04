@@ -48,8 +48,8 @@
   --gg-light-hover: #f1eee8;
 
   /* Type */
-  --gg-font-display: var(--font-oswald), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
-  --gg-font-body: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --gg-font-display: var(--so-display), "Arial Black", ui-sans-serif, system-ui, sans-serif;
+  --gg-font-body: var(--so-body), ui-sans-serif, system-ui, sans-serif;
 
   /* Layout — mobile first; tablet and desktop below */
   --gg-gutter: 20px;

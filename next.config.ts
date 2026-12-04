@@ -110,6 +110,10 @@ const nextConfig: NextConfig = {
       // Website Launch result pages (and the /api/website-launch route, now removed) are retired.
       { source: "/website-launch/enquiry-received", destination: "/thanks?form=new-business-offer", permanent: true },
       { source: "/website-launch/enquiry-problem", destination: "/website-launch", permanent: true },
+      // Retired with the December 2026 redesign: we don't build online shops, and
+      // the case study described the site this one replaced.
+      { source: "/services/retail-and-small-brands", destination: "/services", permanent: true },
+      { source: "/work/goodground-site", destination: "/work", permanent: true },
     ];
   },
   images: {

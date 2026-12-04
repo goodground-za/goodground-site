@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { ServiceDetailPage } from "@/components/gg/service-detail/ServiceDetailPage";
+import { Service } from "@/components/so/Service";
 import { servicePages } from "@/content/servicePages";
 import { pageSocialMeta } from "@/lib/metadata";
 
@@ -15,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ServiceDetailPage slug="google-ads" />;
+  return <Service slug="google-ads" />;
 }

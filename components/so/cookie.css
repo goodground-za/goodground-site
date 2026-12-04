@@ -1,0 +1,25 @@
+/* The cookie question. It sits in the root layout, outside every page's .so scope. */
+.so-cookie {
+  position: fixed;
+  z-index: 90;
+  inset: auto 0 0;
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px max(18px, env(safe-area-inset-bottom));
+  background: #17110e;
+  color: #fff;
+  font: 400 16px/1.4 var(--so-body), "Helvetica Neue", Arial, sans-serif;
+  animation: so-cookie 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.so-cookie p { margin: 0; }
+.so-cookie a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+.so-cookie div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.so-cookie button { min-height: 48px; padding: 0 28px; border: 0; background: #fff; color: #17110e; font: inherit; font-weight: 600; cursor: pointer; }
+.so-cookie :focus-visible { outline: 3px solid #f4c21f; outline-offset: 3px; box-shadow: none !important; }
+@media (hover: hover) {
+  .so-cookie button:hover { background: #f4c21f; }
+}
+@media (min-width: 760px) {
+  .so-cookie { grid-template-columns: 1fr auto; align-items: center; gap: 32px; padding: 14px 24px; }
+}
+@keyframes so-cookie { from { transform: translateY(100%); } }

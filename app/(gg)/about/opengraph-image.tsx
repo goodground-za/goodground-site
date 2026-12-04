@@ -7,6 +7,6 @@ export const contentType = OG_CONTENT_TYPE;
 export default async function Image() {
   return renderOgCard({
     eyebrow: "About",
-    title: "Every business deserves a strong foundation.",
+    title: "Where you plant matters.",
   });
 }

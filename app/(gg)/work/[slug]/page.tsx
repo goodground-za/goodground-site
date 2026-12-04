@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
-import { CasePage } from "@/components/gg/case/CasePage";
 import { Case, hasStory } from "@/components/so/Case";
 import { caseStudies, getCaseStudy } from "@/content/caseStudies";
 import { site } from "@/content/site";
@@ -44,8 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const study = getCaseStudy(slug);
-  if (!study) notFound();
-  if (!hasStory(slug)) return <CasePage study={study} />;
+  if (!study || !hasStory(slug)) notFound();
 
   const schema = {
     "@context": "https://schema.org",

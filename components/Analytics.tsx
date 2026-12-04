@@ -3,9 +3,8 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Button } from "@/components/gg/Button";
-import { Icon } from "@/components/gg/Icon";
 import { REOPEN_EVENT, setConsent, useConsent, type Consent } from "@/lib/consent";
+import "@/components/so/cookie.css";
 
 /**
  * Note on pageviews: <GoogleAnalytics> only injects the gtag snippet — it does
@@ -56,29 +55,19 @@ export function Analytics({ gaId }: { gaId?: string }) {
       {gaId && consent === "granted" ? <GoogleAnalytics gaId={gaId} /> : null}
 
       {showBanner ? (
-        // Redesign look: a plum card on the .gg scope (tokens, buttons and focus ring come from
-        // gg.css, which the root layout loads). CSS-only mount animation, no framer-motion: this sits
-        // in the root layout, so a library here would ship to every page. No exit animation (dismiss
-        // just unmounts). On phones it clears the sticky bottom bars (Pricing, Industry, Website
-        // launch) by sitting above them.
-        <div role="region" aria-label="Cookie consent" className="gg gg-cookie">
-          <div className="gg-cookie__card">
-            <span className="gg-cookie__icon" aria-hidden="true">
-              <Icon name="cookie" size={22} stroke={2} />
-            </span>
-            <p className="gg-cookie__text">
-              We’d like to use analytics cookies to see which pages people find useful. Nothing loads until you agree, and we never sell your data.{" "}
-              <Link href="/legal#sec-cookies">Read our cookie policy</Link>.
-            </p>
-            {/* Equal weight, equal width on phones, so neither choice is pushed. */}
-            <div className="gg-cookie__actions">
-              <Button variant="light" onClick={() => choose("denied")}>
-                Decline
-              </Button>
-              <Button variant="coral" onClick={() => choose("granted")}>
-                Accept
-              </Button>
-            </div>
+        // CSS-only entrance: this sits in the root layout, so a library here would ship to every page.
+        <div role="region" aria-label="Cookie consent" className="so-cookie">
+          <p>
+            May we count visits? Nothing loads until you say yes. <Link href="/legal#sec-cookies">Cookie policy</Link>
+          </p>
+          {/* Equal weight, so neither choice is pushed. */}
+          <div>
+            <button type="button" onClick={() => choose("denied")}>
+              No
+            </button>
+            <button type="button" onClick={() => choose("granted")}>
+              Yes
+            </button>
           </div>
         </div>
       ) : null}

@@ -36,7 +36,6 @@
   - [Hospitality and food](https://www.goodground.co.za/services/hospitality-and-food)
   - [Health and wellness](https://www.goodground.co.za/services/health-and-wellness)
   - [Professional and consulting](https://www.goodground.co.za/services/professional-and-consulting)
-  - [Retail and small brands](https://www.goodground.co.za/services/retail-and-small-brands)
   - [Non-profits and community](https://www.goodground.co.za/services/non-profits-and-community)
 - [Pricing](https://www.goodground.co.za/pricing): The monthly Local plans, the four custom packages with both payment options worked out per price, and Full Service.
 - [New Business Offer](https://www.goodground.co.za/website-launch): First month of Local Start free for new businesses, with this month's availability.
@@ -45,7 +44,6 @@
   - [Renovation Solutions](https://www.goodground.co.za/work/renovation-solutions): Client website for a Brackenfell renovation contractor, with photo galleries for five real projects, before and after sliders, area pages and a quote form. Lighthouse 100 for accessibility, best practices and SEO.
   - [B3TTER](https://www.goodground.co.za/work/b3tter-bottle): Concept product page for an insulated bottle brand. Lighthouse 100 for accessibility and best practices.
   - [Point Break Surf Academy](https://www.goodground.co.za/work/point-break-surf): Concept booking site for a fictional surf school, with a price calculator that runs in the browser and no backend.
-  - [GoodGround](https://www.goodground.co.za/work/goodground-site): This site, built and audited the same way we build for clients.
   - [Sunbird Early Learners](https://www.goodground.co.za/work/sunbird-early-learners): Concept site for a fictional preschool, built from one reference photo, with a visit-booking and enrolment flow that needs no server.
 - [About](https://www.goodground.co.za/about): Who GoodGround is and why the studio was founded.
 - [Insights](https://www.goodground.co.za/insights): Articles on websites for South African businesses.

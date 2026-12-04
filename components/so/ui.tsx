@@ -7,7 +7,7 @@ import { Btn } from "./Btn";
 import { CookieLink } from "./CookieLink";
 import { soFonts } from "./fonts";
 import { Line } from "./Line";
-import { industryLinks, mainLinks } from "./links";
+import { industryLinks, mainLinks, serviceLinks } from "./links";
 import { Menu } from "./Menu";
 import "./so.css";
 
@@ -87,11 +87,21 @@ function Footer() {
             </li>
           ))}
           <li>
+            <Link href="/faq">FAQ</Link>
+          </li>
+          <li>
             <Link href="/legal">Legal</Link>
           </li>
           <li>
             <CookieLink />
           </li>
+        </ul>
+        <ul>
+          {serviceLinks.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href}>{l.label}</Link>
+            </li>
+          ))}
         </ul>
         <ul>
           <li>Websites for:</li>
@@ -188,6 +198,7 @@ const PLOTS = [
 
 /** The three plans, as plots of land. Each small box is a page you get. */
 export function Plots({ as: H = "h2" }: { as?: "h1" | "h2" }) {
+  const Name = H === "h1" ? "h2" : "h3";
   return (
     <>
       <div className="so-plots__head">
@@ -203,7 +214,7 @@ export function Plots({ as: H = "h2" }: { as?: "h1" | "h2" }) {
                 <i key={i} />
               ))}
             </div>
-            <h3>{p.name}</h3>
+            <Name className="name">{p.name}</Name>
             <p className="price">
               <strong>{p.price}</strong> <span>a month</span>
             </p>

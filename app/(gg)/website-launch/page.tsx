@@ -1,402 +1,67 @@
-import type { CSSProperties } from "react";
-import Image from "next/image";
 import type { Metadata } from "next";
 
-import { BreadcrumbSchema } from "@/components/Breadcrumbs";
-import { FAQSchema } from "@/components/Schema";
-import { GgShell } from "@/components/gg/GgShell";
-import { Icon } from "@/components/gg/Icon";
-import { formatRand } from "@/components/gg/format";
-import { ButtonLink } from "@/components/gg/Button";
-import Link from "next/link";
-import { LinkedCard, ArrowChip } from "@/components/gg/LinkedCard";
-import { Resp } from "@/components/gg/Resp";
-import { SectionHeader } from "@/components/gg/SectionHeader";
-import { SplitHeading } from "@/components/gg/SplitHeading";
-import { Tag } from "@/components/gg/Tag";
-import { PlanTermButton } from "@/components/gg/shared/PlanTermModal";
-import { AvailabilityButton } from "@/components/gg/launch/AvailabilityButton";
-import { LiveAvailabilityProvider } from "@/components/gg/launch/AvailabilityContext";
-import {
-  buildAvailability,
-  criteria,
-  firstMonths,
-  growChoices,
-  heroChecklist,
-  keyFacts,
-  launchFaqItems,
-  launchWorkSlugs,
-  moments,
-  steps,
-  type Availability,
-} from "@/components/gg/launch/data";
-import { EligibilityChecker } from "@/components/gg/launch/EligibilityChecker";
-import { FormCopy, HeroPill, IntakeCalendar, OfferCard } from "@/components/gg/launch/LiveParts";
-import { IncludedGroups } from "@/components/gg/launch/IncludedGroups";
-import { LaunchFaq } from "@/components/gg/launch/LaunchFaq";
-import { LaunchForm } from "@/components/gg/launch/LaunchForm";
-import { OfferViewTracker } from "@/components/gg/launch/OfferViewTracker";
-import { StickyBar } from "@/components/gg/launch/StickyBar";
-import { workProjects } from "@/components/gg/work/data";
+import { Hero, ServiceData } from "@/components/so/Service";
+import { Close, Faq, Ln, Sec, Shell } from "@/components/so/ui";
 import { newBusinessOffer } from "@/content/newBusinessOffer";
-import { localPlans, PLAN_TERM_LABEL } from "@/content/pricing";
-import { launchOffer, launchRoute } from "@/content/websiteLaunch";
-import { site } from "@/content/site";
-import { typedOfferSpots } from "@/lib/liveCounters";
 import { pageSocialMeta } from "@/lib/metadata";
-import "@/components/gg/launch/launch.css";
+
+const title = { absolute: newBusinessOffer.seo.title };
+const description = newBusinessOffer.seo.description;
+const path = newBusinessOffer.path;
 
 export const metadata: Metadata = {
-  title: { absolute: launchRoute.title },
-  description: launchRoute.description,
-  alternates: { canonical: launchRoute.path },
-  ...pageSocialMeta({ title: { absolute: launchRoute.title }, description: launchRoute.description, path: launchRoute.path }),
+  title,
+  description,
+  alternates: { canonical: path },
+  ...pageSocialMeta({ title, description, path }),
 };
 
-const localStart = localPlans.find((plan) => plan.slug === newBusinessOffer.planSlug)!;
-const monthly = formatRand(localStart.monthly);
+const MONTHS: [string, string][] = [
+  ["Month 1: free", "You pay nothing."],
+  ["Month 2: paid", "Your deposit covers it."],
+  ["Month 3: R950", "The same every month, to the end of your 12-month plan."],
+];
 
-/**
- * Offer: the first month costs 0 ZAR, then Local Start's monthly price, both as
- * UnitPriceSpecification, plus the eligibility and availability (InStock or
- * SoldOut). The page is static, so availability is the typed count at build.
- */
-function LaunchSchema({ availability }: { availability: Availability }) {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: launchOffer.name,
-    serviceType: "Website design and development for new businesses",
-    description: launchRoute.description,
-    url: `${site.url}${launchRoute.path}`,
-    provider: { "@type": "Organization", name: site.legalName, url: site.url },
-    areaServed: { "@type": "Country", name: "South Africa" },
-    audience: { "@type": "Audience", audienceType: "New businesses without an existing website" },
-    offers: {
-      "@type": "Offer",
-      name: launchOffer.name,
-      description: `${launchOffer.eligibility} ${launchOffer.includedFees} ${newBusinessOffer.depositLine}`,
-      priceCurrency: "ZAR",
-      availability: availability.soldOut ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
-      eligibleCustomerType: "New businesses without a website",
-      priceSpecification: [
-        { "@type": "UnitPriceSpecification", name: "First month free", price: 0, priceCurrency: "ZAR", unitCode: "MON", billingDuration: 1 },
-        { "@type": "UnitPriceSpecification", name: "Local Start, from month 2", price: localStart.monthly, priceCurrency: "ZAR", unitCode: "MON" },
-      ],
-      url: `${site.url}${launchRoute.path}`,
-    },
-  };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
-}
+const FAQ: [string, string][] = [
+  ["Who can get it?", "New businesses without a website. It’s not for redesigns."],
+  ["I have a Facebook page. Does that count?", "No. You can still get the offer."],
+  ["What do I pay to start?", "A deposit of R950. It pays for your second month."],
+  ["What else is free?", "A business mailbox, for 12 months."],
+  ["How many spaces are there?", "Two a month. When they’re gone, you join the waitlist."],
+];
 
-export default function WebsiteLaunchPage() {
-  // Static page: built from the typed count; LiveAvailabilityProvider swaps in the live one after load.
-  const availability = buildAvailability(typedOfferSpots());
-  const projects = launchWorkSlugs
-    .map((slug) => workProjects.find((p) => p.slug === slug))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+const go = { label: "Claim the offer", href: "/start-project?offer=new-business&ref=offer" };
 
+export default function OfferPage() {
   return (
-    <GgShell crumbs={[{ label: "NEW BUSINESS OFFER" }]} footer={{ stickyBar: true }}>
-      <LiveAvailabilityProvider initial={availability}>
-      <div className="ln-page">
-        <BreadcrumbSchema trail={[{ name: "New Business Offer", path: launchRoute.path }]} />
-        <FAQSchema items={launchFaqItems.map((i) => ({ question: i.question, answer: i.answer.join(" ") }))} id="launch-faq" />
-        <LaunchSchema availability={availability} />
-        <OfferViewTracker />
-
-        {/* 01 · Hero + offer card ------------------------------------------------ */}
-        <section id="gg-launch-hero" className="hm-section hm-section--canvas ln-hero" aria-labelledby="ln-title">
-          <div className="gg-wrap">
-            <div className="ln-hero__grid">
-              <div className="ln-hero__copy" data-reveal="header">
-                <div className="ln-hero__tags" data-part="tag">
-                  <Tag tone="coral" className="ln-hero__tag">
-                    NEW BUSINESS OFFER
-                  </Tag>
-                  <HeroPill />
-                </div>
-                <SplitHeading as="h1" id="ln-title" className="gg-display-l ln-h1" text="YOUR FIRST WEBSITE. FIRST MONTH FREE." />
-                <p className="gg-lead ln-hero__lead" data-part="sub">
-                  <Resp
-                    long="Give your new business a professional place online, designed to help customers understand your services, trust your business and get in touch. We handle the planning, design and launch. You focus on getting your business started."
-                    short="For new businesses without a website. We plan, design and launch it; you focus on your business."
-                  />
-                </p>
-                <div className="ln-hero__buttons" data-part="cta">
-                  <AvailabilityButton placement="hero" />
-                  <ButtonLink href="#whats-included" variant="outline">
-                    What’s included
-                  </ButtonLink>
-                </div>
-              </div>
-
-              <OfferCard checklist={heroChecklist} />
-            </div>
-
-            <ul className="ln-facts" data-reveal="stagger" style={{ "--gg-stagger-step": "80ms" } as CSSProperties}>
-              {keyFacts.map((fact) => (
-                <li key={fact.title}>
-                  <span className="ln-facts__icon" aria-hidden="true">
-                    <Icon name={fact.icon} size={20} stroke={2} />
-                  </span>
-                  <span>
-                    <strong>
-                      {fact.title === PLAN_TERM_LABEL ? <PlanTermButton placement="launch-facts">{PLAN_TERM_LABEL}</PlanTermButton> : fact.title}
-                    </strong>
-                    <span>{fact.body}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* 02 · Why it matters ---------------------------------------------------- */}
-        <section className="hm-section hm-section--surface ln-journey" aria-label="Why it matters">
-          <div className="gg-wrap">
-            <SectionHeader
-              tag="WHY IT MATTERS"
-              heading="Give people a clear next step when they hear about your business."
-              layout="split"
-              sub="We plan your first website around these three moments, so potential customers can understand your business and act with confidence."
-              subClassName="hm-hide-phone"
-            />
-            <ol className="ln-moments" data-reveal="stagger" style={{ "--gg-stagger-step": "120ms" } as CSSProperties}>
-              {moments.map((moment, i) => (
-                <li key={moment.n} className="ln-moment-slot">
-                  <div className={`ln-moment ln-moment--${moment.tone}`}>
-                    <span className="ln-moment__n">{moment.n}</span>
-                    <span className="ln-moment__icon" aria-hidden="true">
-                      <Icon name={moment.icon} size={24} stroke={2} />
-                    </span>
-                    <h3>{moment.title}</h3>
-                    <p>{moment.body}</p>
-                  </div>
-                  {i < moments.length - 1 ? (
-                    <span className="ln-moment__arrow" aria-hidden="true">
-                      <Icon name="chev" size={18} stroke={2.2} />
-                    </span>
-                  ) : null}
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* 03 · Is this you? ------------------------------------------------------ */}
-        <section className="hm-section hm-section--canvas ln-eligible" aria-labelledby="ln-eligible-title">
-          <div className="gg-wrap ln-eligible__grid">
-            <div className="ln-eligible__copy">
-              <SectionHeader tag="IS THIS YOU?" tagTone="plum" heading="Made for brand-new businesses." headingClass="gg-h2 ln-h2" id="ln-eligible-title" />
-              <ul className="ln-criteria" data-reveal="stagger" style={{ "--gg-stagger-step": "80ms" } as CSSProperties}>
-                {criteria.yes.map((line, i) => (
-                  <li key={line} className="is-yes">
-                    <span className="ln-criteria__chip" aria-hidden="true">
-                      <Icon name="check" size={14} stroke={2.8} />
-                    </span>
-                    <Resp long={line} short={criteria.yesShort[i]} />
-                  </li>
-                ))}
-                <li className="is-no">
-                  <span className="ln-criteria__chip" aria-hidden="true">
-                    <Icon name="x" size={14} stroke={2.8} />
-                  </span>
-                  <Resp long={criteria.no} short={criteria.noShort} />
-                </li>
-              </ul>
-            </div>
-            <div className="ln-eligible__checker" data-reveal="fade-up">
-              <EligibilityChecker />
-            </div>
-          </div>
-        </section>
-
-        {/* 04 · What's included --------------------------------------------------- */}
-        <section id="whats-included" className="hm-section hm-section--surface ln-included" aria-labelledby="ln-included-title">
-          <div className="gg-wrap">
-            <SectionHeader
-              tag="WHAT’S INCLUDED"
-              heading="Your first website, with the setup handled."
-              layout="split"
-              id="ln-included-title"
-              sub="An agreed scope, a planned launch and a website designed around your business goals, through one clear process."
-              subClassName="hm-hide-phone"
-            />
-            <IncludedGroups />
-            <div className="ln-summary" data-reveal="fade-up">
-              <p>That’s your whole first website: planned, built, launched and submitted to Google.</p>
-              <AvailabilityButton placement="inclusions" />
-            </div>
-          </div>
-        </section>
-
-        {/* 05 · The numbers ------------------------------------------------------- */}
-        <section className="hm-section hm-section--canvas ln-numbers" aria-labelledby="ln-numbers-title">
-          <div className="gg-wrap">
-            <SectionHeader
-              tag="THE NUMBERS"
-              tagTone="coral"
-              heading={`${formatRand(0)} for the first month. Then ${monthly}. No surprises.`}
-              layout="split"
-              id="ln-numbers-title"
-              sub={`${newBusinessOffer.depositLine} One clear monthly amount after that, and an easy way to grow when you’re ready.`}
-              subClassName="hm-hide-phone"
-            />
-            <div className="ln-money">
-              <div className="ln-timeline" data-reveal="group">
-                <div className="ln-timeline__head">
-                  <h3>Your first 3 months</h3>
-                  <p className="gg-number">{monthly} deposit to start</p>
-                </div>
-                <ol className="ln-months">
-                  {firstMonths.map((month, i) => (
-                    <li key={month.n} style={{ "--i": i } as CSSProperties}>
-                      <span className={i === 0 ? "ln-months__bar is-first" : "ln-months__bar"}>{month.amount}</span>
-                      <span className="ln-months__text">
-                        <strong>{month.label}</strong>
-                        <span>{month.body}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-                <ul className="ln-ticks">
-                  <li>
-                    <Icon name="check" size={14} stroke={2.6} />
-                    First month free
-                  </li>
-                  <li>
-                    <Icon name="check" size={14} stroke={2.6} />
-                    Your deposit covers month two
-                  </li>
-                  <li>
-                    <Icon name="check" size={14} stroke={2.6} />
-                    <span>
-                      {monthly} a month after that, on a <PlanTermButton placement="launch-numbers">{PLAN_TERM_LABEL}</PlanTermButton>
-                    </span>
-                  </li>
-                </ul>
-              </div>
-              <div className="ln-after" data-reveal="fade-up" data-delay={120}>
-                <h3>Grow when you’re ready</h3>
-                <ul>
-                  {growChoices.map((choice) => (
-                    <li key={choice.title}>
-                      <Link href={choice.href} className="ln-after__link">
-                        <span className="ln-after__icon" aria-hidden="true">
-                          <Icon name={choice.icon} size={18} stroke={2} />
-                        </span>
-                        <span className="ln-after__text">
-                          <strong>{choice.title}</strong>
-                          <span>{choice.body}</span>
-                        </span>
-                        <span className="ln-after__go" aria-hidden="true">
-                          <Icon name="chev" size={16} stroke={2.2} />
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 06 · Our approach ------------------------------------------------------ */}
-        <section className="hm-section hm-section--surface ln-work" aria-labelledby="ln-work-title">
-          <div className="gg-wrap">
-            <SectionHeader
-              tag="OUR APPROACH"
-              heading="See how we approach website design."
-              layout="split"
-              id="ln-work-title"
-              sub="Open a project. Try the navigation. Follow the enquiry process."
-              subClassName="hm-hide-phone"
-            />
-            <ul className="ln-work__grid" data-reveal="stagger" style={{ "--gg-stagger-step": "100ms" } as CSSProperties}>
-              {projects.map((project) => (
-                <li key={project.slug}>
-                  <LinkedCard href={`/work/${project.slug}`} className="ln-wcard">
-                    <span className="ln-wcard__img gg-card__cover">
-                      <Image
-                        src={project.image}
-                        alt={project.imageAlt}
-                        width={720}
-                        height={440}
-                        sizes="(min-width: 1200px) 360px, (min-width: 768px) 33vw, 100vw"
-                        className="ln-wcard__pic"
-                      />
-                    </span>
-                    <span className="ln-wcard__row">
-                      <span className="ln-wcard__text">
-                        <span className="ln-wcard__title">{project.title}</span>
-                        <span className="ln-wcard__type">{project.kind === "studio" ? "Our own site" : "Concept build"}</span>
-                      </span>
-                      <ArrowChip size={36} />
-                    </span>
-                  </LinkedCard>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* 07 · Intake ------------------------------------------------------------ */}
-        <section className="hm-section hm-section--canvas ln-intake" aria-labelledby="ln-intake-title">
-          <div className="gg-wrap ln-intake__grid">
-            <div className="ln-intake__copy" data-reveal="header">
-              <Tag tone="coral" data-part="tag">
-                LIMITED INTAKE
-              </Tag>
-              <SplitHeading as="h2" id="ln-intake-title" className="gg-h2 ln-h2" text="Two new businesses each month." />
-              <p className="gg-lead" data-part="sub">
-                We open two spaces through this promotion each month, so every business gets proper time for planning, design,
-                development and testing. Once they’re booked, we’ll discuss the next available intake with you.
-              </p>
-            </div>
-            <IntakeCalendar />
-          </div>
-        </section>
-
-        {/* 08 · How it works ------------------------------------------------------ */}
-        <section className="hm-section hm-section--surface ln-steps-section" aria-labelledby="ln-steps-title">
-          <div className="gg-wrap">
-            <SectionHeader tag="HOW IT WORKS" heading="From your business idea to your first website." id="ln-steps-title" />
-            <ol className="ln-steps" data-reveal="group">
-              {steps.map((step, i) => (
-                <li key={step.n} className={i === steps.length - 1 ? "is-last" : undefined} style={{ "--i": i } as CSSProperties}>
-                  <div className="ln-steps__rail">
-                    <span className="ln-steps__dot">{step.n}</span>
-                    <span className="ln-steps__line" aria-hidden="true" />
-                  </div>
-                  <div className="ln-steps__card">
-                    <h3>{step.title}</h3>
-                    <p>{step.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* 09 · FAQ --------------------------------------------------------------- */}
-        <section className="hm-section hm-section--canvas ln-faq-section" aria-label="Your questions, answered">
-          <div className="gg-wrap">
-            <LaunchFaq />
-          </div>
-        </section>
-
-        {/* 10 · Check availability (form) ------------------------------------------ */}
-        <section id="check-availability" className="hm-section hm-section--plum ln-form-section" aria-labelledby="ln-form-title">
-          <div className="gg-wrap ln-form-grid">
-            <FormCopy />
-            <LaunchForm />
-          </div>
-        </section>
-
-        <StickyBar />
-      </div>
-      </LiveAvailabilityProvider>
-    </GgShell>
+    <Shell tone="canola" close={<Close title="Put down/roots." action={go} />}>
+      <ServiceData name={newBusinessOffer.name} description={description} path={path} faq={FAQ} />
+      <Hero
+        tone="canola"
+        h1="New business?/First month/free."
+        lead="Your first website, on the Start plan."
+        go={go}
+        from="R950 a month after that, on a 12-month plan."
+        icon="M270 560 L270 250|M270 345 C270 215 170 150 60 160 C60 275 150 345 270 345|M270 250 C270 130 360 70 480 80 C480 190 390 250 270 250|M0 560 L430 560 C500 560 540 600 540 680"
+      />
+      <section className="blue l so-next" aria-label="What you pay">
+        <div className="in">
+          <Ln x="l" at={180} on="d" />
+          <Ln x="l" at={34} on="m" />
+          <ol>
+            {MONTHS.map(([name, text]) => (
+              <li key={name}>
+                <h2>{name}</h2>
+                <p className="lead">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <Sec tone="crop" className="l so-ask so-group">
+        <Ln x="r" at={130} on="d" />
+        <Faq title="The offer,/plainly." items={FAQ} />
+      </Sec>
+    </Shell>
   );
 }

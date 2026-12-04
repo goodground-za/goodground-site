@@ -1,3 +1,7 @@
+SPECIAL GOTHIC EXPANDED ONE (app/_og)
+
+Licensed under the SIL Open Font License, Version 1.1, copied below.
+
 OSWALD
 
 Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)

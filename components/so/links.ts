@@ -14,3 +14,12 @@ export const industryLinks = [
   { label: "Professionals", href: "/services/professional-and-consulting" },
   { label: "Non-profits", href: "/services/non-profits-and-community" },
 ];
+
+export const serviceLinks = [
+  { label: "SEO", href: "/services/seo" },
+  { label: "AI visibility", href: "/services/ai-visibility" },
+  { label: "Google Ads", href: "/services/google-ads" },
+  { label: "Meta Ads", href: "/services/meta-ads" },
+  { label: "Redesigns", href: "/services/website-redesign" },
+  { label: "All services", href: "/services" },
+];

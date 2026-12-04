@@ -40,6 +40,9 @@ export default function HomePage() {
         />
       }
     >
+      {/* The painted logo is a CSS background, so it is asked for early here. */}
+      <link rel="preload" as="image" href="/so/logo-stacked.webp" media="(max-width: 759px)" />
+      <link rel="preload" as="image" href="/so/logo-wide.webp" media="(min-width: 760px)" />
       <HomeSchema />
       <ServicesSchema services={services} />
       <section className="soil so-home-hero">

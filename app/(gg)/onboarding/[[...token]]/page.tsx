@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 
 import { Onboarding } from "@/components/gg/onboarding/Onboarding";
 import { parsePlan, parseTrack } from "@/components/gg/onboarding/steps";
+import "@/components/gg/gg.css";
 import "@/components/gg/home/home.css";
 import "@/components/gg/onboarding/onboarding.css";
+import "@/components/so/onboard.css";
 
 // Private working document sent by link: never indexed, never in the sitemap, never linked from the site.
 export const metadata: Metadata = {
@@ -27,7 +29,7 @@ export default async function OnboardingPage({ params, searchParams }: { params:
   const track = parseTrack(first(query.track));
   const plan = track === "local" ? parsePlan(first(query.plan)) : "";
   return (
-    <div className="gg">
+    <div className="gg so-onb">
       <Onboarding token={key} track={track} plan={plan} />
     </div>
   );

@@ -1,45 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 import { Analytics } from "@/components/Analytics";
+import { soFonts } from "@/components/so/fonts";
 import { site } from "@/content/site";
 import "./globals.css";
-// Redesign foundations (Oct 2026). Namespaced --gg-*/.gg-*, so it changes
-// nothing on pages that have not moved over yet.
-import "@/components/gg/gg.css";
-
-// The site's typefaces: Oswald for display, IBM Plex Sans for body.
-//
-// Self-hosted woff2 from the delivered homepage package rather than
-// next/font/google, because the licences travel with the files
-// (public/fonts/font-licenses.txt) and the subsetting is already done.
-//
-// These replaced Parkinsans/Instrument Sans on 2026-09-11 when the homepage
-// design went site-wide. Both of those were removed the same day: the @theme
-// block in globals.css no longer references their variables, so they were two
-// Google Font families downloaded on every page for nothing.
-const oswald = localFont({
-  variable: "--font-oswald",
-  display: "swap",
-  fallback: ["Arial Narrow", "ui-sans-serif", "system-ui", "sans-serif"],
-  adjustFontFallback: false,
-  src: [
-    { path: "../public/fonts/oswald-500.woff2", weight: "500", style: "normal" },
-    // 600 is the redesign's MENU label and a few display numbers (Oct 2026).
-    { path: "../public/fonts/oswald-600.woff2", weight: "600", style: "normal" },
-    { path: "../public/fonts/oswald-700.woff2", weight: "700", style: "normal" },
-  ],
-});
-
-// The Plex file is a variable font (Google serves the same file for 400, 500
-// and 600 — checked by hash), so one file covers the redesign's Medium and
-// SemiBold too. Declaring the range stops the browser faking bold from 400.
-const ibmPlexSans = localFont({
-  variable: "--font-ibm-plex-sans",
-  display: "swap",
-  fallback: ["ui-sans-serif", "system-ui", "Segoe UI", "sans-serif"],
-  adjustFontFallback: false,
-  src: [{ path: "../public/fonts/ibm-plex-sans-400.woff2", weight: "400 600", style: "normal" }],
-});
 
 /**
  * Runs before first paint (redesign motion note 12:150):
@@ -50,9 +13,9 @@ const ibmPlexSans = localFont({
  */
 const headScript = `(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('gg-motion')==='off')d.dataset.motion='off'}catch(e){}})()`;
 
-// Browser bar colour: the canvas token (--gg-canvas), as in app/manifest.ts.
+// Browser bar colour: the soil, as in app/manifest.ts.
 export const viewport: Viewport = {
-  themeColor: "#f7f7f4",
+  themeColor: "#a23a17",
 };
 
 export const metadata: Metadata = {
@@ -106,7 +69,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en-ZA"
       data-scroll-behavior="smooth"
-      className={`${oswald.variable} ${ibmPlexSans.variable} h-full`}
+      className={`${soFonts} h-full`}
       suppressHydrationWarning
     >
       <head>

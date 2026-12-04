@@ -7,6 +7,6 @@ export const contentType = OG_CONTENT_TYPE;
 export default async function Image() {
   return renderOgCard({
     eyebrow: "Legal",
-    title: "Legal notice, privacy policy and terms.",
+    title: "Legal.",
   });
 }

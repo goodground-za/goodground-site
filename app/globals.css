@@ -1,21 +1,19 @@
 @import "tailwindcss";
 
 /*
-  Base layer for the whole site. The design tokens live in components/gg/gg.css
-  (--gg-*); the old ht-* palette, radius, shadow and type-scale tokens were
-  removed when the last page moved onto the redesign. Tailwind v4 has no config
-  file: @theme is the equivalent layer, and only the two font tokens that the
-  base layer below reads are kept here.
+  Base layer for the whole site. Colours are the ones in components/so/so.css.
+  Tailwind v4 has no config file: @theme is the equivalent layer, and only the
+  two font tokens that the base layer below reads are kept here.
 */
 @theme {
-  --font-heading: var(--font-oswald), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--so-display), "Arial Black", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--so-body), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--gg-canvas);
+    background-color: #a23a17;
     /* Hard guard against any horizontal scroll from decorative overflow
        (bleed images, full-bleed sections). `clip` (not `hidden`) doesn't
        create a scroll container, so the sticky nav keeps working and
@@ -24,8 +22,8 @@
   }
 
   body {
-    background-color: var(--gg-canvas);
-    color: var(--gg-ink);
+    background-color: #a23a17;
+    color: #17110e;
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -39,14 +37,14 @@
     still carry the brand.
   */
   ::selection {
-    background-color: var(--gg-coral);
-    color: var(--gg-ink);
+    background-color: #f4c21f;
+    color: #17110e;
   }
 
   html {
-    caret-color: var(--gg-coral);
-    accent-color: var(--gg-coral);
-    scrollbar-color: var(--gg-ink) var(--gg-canvas);
+    caret-color: #1b3fc4;
+    accent-color: #1b3fc4;
+    scrollbar-color: #17110e #f1ece8;
   }
 
   /* Chrome/Safari ignore scrollbar-color; these give them the same treatment
@@ -58,17 +56,17 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--gg-canvas);
+    background: #f1ece8;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--gg-ink);
-    border: 3px solid var(--gg-canvas);
+    background: #17110e;
+    border: 3px solid #f1ece8;
     border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--gg-coral-text);
+    background: #1b3fc4;
   }
 
   /* Parkinsans for every heading, per the client. `text-wrap:
@@ -99,15 +97,16 @@
     visible on orange). The real `outline` (not box-shadow alone) keeps it
     working in forced-colors / high-contrast mode too.
   */
-  :focus-visible {
-    outline: 2px solid var(--gg-ink);
+  /* Headings that take focus after a step change are not controls: no ring. */
+  :focus-visible:not([tabindex="-1"]) {
+    outline: 2px solid #17110e;
     outline-offset: 2px;
     /* !important so the halo wins over a component's own decorative shadow
        (cards/buttons carry hard-edge offset shadows, which would otherwise
        override this base-layer box-shadow and wipe the halo). The decorative
        shadow returns on blur; focus visibility is the requirement that must
        take precedence while focused. */
-    box-shadow: 0 0 0 4px var(--gg-canvas) !important;
+    box-shadow: 0 0 0 4px #fff !important;
     border-radius: 5px;
   }
 }

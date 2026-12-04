@@ -6,5 +6,5 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default async function Image() {
-  return renderOgCard({ eyebrow: "Services", title: "Does AI recommend your business?" });
+  return renderOgCard({ eyebrow: "Services", title: "Does AI recommend you?" });
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
 import { FAQSchema } from "@/components/Schema";
@@ -97,13 +98,17 @@ export default function PricingPage() {
             <Lines text="New business?/First month free." />
           </h2>
           <div>
-            <p className="lead">On the Start plan, with a business mailbox free for 12 months. Two new businesses a month.</p>
+            <p className="lead">On the Start plan, with a business mailbox free for 12 months. Two new businesses a month.{" "}
+              <Link href="/website-launch" className="so-link">
+                See how it works
+              </Link>
+            </p>
             <Btn href="/start-project?offer=new-business&ref=pricing-monthly" tone="blue">
               Claim the offer
             </Btn>
           </div>
         </div>
-        <Ln x="r" at={353} on="d" />
+        <Ln x="r" at={430} on="d" />
       </Sec>
       <Sec tone="crop" className="l so-terms">
         <Quote size={52} />

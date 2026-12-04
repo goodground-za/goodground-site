@@ -7,6 +7,6 @@ export const contentType = OG_CONTENT_TYPE;
 export default async function Image() {
   return renderOgCard({
     eyebrow: "New Business Offer",
-    title: "Your first website. First month free.",
+    title: "New business? First month free.",
   });
 }

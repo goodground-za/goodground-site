@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import { Old } from "@/components/gg/Old";
 import { ArticleCover } from "@/components/gg/ArticleCover";
 import { Button, ButtonLink } from "@/components/gg/Button";
 import { CountUp } from "@/components/gg/CountUp";
@@ -115,6 +116,7 @@ function Block({ title, node, refs, children }: { title: string; node: string; r
 
 export default function StyleguidePage() {
   return (
+    <Old>
     <GgShell crumbs={[{ label: "STYLEGUIDE", href: "/_styleguide" }, { label: "FOUNDATIONS" }]}>
       <div className="gg-wrap gg-section">
         <div className="sg-stack" style={{ gap: 20, paddingBottom: 24 }}>
@@ -449,5 +451,6 @@ export default function StyleguidePage() {
 
       <GradientCta track="local" refSource="styleguide" />
     </GgShell>
+    </Old>
   );
 }

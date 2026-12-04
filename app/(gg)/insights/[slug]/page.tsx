@@ -10,6 +10,7 @@ import { formatLong } from "@/components/gg/insights/data";
 import { Close, Ln, Photo, Sec, Shell } from "@/components/so/ui";
 import { articleWordCount, articles, getArticle } from "@/content/articles";
 import { site } from "@/content/site";
+import "@/components/gg/gg.css";
 import "@/components/gg/article/article.css";
 
 export function generateStaticParams() {

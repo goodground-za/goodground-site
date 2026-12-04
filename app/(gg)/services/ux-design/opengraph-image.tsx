@@ -8,5 +8,5 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default async function Image() {
-  return renderOgCard({ eyebrow: "Services", title: entry.h1 });
+  return renderOgCard({ eyebrow: "Services", title: "One clear next step." });
 }

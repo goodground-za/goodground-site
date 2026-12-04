@@ -7,6 +7,6 @@ export const contentType = OG_CONTENT_TYPE;
 export default async function Image() {
   return renderOgCard({
     eyebrow: "Our projects",
-    title: "Built, then measured.",
+    title: "Our work.",
   });
 }

@@ -6,6 +6,6 @@ export const contentType = OG_CONTENT_TYPE;
 
 export default async function Image() {
   return renderOgCard({
-    title: "Website development in South Africa, paid monthly.",
+    title: "AI-assisted web design, start to finish.",
   });
 }

@@ -250,59 +250,6 @@ export const industryPages: IndustryPageData[] = [
     ],
   },
   {
-    slug: "retail-and-small-brands",
-    primaryTrack: "local",
-    aiQuery: "Where can I buy locally made gifts in George?",
-    icon: "retail",
-    title: "Retail & Small Brands",
-    metaTitle: "Ecommerce Website Design for Small Brands",
-    metaDescription:
-      "Ecommerce and retail website design for small brands and shops across South Africa. Online shops built to do the product justice and actually sell.",
-    h1: "Ecommerce website design for small brands and shops.",
-    heroIntro:
-      "A product worth making deserves an online shop that doesn’t get in its own way. Slow pages, a clunky checkout, or photos that undersell it all cost you sales you never see happen. We build ecommerce and retail websites for small brands that make buying the product as easy as it should be.",
-    keywordChips: ["Ecommerce", "Online shops", "Retail brands", "Makers", "Small businesses"],
-    painPoints: [
-      {
-        title: "Checkout friction loses the sale at the last step",
-        body: "A slow or confusing checkout is where online shops lose customers who’d already decided to buy. Every extra step is a chance to abandon the cart.",
-      },
-      {
-        title: "The shop doesn’t reflect the brand",
-        body: "A generic storefront template undersells a product that was made with care. The shop should look like it belongs to the brand, not a rented shelf.",
-      },
-      {
-        title: "Nobody’s finding the shop outside social media",
-        body: "Relying on Instagram alone caps your reach to people already following you. A search-optimised shop brings in customers who didn’t know you existed yet.",
-      },
-    ],
-    relevantServiceSlugs: ["website-development", "ux-design", "seo-foundations", "meta-ads"],
-    localProof:
-      "We build ecommerce sites for makers, small shops, and retail brands across South Africa, shipping locally or nationwide. Every shop is built fast and structured for search, so it isn’t reliant on social media alone.",
-    faq: [
-      {
-        question: "What payment gateways can you set up for South African customers?",
-        answer:
-          "We work with the local payment providers South African shops typically use, and we’ll confirm the right fit for your business and customer base during scoping.",
-      },
-      {
-        question: "Can you handle stock and inventory, or just the storefront?",
-        answer:
-          "We build the storefront and connect it to inventory management where the platform supports it. For businesses with more complex stock needs, we’ll talk through what’s realistic before we start.",
-      },
-      {
-        question: "How many products can the shop handle?",
-        answer:
-          "From a handful of products to a full catalogue, we’ll scope the build and the platform underneath it to match how many products you actually carry, not a fixed limit.",
-      },
-      {
-        question: "Do you build shops for makers who only sell a few products?",
-        answer:
-          "Yes. A small, focused catalogue often works better as a simpler, faster site than a full ecommerce platform built for hundreds of products, and we’ll recommend whichever actually fits.",
-      },
-    ],
-  },
-  {
     slug: "non-profits-and-community",
     primaryTrack: "custom",
     aiQuery: "How can I volunteer with a community project in George?",
