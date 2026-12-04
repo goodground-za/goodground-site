@@ -69,49 +69,37 @@ function Header({ tone, home, here }: { tone: Tone; home?: boolean; here?: strin
   );
 }
 
+const FOOTER = [
+  { title: "GoodGround", links: [...mainLinks, { label: "FAQ", href: "/faq" }] },
+  { title: "Services", links: serviceLinks },
+  { title: "Websites for", links: industryLinks },
+  { title: "Follow us", links: [...site.socials].reverse().map((s) => ({ label: s.name, href: s.href })) },
+];
+
 function Footer() {
   return (
-    <footer className="so-footer">
+    <footer className="so-footer ink">
       <nav aria-label="Footer">
-        <ul>
-          {mainLinks.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href}>{l.label}</Link>
-            </li>
-          ))}
-        </ul>
-        <ul>
-          {[...site.socials].reverse().map((s) => (
-            <li key={s.name}>
-              <a href={s.href}>{s.name}</a>
-            </li>
-          ))}
-          <li>
-            <Link href="/faq">FAQ</Link>
-          </li>
-          <li>
-            <Link href="/legal">Legal</Link>
-          </li>
-          <li>
-            <CookieLink />
-          </li>
-        </ul>
-        <ul>
-          {serviceLinks.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href}>{l.label}</Link>
-            </li>
-          ))}
-        </ul>
-        <ul>
-          <li>Websites for:</li>
-          {industryLinks.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href}>{l.label}</Link>
-            </li>
-          ))}
-        </ul>
+        {FOOTER.map((col) => (
+          <div key={col.title}>
+            <p>{col.title}</p>
+            <ul aria-label={col.title}>
+              {col.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </nav>
+      <div className="base">
+        <a className="mail" href={`mailto:${site.email}`}>
+          {site.email}
+        </a>
+        <Link href="/legal">Legal</Link>
+        <CookieLink />
+      </div>
     </footer>
   );
 }

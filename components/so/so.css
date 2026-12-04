@@ -164,13 +164,13 @@
 .so-close__go { display: grid; gap: calc(var(--u) * 20); margin-top: calc(var(--u) * 28); justify-items: stretch; }
 .so-close.l .so-close__go { margin-left: calc(var(--u) * -44); }
 .so-close .so-painted { position: relative; padding-top: calc(var(--u) * 10); }
-.so-footer { position: relative; z-index: 2; padding: calc(var(--u) * 48) calc(var(--u) * 20) calc(var(--u) * 40); }
-.so-footer nav { display: grid; gap: calc(var(--u) * 4); }
-.so-footer ul { display: flex; flex-wrap: wrap; gap: 0 calc(var(--u) * 17); font-weight: 600; }
-.so-footer li, .so-footer button { font-size: max(16px, calc(var(--u) * 16)); line-height: 1.3; }
-.so-footer a, .so-footer button { display: inline-block; padding: calc(var(--u) * 11) 0; }
-.so-footer li:not(:has(a, button)) { padding: calc(var(--u) * 11) 0; }
-.so-footer button { font-weight: 600; font-family: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.so-footer { position: relative; z-index: 2; margin-top: calc(var(--u) * 64); padding: calc(var(--u) * 48) calc(var(--u) * 20) calc(var(--u) * 28); }
+.so-footer nav { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 40) calc(var(--u) * 20); }
+.so-footer nav p { font: 400 calc(var(--u) * 20)/1.1 var(--so-display), sans-serif; letter-spacing: -0.01em; margin-bottom: calc(var(--u) * 8); }
+.so-footer a, .so-footer button { display: inline-block; padding: 10px 0; font: 400 max(16px, calc(var(--u) * 16))/1.3 var(--so-body), sans-serif; }
+.so-footer button { color: inherit; background: none; border: 0; cursor: pointer; }
+.so-footer .base { display: flex; flex-wrap: wrap; gap: 0 calc(var(--u) * 28); margin-top: calc(var(--u) * 36); padding-top: calc(var(--u) * 16); border-top: 2px solid rgb(255 255 255 / 0.3); }
+.so-footer .base .mail { flex: 1 0 100%; font-weight: 600; }
 .so-footer a:hover, .so-footer button:hover, .so-header nav > a:not(.so-btn):hover, .so-header [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
 
 /* FAQ */
@@ -249,13 +249,14 @@
   .so-close.bare > .in { height: calc(var(--u) * 330); }
   .so-close__end { top: calc(var(--u) * 130); }
   .so-close__go, .so-close.l .so-close__go { display: flex; align-items: center; gap: calc(var(--u) * 32); margin: calc(var(--u) * 44) 0 0; }
-  .so-footer { width: calc(var(--u) * 1440); margin-inline: auto; padding: calc(var(--u) * 120) calc(var(--u) * 48) calc(var(--u) * 56); }
-  .so-footer nav { grid-template-columns: 1fr auto; gap: calc(var(--u) * 6); }
-  .so-footer ul { gap: 0 calc(var(--u) * 30); }
-  .so-footer ul:last-child { grid-column: 1 / -1; }
+  .so-footer { margin-top: calc(var(--u) * 110); padding: calc(var(--u) * 84) calc(var(--u) * 48) calc(var(--u) * 36); }
+  .so-footer nav, .so-footer .base { width: calc(var(--u) * 1344); margin-inline: auto; }
+  .so-footer nav { grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 40); }
+  .so-footer nav p { font-size: max(18px, calc(var(--u) * 28)); margin-bottom: calc(var(--u) * 14); }
+  .so-footer .base { margin-top: calc(var(--u) * 64); padding-top: calc(var(--u) * 20); gap: calc(var(--u) * 40); }
+  .so-footer .base .mail { flex: 1; }
   .so-close.l h2 { font-size: calc(var(--u) * 110); }
-  .so-footer li, .so-footer button { font-size: max(15px, calc(var(--u) * 18)); }
-  .so-footer a, .so-footer button, .so-footer li:not(:has(a, button)) { padding: 10px 0; }
+  .so-footer a, .so-footer button { font-size: max(15px, calc(var(--u) * 18)); padding: 7px 0; }
 
   .so-faq { grid-template-columns: calc(var(--u) * 545) 1fr; gap: calc(var(--u) * 47); }
   .so-faq h2 { font-size: calc(var(--u) * 80); }
@@ -808,7 +809,6 @@ html[data-motion="off"] .so-painted.first div { animation: none; }
   .so-start .step > h3 { font-size: calc(var(--u) * 50); }
   .so-start.so-book > .in { padding-top: calc(var(--u) * 130); }
   .so-start.so-book .pitch { min-height: 0; padding-left: 0; }
-  .so-footer nav { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .so-start .tick path, .js .so-start .step, .so-menu[open] .so-menu__line path { animation: none; }
