@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { Service } from "@/components/so/Service";
+import { Service } from "@/components/v3/Service";
 import { servicePages } from "@/content/servicePages";
 import { pageSocialMeta } from "@/lib/metadata";
 

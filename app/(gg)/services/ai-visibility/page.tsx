@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 import { AiCheck } from "@/components/so/AiCheck";
-import { Hero, Points, ServiceData } from "@/components/so/Service";
-import { Close, Faq, Lines, Ln, Sec, Shell } from "@/components/so/ui";
+import { Points, ServiceData, ServiceTop } from "@/components/v3/Service";
+import { Close, Faq, Lines, Page, Sec, vars } from "@/components/v3/ui";
 import { SAMPLE_CHECKS_PER_ENGINE, aiPage, sample } from "@/content/aiVisibility";
 import { firstOfNextMonth } from "@/lib/freeCheck";
 import { typedFreeCheck } from "@/lib/liveCounters";
@@ -26,34 +26,37 @@ const FAQ: [string, string][] = [
 
 export default function AiVisibility() {
   return (
-    <Shell tone="canola" close={<Close title="Get it every/month." action={{ label: "See the plans", href: "/pricing" }} />}>
+    <Page close={<Close title="Get it every/month." action={{ label: "See the plans", href: "/pricing" }} />}>
       <ServiceData name={aiPage.serviceName} description={aiPage.description} path={aiPage.path} faq={FAQ} />
-      <Hero
-        tone="canola"
+      <ServiceTop
+        tone="forest"
+        kick="AI visibility"
         h1="Does AI/recommend/you?"
         lead="People now ask ChatGPT and Google’s AI who to call. Find out if it’s you."
         go={{ label: "Get my free check", href: "#book" }}
         from="Free, once per business."
-        icon="M100 50 L440 50 C473 50 500 77 500 110 L500 310 C500 343 473 370 440 370 L270 370 L150 490 L150 370 L100 370 C67 370 40 343 40 310 L40 110 C40 77 67 50 100 50|M146 210 L180 210|M253 210 L287 210|M360 210 L394 210|M500 280 C530 290 540 340 540 470"
+        photo={{ src: "/v3/ai-check.webp", alt: "Someone holding a phone showing local businesses on a map" }}
       />
-      <Sec tone="blue" className="l so-sample" id="sample">
-        <Ln x="l" at={150} on="d" />
-        <Ln x="l" at={48} on="m" />
-        <div className="beside">
-          <h2 className="h80">
-            <Lines text="See who/gets named." />
-          </h2>
-          <div className="report">
-            <p className="lead">
-              “{sample.question}”
+
+      <Sec tone="ink" id="sample" label="A sample report">
+        <div className="v3-split">
+          <div>
+            <Lines text="See who/gets named." className="h-l" />
+            <p className="lead-txt" data-reveal>
+              The report shows how often each AI assistant names you.
             </p>
+          </div>
+          <figure className="v3-sample" data-reveal>
+            <blockquote>
+              <p>“{sample.question}”</p>
+            </blockquote>
             <ul>
               {sample.engines.map((e) => (
                 <li key={e.name}>
                   <b>{e.name}</b>
-                  <span aria-hidden="true">
+                  <span className="dots" aria-hidden="true">
                     {Array.from({ length: SAMPLE_CHECKS_PER_ENGINE }, (_, i) => (
-                      <i key={i} className={i < e.named ? "on" : undefined} />
+                      <i key={i} className={i < e.named ? "on" : undefined} style={vars({ "--i": i })} />
                     ))}
                   </span>
                   <span>
@@ -62,37 +65,36 @@ export default function AiVisibility() {
                 </li>
               ))}
             </ul>
-            <p>An example. This plumber is made up.</p>
-          </div>
+            <figcaption>An example. This plumber is made up.</figcaption>
+          </figure>
         </div>
       </Sec>
+
       <Points
-        tone="crop"
         id="how"
+        title="How it/works."
         items={[
           ["We ask like a customer.", "Everyday questions, on four AI assistants, three times each."],
           ["We count honestly.", "How often you’re named, and who’s named instead."],
           ["We fix what AI reads.", "Your Google profile, your pages and your listings."],
         ]}
-      >
-        <Ln x="r" at={130} on="d" />
-      </Points>
-      <section className="canola so-start so-book" id="book">
-        <div className="in">
-          <div className="pitch">
-            <h2 id="ai-book">
-              <Lines text="Get your/free check." />
-            </h2>
-            <p className="lead">Your report comes by email within 2 business days.</p>
+      />
+
+      <Sec tone="mint" id="book" className="v3-book" label="Book your free check">
+        <div className="v3-split">
+          <div>
+            <Lines text="Get your/free check." className="h-l" id="ai-book" />
+            <p className="lead-txt" data-reveal>
+              Your report comes by email within 2 business days.
+            </p>
           </div>
-          <div className="frame" data-ln="box" data-x="r" data-mx="l">
+          <div className="v3-form">
             <AiCheck full={typedFreeCheck().full} nextRun={firstOfNextMonth()} />
           </div>
         </div>
-      </section>
-      <Sec tone="blue" className="l so-ask">
-        <Faq title="People/ask us." items={FAQ} />
       </Sec>
-    </Shell>
+
+      <Faq title="People/ask us." items={FAQ} />
+    </Page>
   );
 }
