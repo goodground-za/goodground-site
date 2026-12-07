@@ -77,7 +77,7 @@ export function Plans() {
                   <li>{p.features[0]}</li>
                   <li>{p.timeline.replace("~", "About ")}</li>
                 </ul>
-                <Link className="v3-btn" href="/pricing">
+                <Link className="v3-btn" href="/pricing#custom">
                   See {p.name}
                 </Link>
               </li>

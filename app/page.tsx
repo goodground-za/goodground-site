@@ -3,18 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { FAQSchema, HomeSchema, ServicesSchema } from "@/components/Schema";
-import { CookieLink } from "@/components/so/CookieLink";
 import { Finder } from "@/components/v3/Finder";
-import { v3Fonts } from "@/components/v3/fonts";
-import { Motion } from "@/components/v3/Motion";
-import { Logo, Nav } from "@/components/v3/Nav";
 import { Plans } from "@/components/v3/Plans";
 import { type Step, Steps } from "@/components/v3/Steps";
+import { Close, Faq, Lines, Page, Review } from "@/components/v3/ui";
 import { services } from "@/content/services";
-import { site } from "@/content/site";
-import { testimonials } from "@/content/testimonials";
-
-import "@/components/v3/v3.css";
 
 export const metadata: Metadata = {
   title: "Website Development in South Africa | GoodGround",
@@ -23,7 +16,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const TICKER = ["Domain in your name", "Hosting set up", "Google Business Profile", "Monthly changes", "AI visibility", "POPIA notices", "Built in 10 to 15 days"];
+const TICKER = ["Domain in your name", "Hosting set up", "Google Business Profile", "Monthly changes", "AI visibility", "Daily backups", "Built in 10 to 15 days"];
 
 const STEPS: Step[] = [
   { n: "01", name: "Brief", title: "Tell us about your business.", text: "We collect everything the site needs, and you get dates for every stage before we start.", tags: ["Short form", "A call with us", "Dates for every stage"], src: "/v3/step-brief.webp", alt: "A café owner and a GoodGround designer making notes over coffee" },
@@ -50,21 +43,6 @@ const FAQ: [string, string][] = [
   ["What if I cancel early?", "Plans run for 12 months. Cancel before then and you pay what is left of the website’s full price. Your hosting and domain are already in your name, so they stay with you."],
 ];
 
-/** Each line of a heading rises out of its own mask. */
-function Lines({ text, as: H = "h2", className = "" }: { text: string; as?: "h1" | "h2" | "h3" | "p"; className?: string }) {
-  const lines = text.split("/");
-  return (
-    <H className={`v3-lines ${className}`}>
-      {lines.map((l, i) => (
-        <span key={l} className="m">
-          <span style={{ "--i": i } as React.CSSProperties}>{l}</span>
-          {i < lines.length - 1 ? " " : null}
-        </span>
-      ))}
-    </H>
-  );
-}
-
 /** The loose "g" stroke from the logo, drawn as you scroll past. */
 function Swirl({ className }: { className: string }) {
   return (
@@ -75,19 +53,11 @@ function Swirl({ className }: { className: string }) {
 }
 
 export default function HomePage() {
-  const review = testimonials[0];
   return (
-    <div className={`v3 ${v3Fonts}`}>
-      <a className="v3-skip" href="#main">
-        Skip to content
-      </a>
+    <Page home close={null}>
       <HomeSchema />
       <ServicesSchema services={services} />
       <FAQSchema items={FAQ.map(([question, answer]) => ({ question, answer }))} id="home-faq" />
-      <Motion />
-      <Nav />
-
-      <main id="main">
         {/* Hero */}
         <section className="v3-hero" data-scrub>
           <div className="photo">
@@ -271,176 +241,11 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Review */}
-        <section className="v3-said">
-          <div className="in">
-            <figure className="panel" data-reveal>
-              <p className="stars" role="img" aria-label="Five stars">
-                {[0, 1, 2, 3, 4].map((s) => (
-                  <span key={s} aria-hidden="true" style={{ "--i": s } as React.CSSProperties}>
-                    ★
-                  </span>
-                ))}
-              </p>
-              <div>
-                <p className="h">What clients say</p>
-                <blockquote>
-                  <p>“{review.pullQuote}”</p>
-                </blockquote>
-                <figcaption>
-                  <span className="av" aria-hidden="true">
-                    RL
-                  </span>
-                  <span>
-                    <strong>{review.author}</strong>
-                    <a href={review.sourceUrl} target="_blank" rel="noopener noreferrer">
-                      Google review<span className="sr"> (opens in a new tab)</span>
-                    </a>
-                  </span>
-                </figcaption>
-              </div>
-            </figure>
-          </div>
-        </section>
+        <Review />
+        <Close />
 
-        {/* Closing */}
-        <section className="v3-close" data-scrub>
-          <div className="in">
-            <div className="panel">
-              <div className="copy">
-                <Lines text="Let’s grow/yours." />
-                <p data-reveal>Tell us about your business. We’ll reply within 1 to 2 business days with what we’d build and what it costs.</p>
-                <div data-reveal>
-                  <Link className="v3-btn forest" href="/start-project">
-                    Start my website
-                  </Link>
-                </div>
-              </div>
-              <svg className="ribbon" viewBox="0 0 700 520" aria-hidden="true" focusable="false">
-                <path pathLength={1} d="M20 120 C 160 20 300 40 420 70 C 560 105 640 60 690 30 M690 300 C 600 420 520 500 380 500" />
-              </svg>
-              <div className="photo">
-                <Image src="/v3/cta-electrician.webp" alt="An electrician walking to his next job with his tool bag" fill sizes="(min-width: 1024px) 26vw, 70vw" />
-              </div>
-              <span className="g" aria-hidden="true" />
-            </div>
-          </div>
-        </section>
 
-        {/* FAQ */}
-        <section className="v3-faq">
-          <div className="in">
-            <Lines text="Got questions?" />
-            <div className="list">
-              {FAQ.map(([q, a], i) => (
-                <details key={q} open={i === 0} name="v3-faq">
-                  <summary>
-                    {q}
-                    <i aria-hidden="true" />
-                  </summary>
-                  <p>{a}</p>
-                </details>
-              ))}
-              <Link className="v3-link forest" href="/faq">
-                All questions
-              </Link>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="v3-footer">
-        <div className="in">
-          <div className="brand">
-            <Logo className="lime" />
-            <p>
-              AI-assisted web design,
-              <br />
-              start to finish.
-            </p>
-          </div>
-          <nav aria-label="Footer">
-            <div>
-              <p className="h">Navigation</p>
-              <ul>
-                <li>
-                  <Link className="hi" href="/pricing">
-                    Plans
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/pricing">Website plans</Link>
-                </li>
-                <li>
-                  <Link href="/pricing">Custom builds</Link>
-                </li>
-                <li>
-                  <Link href="/services/ai-visibility">AI visibility</Link>
-                </li>
-                <li>
-                  <Link className="hi" href="/services">
-                    Services
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/work">Work</Link>
-                </li>
-                <li>
-                  <Link href="/process">Process</Link>
-                </li>
-                <li>
-                  <Link href="/about">About</Link>
-                </li>
-                <li>
-                  <Link href="/insights">Articles</Link>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <p className="h">Legal</p>
-              <ul>
-                <li>
-                  <Link href="/legal#terms">Terms</Link>
-                </li>
-                <li>
-                  <Link href="/legal#privacy">Privacy</Link>
-                </li>
-                <li>
-                  <CookieLink />
-                </li>
-              </ul>
-              <p className="h">Get in touch</p>
-              <div className="btns">
-                <Link className="v3-btn lime sm" href="/start-project">
-                  Start my website
-                </Link>
-                <Link className="v3-btn forest sm" href="/services/ai-visibility#book">
-                  Free AI check
-                </Link>
-              </div>
-            </div>
-            <div>
-              <p className="h">Contact</p>
-              <ul>
-                <li>
-                  <a href={`mailto:${site.email}`}>{site.email}</a>
-                </li>
-                <li>George, Western Cape</li>
-                <li>
-                  <Link href="/contact">Contact page</Link>
-                </li>
-                <li>
-                  <Link href="/faq">FAQ</Link>
-                </li>
-              </ul>
-            </div>
-          </nav>
-          <div className="base">
-            <p>© {new Date().getFullYear()} GoodGround</p>
-            <a href="#main">Back to top ↑</a>
-          </div>
-        </div>
-      </footer>
-    </div>
+        <Faq items={FAQ} />
+    </Page>
   );
 }

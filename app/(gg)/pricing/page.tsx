@@ -3,9 +3,10 @@ import Link from "next/link";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
 import { FAQSchema } from "@/components/Schema";
-import { Btn, Close, Faq, Lines, Ln, Plots, Quote, Sec, Shell } from "@/components/so/ui";
 import { formatRand } from "@/components/gg/format";
-import { localPlans } from "@/content/pricing";
+import { Plans } from "@/components/v3/Plans";
+import { Close, Faq, Hero, Lines, Page, Review, Sec, type Tone } from "@/components/v3/ui";
+import { localPlans, packages } from "@/content/pricing";
 import { site } from "@/content/site";
 import { pageSocialMeta } from "@/lib/metadata";
 
@@ -39,10 +40,10 @@ const schema = {
 };
 
 /** What each plan includes, in plain words. The facts come from localPlans in content/pricing.ts. */
-const DETAIL: { name: string; tone: "canola" | "blue" | "crop"; who: string; plus?: string; items: [string, string][] }[] = [
+const DETAIL: { name: string; tone: Tone; who: string; plus?: string; items: [string, string][] }[] = [
   {
     name: "Start",
-    tone: "canola",
+    tone: "ink",
     who: "For trades and solo businesses that need to be found.",
     items: [
       ["Up to 5 pages", "Such as home, services and contact. Polished by hand, with POPIA notices."],
@@ -55,7 +56,7 @@ const DETAIL: { name: string; tone: "canola" | "blue" | "crop"; who: string; plu
   },
   {
     name: "Plus",
-    tone: "blue",
+    tone: "brown",
     who: "For local businesses competing for “near me” searches.",
     plus: "Everything in Start, and:",
     items: [
@@ -69,7 +70,7 @@ const DETAIL: { name: string; tone: "canola" | "blue" | "crop"; who: string; plu
   },
   {
     name: "Pro",
-    tone: "crop",
+    tone: "orange",
     who: "For busy businesses, or more than one location.",
     plus: "Everything in Plus, and:",
     items: [
@@ -105,84 +106,130 @@ const FAQ: [string, string][] = [
 
 export default function PricingPage() {
   return (
-    <Shell tone="soil" here={path} close={<Close title="Not sure which?" action={{ label: "Help me pick", href: "/start-project?plan=local-help" }} />}>
+    <Page close={<Close title="Not sure/which?" text="Tell us about your business and we’ll tell you which plan fits. No pressure, no jargon." action={{ label: "Help me pick", href: "/start-project?plan=local-help" }} />}>
       <BreadcrumbSchema trail={[{ name: "Plans", path }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <FAQSchema items={FAQ.map(([question, answer]) => ({ question, answer }))} id="pricing-faq" />
-      <Sec tone="soil" className="so-plans-top">
-        <Plots as="h1" />
-        <Ln t="start" x="r" />
-      </Sec>
+
+      <Hero tone="ink" kick="Plans and prices" title="A website that’s/easy to start." lead="12-month plans from R950 a month. One month’s fee starts your build, and no VAT is added." />
+
+      <section className="v3-plans tight-top" id="plans">
+        <div className="in">
+          <Plans />
+        </div>
+      </section>
+
       {DETAIL.map((p, i) => (
-        <Sec key={p.name} tone={p.tone} id={p.name.toLowerCase()} className={`l so-plan ${i % 2 ? "flip" : ""}`}>
-          <div className="top">
-            <h2 className="h104">{p.name}</h2>
-            <p className="lead">{p.who}</p>
-          </div>
-          <Ln x={i % 2 ? "r" : "l"} />
-          <div className="what">
-            {p.plus ? <p className="plus">{p.plus}</p> : null}
-            <dl>
-              {p.items.map(([what, how]) => (
-                <div key={what}>
-                  <dt>{what}</dt>
-                  <dd>{how}</dd>
-                </div>
-              ))}
-            </dl>
-            <Btn href={`/start-project?plan=local-${p.name.toLowerCase()}`} tone={p.tone === "canola" ? "blue" : undefined}>
-              Choose {p.name}, {formatRand(localPlans[i].monthly)} a month
-            </Btn>
+        <Sec key={p.name} tone={p.tone} id={p.name.toLowerCase()} className="v3-plan-detail">
+          <div className="v3-split">
+            <div>
+              <p className="v3-kick">{formatRand(localPlans[i].monthly)} a month</p>
+              <Lines text={p.name} className="h-xl" />
+              <p className="lead-txt" data-reveal>
+                {p.who}
+              </p>
+              <div data-reveal style={{ marginTop: 32 }}>
+                <a className="v3-btn on-tone" href={`/start-project?plan=local-${p.name.toLowerCase()}`}>
+                  Choose {p.name}
+                </a>
+              </div>
+            </div>
+            <div>
+              {p.plus ? <p className="v3-plus">{p.plus}</p> : null}
+              <ul className="v3-tiles two" data-stagger>
+                {p.items.map(([what, how], n) => (
+                  <li key={what} style={{ "--i": n } as React.CSSProperties}>
+                    <strong>{what}</strong>
+                    <p>{how}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </Sec>
       ))}
-      <Sec tone="soil" className="l so-table">
-        <h2 className="h80">Side by side.</h2>
-        <table className="beside">
-          <thead>
-            <tr>
-              <td />
-              <th scope="col">Start</th>
-              <th scope="col">Plus</th>
-              <th scope="col">Pro</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ROWS.map(([name, ...cells]) => (
-              <tr key={name}>
-                <th scope="row">{name}</th>
-                {cells.map((c, i) => (
-                  <td key={i} data-plan={["Start", "Plus", "Pro"][i]} className={c === "Not included" ? "no" : undefined}>
-                    {c}
-                  </td>
-                ))}
+
+      <Sec tone="white" label="Plans side by side">
+        <div className="v3-head">
+          <Lines text="Side by side." className="h-l" />
+        </div>
+        <div className="v3-table-wrap" data-reveal tabIndex={0} role="region" aria-label="Plans compared">
+          <table className="v3-table">
+            <thead>
+              <tr>
+                <td />
+                <th scope="col">Start</th>
+                <th scope="col">Plus</th>
+                <th scope="col">Pro</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {ROWS.map(([name, ...cells]) => (
+                <tr key={name}>
+                  <th scope="row">{name}</th>
+                  {cells.map((c, i) => (
+                    <td key={i} className={c === "Not included" ? "no" : undefined}>
+                      {c}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </Sec>
-      <Sec tone="canola" className="l so-offer">
-        <div className="so-split beside">
-          <h2 className="h80">
-            <Lines text="New business?/First month free." />
-          </h2>
+
+      <Sec tone="white" className="tight" label="New business offer">
+        <div className="v3-panel t-butter v3-offer" data-reveal>
+          <Lines text="New business?/First month free." className="h-l" />
           <div>
-            <p className="lead">On the Start plan, with a business mailbox free for 12 months. Two new businesses a month.{" "}
-              <Link href="/website-launch" className="so-link">
+            <p className="lead-txt">
+              On the Start plan, with a business mailbox free for 12 months. Two new businesses a month.
+            </p>
+            <div className="go">
+              <Link className="v3-btn ink" href="/start-project?offer=new-business&ref=pricing-monthly">
+                Claim the offer
+              </Link>
+              <Link className="v3-link" href="/website-launch">
                 See how it works
               </Link>
-            </p>
-            <Btn href="/start-project?offer=new-business&ref=pricing-monthly" tone="blue">
-              Claim the offer
-            </Btn>
+            </div>
           </div>
         </div>
-        <Ln x="r" at={470} on="d" />
       </Sec>
-      <Sec tone="crop" className="l so-terms">
-        <Quote size={52} />
-        <Faq title="The terms,/plainly." items={FAQ} />
+
+      <Sec tone="lav" id="custom" label="Custom builds">
+        <div className="v3-head">
+          <div>
+            <p className="v3-kick">Custom builds</p>
+            <Lines text="Need something/bigger?" className="h-l" />
+          </div>
+          <p className="lead-txt">One fixed price, from your quote. Pay half to start and half when it’s done, or spread it over 12 months.</p>
+        </div>
+        <ul className="v3-tiles" data-stagger>
+          {packages.map((k, n) => (
+            <li key={k.slug} style={{ "--i": n } as React.CSSProperties}>
+              <span className="v3-kick" style={{ marginBottom: 0 }}>
+                {k.name}
+              </span>
+              <strong className="price">
+                <small>From</small>
+                {formatRand(k.total)}
+              </strong>
+              <p>{k.pitch}</p>
+              <p>{k.timeline.replace("~", "About ")}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="go-row">
+          <Link className="v3-btn" href="/start-project?intent=quote&service=new-website">
+            Ask for a fixed quote
+          </Link>
+        </div>
       </Sec>
-    </Shell>
+
+      <Review />
+      <Faq title="The terms,/plainly." items={FAQ} id="terms" />
+    </Page>
   );
 }

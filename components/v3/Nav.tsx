@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-const LINKS = [
-  { label: "Plans", href: "#plans" },
-  { label: "How it works", href: "#how" },
+const links = (home?: boolean) => [
+  { label: "Plans", href: home ? "#plans" : "/pricing" },
+  { label: "How it works", href: home ? "#how" : "/process" },
   { label: "Work", href: "/work" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
@@ -15,7 +15,8 @@ export function Logo({ className = "" }: { className?: string }) {
   return <span className={`v3-logo ${className}`} role="img" aria-label="GoodGround" />;
 }
 
-export function Nav() {
+export function Nav({ home }: { home?: boolean }) {
+  const LINKS = links(home);
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
 
@@ -34,7 +35,13 @@ export function Nav() {
   return (
     <header className={`v3-nav ${open ? "open" : ""}`}>
       <div className="bar">
-        <Logo />
+        {home ? (
+          <Logo />
+        ) : (
+          <Link href="/" className="v3-logo-link" aria-label="GoodGround, home">
+            <Logo />
+          </Link>
+        )}
         <nav aria-label="Main" className="links">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href}>

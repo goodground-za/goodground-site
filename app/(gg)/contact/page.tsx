@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
-import { Close, Lines, Ln, Sec, Shell } from "@/components/so/ui";
+import { Close, Hero, Lines, Page, Sec } from "@/components/v3/ui";
 import { site } from "@/content/site";
 import { pageSocialMeta } from "@/lib/metadata";
 
@@ -48,41 +48,45 @@ const schema = {
 };
 
 export default function ContactPage() {
+  const [user, domain] = site.email.split("@");
   return (
-    <Shell tone="soil" here={path} close={<Close title="Want prices first?" action={{ label: "See the plans", href: "/pricing" }} />}>
+    <Page close={<Close title="Want prices/first?" text="Every plan, what is in it and what it costs, on one page." action={{ label: "See the plans", href: "/pricing" }} photo={{ src: "/v3/card-plumber.webp", alt: "A plumber checking his phone in the back of his van" }} />}>
       <BreadcrumbSchema trail={[{ name: "Contact", path }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Sec tone="soil" className="so-top so-talk">
-        <h1>Talk to us.</h1>
-        <p className="lead">We reply within 1 to 2 business days.</p>
-        <Ln t="start" x="r" at={300} on="d" />
-        <Ln t="start" x="r" at={210} on="m" />
-      </Sec>
-      <Sec tone="blue" className="l so-rows big">
-        <Ln x="l" />
-        <a href={`mailto:${site.email}`}>
-          <strong>
-            {site.email.split("@")[0]}@<wbr />
-            {site.email.split("@")[1]}
-          </strong>
-          <span>Opens your email.</span>
-        </a>
-        <Ln x="r" />
-        <Link href="/start-project">
-          <strong>Start my website</strong>
-          <span>A short form. It takes about a minute.</span>
-        </Link>
-        <Ln x="l" />
-      </Sec>
-      <Sec tone="canola" className="l so-where">
-        <div className="so-split beside">
-          <h2>
-            <Lines text="George,/Garden Route." />
-          </h2>
-          <p className="lead">We build websites for businesses across South Africa.</p>
+      <Hero tone="forest" kick="Contact" title="Talk to us." lead="We reply within 1 to 2 business days." />
+
+      <Sec tone="white" className="tight" label="Ways to reach us">
+        <div className="v3-rows" data-reveal>
+          <a href={`mailto:${site.email}`} style={{ "--row": "var(--lime)" } as React.CSSProperties}>
+            <span className="col">
+              <strong>
+                {user}@<wbr />
+                {domain}
+              </strong>
+              <span>Opens your email.</span>
+            </span>
+          </a>
+          <Link href="/start-project" style={{ "--row": "var(--lav)", "--row-fg": "var(--purple)" } as React.CSSProperties}>
+            <span className="col">
+              <strong>Start my website</strong>
+              <span>A short form. It takes about a minute.</span>
+            </span>
+          </Link>
+          <Link href="/services/ai-visibility#book" style={{ "--row": "var(--cream)", "--row-fg": "var(--forest)" } as React.CSSProperties}>
+            <span className="col">
+              <strong>Free AI check</strong>
+              <span>See if AI tools recommend your business.</span>
+            </span>
+          </Link>
         </div>
-        <Ln x="r" at={330} on="d" />
       </Sec>
-    </Shell>
+
+      <Sec tone="white" className="tight" label="Where we are">
+        <div className="v3-panel t-butter v3-offer" data-reveal>
+          <Lines text="George,/Garden Route." className="h-l" />
+          <p className="lead-txt">We build websites for businesses across South Africa.</p>
+        </div>
+      </Sec>
+    </Page>
   );
 }

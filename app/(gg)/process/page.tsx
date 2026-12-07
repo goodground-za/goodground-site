@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
-import { Close, Lines, Ln, Sec, Shell, type Tone } from "@/components/so/ui";
+import { Close, Hero, Lines, Page, Review, Sec, type Tone } from "@/components/v3/ui";
 import { site } from "@/content/site";
 import { pageSocialMeta } from "@/lib/metadata";
 
@@ -26,104 +26,67 @@ const schema = {
   isPartOf: { "@id": `${site.url}/#website` },
 };
 
-const BriefArt = () => (
-  <div className="art form" aria-hidden="true">
-    <b>Your brief</b>
-    {[
-      ["Business", "Point Break Surf Academy"],
-      ["What should the site do?", "Book surf lessons"],
-      ["Pages", "Lessons, camps, gallery, contact"],
-    ].map(([k, v]) => (
-      <p key={k}>
-        <span>{k}</span>
-        <i>{v}</i>
-      </p>
-    ))}
-  </div>
-);
-const PlanArt = () => (
-  <div className="art wire" aria-hidden="true">
-    <div>
-      <i />
-      <i />
-      <i />
-      <i />
-    </div>
-    <p>
-      <span>Learn to ride the</span>
-      <span>world’s best</span>
-      <span>right-hand break.</span>
-      <i />
-    </p>
-    <div>
-      <i />
-      <i />
-      <i />
-    </div>
-  </div>
-);
-const SetupArt = () => (
-  <ul className="art list" aria-hidden="true">
-    {["Domain connected", "Hosting ready", "Backups on", "Secure connection on", "Forms delivering"].map((t) => (
-      <li key={t}>{t}</li>
-    ))}
-  </ul>
-);
-const SiteArt = ({ grey }: { grey?: boolean }) => (
-  <Image src="/so/point-break.webp" width={1424} height={890} alt="" sizes="(min-width: 760px) 42vw, 82vw" className={grey ? "art grey" : "art"} />
-);
-
-const STEPS: { tone: Tone; title: string; text: string; you: string; get: string; art: React.ReactNode }[] = [
-  { tone: "blue", title: "1. Brief", text: "We send a short form and go through it with you on a call.", you: "Tell us about your business.", get: "Dates for every stage.", art: <BriefArt /> },
-  { tone: "canola", title: "2. Plan", text: "We map the skeleton and the design direction in Figma.", you: "Comment on it, right on the page.", get: "A layout you can see before we build.", art: <PlanArt /> },
-  { tone: "ink", title: "3. Set up", text: "We put your domain, hosting and backend in place.", you: "Share your logins if you already have a domain.", get: "A domain in your own name.", art: <SetupArt /> },
-  { tone: "crop", title: "4. Build and test", text: "We build on a private test site and check it on phones, tablets and desktops.", you: "Open the link and send us your changes.", get: "A finished site only you can see.", art: <SiteArt grey /> },
-  { tone: "blue", title: "5. Launch", text: "We push it live when you say yes.", you: "Approve it.", get: "A complete handoff pack.", art: <SiteArt /> },
+const STEPS: { tone: Tone; n: string; title: string; text: string; you: string; get: string; src: string; alt: string }[] = [
+  { tone: "lav", n: "01", title: "Brief", text: "We send a short form and go through it with you on a call.", you: "Tell us about your business.", get: "Dates for every stage.", src: "/v3/step-brief.webp", alt: "A café owner and a GoodGround designer making notes over coffee" },
+  { tone: "butter", n: "02", title: "Plan", text: "We map the page layout and the design direction in Figma.", you: "Comment on it, right on the page.", get: "A layout you can see before we build.", src: "/v3/step-plan.webp", alt: "A guesthouse owner pointing at a website layout on a large screen" },
+  { tone: "ink", n: "03", title: "Set up", text: "We put your domain, hosting and backend in place.", you: "Share your logins if you already have a domain.", get: "A domain in your own name.", src: "/v3/step-setup.webp", alt: "A surf school owner on a laptop outside her surfboard shed by the sea" },
+  { tone: "mint", n: "04", title: "Build and test", text: "We build on a private test site and check it on phones, tablets and desktops.", you: "Open the link and send us your changes.", get: "A finished site only you can see.", src: "/v3/step-build.webp", alt: "A website being built on a laptop, with the phone version beside it" },
+  { tone: "peach", n: "05", title: "Launch", text: "We push it live when you say yes.", you: "Approve it.", get: "A complete handoff pack.", src: "/v3/step-launch.webp", alt: "A salon owner smiling at her new website on her phone" },
 ];
+
+const PACK = ["Your logins", "Your files", "A short guide to your site", "Google Search Console, set up", "Analytics, set up"];
 
 export default function ProcessPage() {
   return (
-    <Shell tone="soil" here={path} close={<Close title="Ready when/you are." />}>
+    <Page close={<Close title="Ready when/you are." />}>
       <BreadcrumbSchema trail={[{ name: "Our process", path }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Sec tone="soil" className="so-top so-proc-top">
-        <h1 className="h110">
-          <Lines text="Live in 10 to 15/working days." />
-        </h1>
-        <p className="lead">Counted from the day we have your deposit and your brief.</p>
-        <Ln t="start" x="r" at={400} on="d" />
-        <Ln t="start" x="r" at={310} on="m" />
+      <Hero tone="lav" kick="How it works" title="Live in 10 to 15/working days." lead="Counted from the day we have your deposit and your brief. Five stages, and you know the date of each one before we start." />
+
+      <Sec tone="white" className="tight" label="The five stages">
+        <ol className="v3-stages">
+          {STEPS.map((s) => (
+            <li className={`v3-stage t-${s.tone}`} key={s.n}>
+              <div>
+                <span className="n">{s.n}</span>
+                <h2>{s.title}</h2>
+                <p className="lead-txt">{s.text}</p>
+                <dl>
+                  <div>
+                    <dt>You do</dt>
+                    <dd>{s.you}</dd>
+                  </div>
+                  <div>
+                    <dt>You get</dt>
+                    <dd>{s.get}</dd>
+                  </div>
+                </dl>
+              </div>
+              <div className="pic">
+                <Image src={s.src} alt={s.alt} width={1536} height={2048} sizes="(min-width: 900px) 40vw, 90vw" />
+              </div>
+            </li>
+          ))}
+        </ol>
       </Sec>
-      {STEPS.map((s, i) => (
-        <Sec tone={s.tone} className="l so-ground" key={s.title}>
-          {i === 0 ? <Ln x="l" at={44} on="m" /> : null}
-          <div className="txt">
-            <h2>{s.title}</h2>
-            <Ln x={i % 2 ? "r" : "l"} on="d" />
-            <p className="lead">{s.text}</p>
-            <dl>
-              <dt>You do</dt>
-              <dd>{s.you}</dd>
-              <dt>You get</dt>
-              <dd>{s.get}</dd>
-            </dl>
+
+      <Sec tone="forest" label="Your handoff pack">
+        <div className="v3-split">
+          <div>
+            <p className="v3-kick">When you go live</p>
+            <Lines text="What is in your/handoff pack." className="h-l" />
           </div>
-          {s.art}
-        </Sec>
-      ))}
-      <Sec tone="canola" className="l so-pack">
-        <h2 className="h64">
-          <Lines text="What is in your/handoff pack." />
-        </h2>
-        <ul>
-          <li>Your logins</li>
-          <li>Your files</li>
-          <li>A short guide to your site</li>
-          <li>Google Search Console, set up</li>
-          <li>Analytics, set up</li>
-        </ul>
-        <Ln x="r" at={480} on="d" />
+          <ul className="v3-ticks big" data-stagger>
+            {PACK.map((t, n) => (
+              <li key={t} style={{ "--i": n } as React.CSSProperties}>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
       </Sec>
-    </Shell>
+
+      <Review line="comms" />
+    </Page>
   );
 }

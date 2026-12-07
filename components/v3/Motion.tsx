@@ -18,7 +18,7 @@ export function Motion() {
   useEffect(() => {
     const root = document.documentElement;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches || root.dataset.motion === "off";
-    const reveals = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal], .v3-lines"));
+    const reveals = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal], [data-stagger], .v3-lines"));
 
     if (reduced) {
       reveals.forEach((el) => el.classList.add("is-in"));
