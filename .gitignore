@@ -62,3 +62,6 @@ seo-audit/*.pdf
 # committed — so it has never shipped to production. Kept on disk rather than
 # deleted, since this is the only copy.
 public/videos/home-test-2-hero.mp4
+
+# Full-size generated photo sources (kept locally, webp versions ship)
+public/v3/src/
