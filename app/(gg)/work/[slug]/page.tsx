@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
-import { Case, hasStory } from "@/components/so/Case";
+import { Case, hasStory } from "@/components/v3/Case";
 import { caseStudies, getCaseStudy } from "@/content/caseStudies";
 import { site } from "@/content/site";
 
