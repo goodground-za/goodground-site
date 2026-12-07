@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
-import { StartJourney } from "@/components/so/StartJourney";
-import { Close, Shell } from "@/components/so/ui";
+import { StartJourney } from "@/components/v3/StartJourney";
+import { Close, Page } from "@/components/v3/ui";
 import { site } from "@/content/site";
 import { typedOfferSpots } from "@/lib/liveCounters";
 import { pageSocialMeta } from "@/lib/metadata";
@@ -32,10 +32,10 @@ export default function StartPage() {
   const { left, total, taken, month, nextMonth, soldOut } = typedOfferSpots();
   const spots = { left, total, taken, month, nextMonth, soldOut };
   return (
-    <Shell tone="canola" close={<Close />}>
+    <Page close={<Close />}>
       <BreadcrumbSchema trail={[{ name: "Start your website", path }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <StartJourney spots={spots} />
-    </Shell>
+    </Page>
   );
 }

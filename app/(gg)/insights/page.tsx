@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { Fragment } from "react";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
 import { articleCards } from "@/components/gg/insights/data";
-import { Btn, Close, Ln, Photo, Sec, Shell } from "@/components/so/ui";
+import { Close, Hero, Lines, Page, Sec, vars } from "@/components/v3/ui";
 import { site } from "@/content/site";
 import { pageSocialMeta } from "@/lib/metadata";
 
@@ -53,36 +53,38 @@ export default function InsightsPage() {
   const first = articleCards.find((a) => a.slug.includes("cost")) ?? articleCards[0];
   const rest = articleCards.filter((a) => a !== first);
   return (
-    <Shell tone="crop" here={path} close={<Close title="Ask us/anything." action={{ label: "Contact us", href: "/contact" }} />}>
+    <Page close={<Close title="Ask us/anything." action={{ label: "Contact us", href: "/contact" }} />}>
       <BreadcrumbSchema trail={[{ name: "Articles", path }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Sec tone="crop" className="so-top so-answers">
-        <h1>Straight answers.</h1>
-        <div className="lead-story">
-          <div>
-            <h2>{first.title.split(" (")[0]}</h2>
-            <p className="lead">Real 2026 prices for DIY builders, freelancers, agencies and us. {first.minutes} min read.</p>
-            <Btn href={`/insights/${first.slug}`}>Read the article</Btn>
+      <Hero tone="butter" kick="Articles" title="Straight/answers." lead="Website prices, design and getting found, for small businesses in South Africa." />
+      <Sec tone="white" className="tight" label="Featured article">
+        <Link href={`/insights/${first.slug}`} className="v3-lead-story t-ink" data-reveal>
+          <span className="pic">
+            <Image src="/so/market.webp" width={1536} height={864} alt="From above: a crowded market, and one stall on its own plot" priority sizes="(min-width: 1024px) 50vw, 92vw" />
+          </span>
+          <span className="txt">
+            <span className="v3-kick">Start here</span>
+            <strong>{first.title.split(" (")[0]}</strong>
+            <span className="lead-txt">Real 2026 prices for DIY builders, freelancers, agencies and us. {first.minutes} min read.</span>
+            <span className="v3-btn on-tone">Read the article</span>
+          </span>
+        </Link>
+      </Sec>
+      <Sec tone="white" label="More articles">
+        <div className="v3-split">
+          <Lines text="More/answers." className="h-l" />
+          <div className="v3-rows list" data-stagger>
+            {rest.map((a, i) => (
+              <Link key={a.slug} href={`/insights/${a.slug}`} style={vars({ "--i": i, "--row": ["var(--lav)", "var(--mint)", "var(--peach)", "var(--cream)"][i % 4] })}>
+                <span className="col">
+                  <strong>{a.title}</strong>
+                  <span>{a.minutes} min read</span>
+                </span>
+              </Link>
+            ))}
           </div>
-          <Photo src="/so/market.webp" w={1536} h={864} width={760} rot={3} alt="From above: a crowded market, and one stall on its own plot" priority />
-          <Ln t="start" x={1250} at={230} on="d" />
-          <Ln x="r" at={230} on="d" />
         </div>
       </Sec>
-      <Sec tone="blue" className="l so-rows">
-        <Ln t="start" x="r" at={0} on="m" />
-        <Ln x="l" />
-        {rest.map((a, i) => (
-          <Fragment key={a.slug}>
-            <Link href={`/insights/${a.slug}`}>
-              <strong>{a.title}</strong>
-              <span>{a.minutes} min</span>
-            </Link>
-            <Ln x={i % 2 ? "l" : "r"} on="d" />
-          </Fragment>
-        ))}
-        {rest.length % 2 ? null : <Ln x="r" on="d" />}
-      </Sec>
-    </Shell>
+    </Page>
   );
 }

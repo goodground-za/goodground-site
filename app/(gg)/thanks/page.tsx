@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import Link from "next/link";
 
 import { FocusOnLoad } from "@/components/gg/utility/FocusOnLoad";
-import { Btn, Close, Ln, Shell } from "@/components/so/ui";
+import { Close, Page } from "@/components/v3/ui";
 import { site } from "@/content/site";
 
 /** The conversion URL and no-JS landing page: never indexed, never in the sitemap. */
@@ -88,45 +89,53 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
   }
 
   return (
-    <Shell tone="canola" close={<Close />}>
-      <section className="canola so-start">
+    <Page close={<Close />}>
+      <section className="v3-top v3-start t-lav">
         <div className="in">
           <div className="pitch thanks">
-            <h1 id="th-title">{failed ? "That didn’t send." : `Thanks${s.name ? `, ${s.name}` : ""}. ${got}`}</h1>
+            <h1 id="th-title" tabIndex={-1}>
+              {failed ? "That didn’t send." : `Thanks${s.name ? `, ${s.name}` : ""}. ${got}`}
+            </h1>
             <p className="lead">{failed ? "It’s our fault, not yours. Try again, or send us an email." : line}</p>
-            <Btn href={failed ? COPY[key].retry : "/work"} tone="blue">
-              {failed ? "Try again" : "See our work"}
-            </Btn>
-            {failed ? (
-              <p className="alt">
-                <a href={`mailto:${site.email}`}>{site.email}</a>
-              </p>
-            ) : null}
+            <div className="go">
+              <Link className="v3-btn on-tone" href={failed ? COPY[key].retry : "/work"}>
+                {failed ? "Try again" : "See our work"}
+              </Link>
+              {failed ? (
+                <a className="v3-link" href={`mailto:${site.email}`}>
+                  {site.email}
+                </a>
+              ) : null}
+            </div>
           </div>
-          <div className="frame" data-ln="box" data-x="r">
-            <svg viewBox="0 0 300 220" className="tick" role="img" aria-label={failed ? "Not sent" : "Sent"}>
+          <div className="v3-form">
+            <svg viewBox="0 0 300 220" className={`tick ${failed ? "bad-x" : ""}`} role="img" aria-label={failed ? "Not sent" : "Sent"}>
               <path pathLength={1} d={failed ? "M60 20 L240 200 M240 20 L60 200" : "M20 120 L110 200 L280 20"} />
             </svg>
           </div>
         </div>
       </section>
       {failed ? null : (
-        <section className="blue l so-next" aria-label="What happens next">
+        <section className="v3-sec t-white" aria-label="What happens next">
           <div className="in">
-            <Ln x="l" at={180} on="d" />
-          <Ln x="l" at={34} on="m" />
-            <ol>
-              {next.map(([title, text]) => (
-                <li key={title}>
-                  <h2>{title}</h2>
-                  <p className="lead">{text}</p>
-                </li>
-              ))}
-            </ol>
+            <div className="v3-split">
+              <h2 className="h-l">What happens next.</h2>
+              <ol className="v3-points">
+                {next.map(([title, text], n) => (
+                  <li key={title}>
+                    <span className="n" aria-hidden="true">
+                      0{n + 1}
+                    </span>
+                    <strong>{title}</strong>
+                    <p>{text}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </section>
       )}
       <FocusOnLoad targetId="th-title" />
-    </Shell>
+    </Page>
   );
 }

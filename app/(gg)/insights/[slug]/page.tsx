@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
@@ -7,7 +9,7 @@ import { ArticleBlocks, slugify } from "@/components/gg/article/ArticleBlocks";
 import { ShortAnswerCard } from "@/components/gg/article/ShortAnswer";
 import { GgMotion } from "@/components/gg/motion/GgMotion";
 import { formatLong } from "@/components/gg/insights/data";
-import { Close, Ln, Photo, Sec, Shell } from "@/components/so/ui";
+import { Close, Page } from "@/components/v3/ui";
 import { articleWordCount, articles, getArticle } from "@/content/articles";
 import { site } from "@/content/site";
 import "@/components/gg/gg.css";
@@ -68,7 +70,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   };
 
   return (
-    <Shell tone="canola" here="/insights" close={<Close title="Own your plot." />}>
+    <Page close={<Close title="Own your/plot." />}>
       <BreadcrumbSchema
         trail={[
           { name: "Articles", path: "/insights" },
@@ -77,34 +79,45 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       {faqs.length ? <FAQSchema items={faqs.map((f) => ({ question: f.question, answer: f.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") }))} id="article-faq" /> : null}
-      <Sec tone="canola" className="so-top so-art-top">
-        <h1>{article.title}</h1>
-        <p>
-          {formatLong(article.date)}, {article.readingMinutes} min read
-        </p>
-        <Photo src="/so/market.webp" w={1536} h={864} width={1180} rot={-1.5} alt="From above: a crowded market, and one stall on its own plot" priority />
-      </Sec>
-      <Sec tone="white" className="l so-art">
-        <Ln t="start" x="l" />
-        <nav aria-label="On this page" className="toc">
-          <p>On this page</p>
-          <ul>
-            {headings.map((h) => (
-              <li key={h.id}>
-                <a href={`#${h.id}`}>{h.text}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <article className="gg ar-page">
-          {article.shortAnswer ? <ShortAnswerCard data={article.shortAnswer} /> : null}
-          <div id="article-body" className="ar-article__body">
-            <ArticleBlocks blocks={article.body} slug={article.slug} />
+      <section className="v3-top v3-art-top t-butter">
+        <div className="in">
+          <div className="copy">
+            <p className="kick">
+              <Link href="/insights">Articles</Link>
+            </p>
+            <h1>{article.title}</h1>
+            <p className="lead">
+              {formatLong(article.date)}, {article.readingMinutes} min read
+            </p>
           </div>
-        </article>
-        <Ln x="r" on="d" />
-      </Sec>
+        </div>
+      </section>
+      <section className="v3-sec t-white v3-art" aria-label="Article">
+        <div className="in">
+          <div className="pic">
+            <Image src="/so/market.webp" width={1536} height={864} alt="From above: a crowded market, and one stall on its own plot" priority sizes="(min-width: 1312px) 1312px, 92vw" />
+          </div>
+          <div className="body">
+            <nav aria-label="On this page" className="toc">
+              <p>On this page</p>
+              <ul>
+                {headings.map((h) => (
+                  <li key={h.id}>
+                    <a href={`#${h.id}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <article className="gg ar-page">
+              {article.shortAnswer ? <ShortAnswerCard data={article.shortAnswer} /> : null}
+              <div id="article-body" className="ar-article__body">
+                <ArticleBlocks blocks={article.body} slug={article.slug} />
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
       <GgMotion />
-    </Shell>
+    </Page>
   );
 }

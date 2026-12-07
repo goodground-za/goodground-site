@@ -9,7 +9,6 @@ import { useLiveCounters, type LiveOffer } from "@/components/gg/useLiveCounters
 import { gardenRouteTowns, site } from "@/content/site";
 import { funnelEvents, trackEvent } from "@/lib/analytics";
 import { EMAIL_RE, LIMITS, WEBSITE_RE, firstName } from "@/lib/enquiryShared";
-import { Btn } from "./Btn";
 
 /**
  * /start-project: the whole enquiry, in four steps.
@@ -21,8 +20,7 @@ import { Btn } from "./Btn";
  *
  * Link parameters (?plan, ?offer, ?intent, ?package, ?service, ?ref, UTMs) are
  * whitelisted by parseArrival. Answers survive a reload in this tab, browser
- * Back moves between steps, and the painted frame is the progress bar
- * (data-gate, read by Line.tsx).
+ * Back moves between steps, and the bar at the top of the form shows progress.
  */
 type Choice = { value: string; name: string; text: string; pages?: number };
 type StepKey = "service" | "size" | "timeline" | "plan" | "business" | "details";
@@ -492,13 +490,12 @@ export function StartJourney({ spots: typed }: { spots: LiveOffer }) {
 
   return (
     <>
-      <section className="canola so-start">
+      <section className="v3-top v3-start t-lav">
         <div className="in">
           {sent ? (
             <div className="pitch thanks">
               <h1 ref={heading} tabIndex={-1}>
-                Thanks{first ? `, ${first}` : ""}. <br className="d" />
-                We’ve got it.
+                Thanks{first ? `, ${first}` : ""}. We’ve got it.
               </h1>
               <p className="lead">
                 {track === "custom"
@@ -510,16 +507,15 @@ export function StartJourney({ spots: typed }: { spots: LiveOffer }) {
                       : "We’ll email your deposit invoice within 1 to 2 business days."}
               </p>
               {copy ? <p className="lead">We’ve sent a copy to {v.email.trim()}.</p> : null}
-              <Btn href="/work" tone="blue">
-                See our work
-              </Btn>
+              <div className="go">
+                <Link className="v3-btn on-tone" href="/work">
+                  See our work
+                </Link>
+              </div>
             </div>
           ) : (
             <div className="pitch">
-              <h1>
-                Start your <br className="d" />
-                website.
-              </h1>
+              <h1>Start your website.</h1>
               <p className="lead">Four quick steps. No obligation.</p>
               {said.length ? (
                 <div className="said">
@@ -538,21 +534,24 @@ export function StartJourney({ spots: typed }: { spots: LiveOffer }) {
                   </button>
                 </div>
               ) : (
-                <figure className="d">
-                  <blockquote className="lead">“Communication was excellent, everything was clearly explained, and we always knew where the project stood.”</blockquote>
+                <figure className="quote">
+                  <blockquote>“Communication was excellent, everything was clearly explained, and we always knew where the project stood.”</blockquote>
                   <figcaption>Roam Local, Google review</figcaption>
                 </figure>
               )}
             </div>
           )}
 
-          <div className="frame" ref={frame} data-ln="box" data-x="r" data-gate={sent ? 1 : (step + 1) / 4.001}>
+          <div className="v3-form" ref={frame}>
             {sent ? (
               <svg viewBox="0 0 300 220" className="tick" role="img" aria-label="Sent">
                 <path pathLength={1} d="M20 120 L110 200 L280 20" />
               </svg>
             ) : (
               <div className="step" key={now}>
+                <div className="bar" aria-hidden="true">
+                  <i style={{ "--w": `${((step + 1) / 4) * 100}%` } as CSSProperties} />
+                </div>
                 <p className="where">
                   <span id="so-where">Step {step + 1} of 4</span>
                   {step ? (
@@ -585,17 +584,22 @@ export function StartJourney({ spots: typed }: { spots: LiveOffer }) {
         </div>
       </section>
 
-      <section className="blue l so-next" aria-label="What happens next">
+      <section className="v3-sec t-white" aria-label="What happens next">
         <div className="in">
-          <i className="so-ln d" aria-hidden="true" data-ln="to" data-x="l" style={{ "--at": 180 } as CSSProperties} />
-          <ol>
-            {NEXT[answers.service ? track : "local"].map(([title, text]) => (
-              <li key={title}>
-                <h2>{title}</h2>
-                <p className="lead">{text}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="v3-split">
+            <h2 className="h-l">What happens next.</h2>
+            <ol className="v3-points">
+              {NEXT[answers.service ? track : "local"].map(([title, text], n) => (
+                <li key={title}>
+                  <span className="n" aria-hidden="true">
+                    0{n + 1}
+                  </span>
+                  <strong>{title.replace(/^\d\. /, "")}</strong>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
     </>

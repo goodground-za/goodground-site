@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
 import { LegalDocs } from "@/components/so/LegalDocs";
-import { Close, Ln, Sec, Shell } from "@/components/so/ui";
+import { Close, Hero, Page, Sec } from "@/components/v3/ui";
 import { site } from "@/content/site";
 import { pageSocialMeta } from "@/lib/metadata";
 
@@ -20,21 +20,18 @@ export const metadata: Metadata = {
 
 export default function LegalPage() {
   return (
-    <Shell tone="crop" close={<Close title="Any questions?" action={{ label: "Email us", href: `mailto:${site.email}` }} />}>
+    <Page close={<Close title="Any/questions?" text="Ask us about anything on this page." action={{ label: "Email us", href: `mailto:${site.email}` }} photo={null} />}>
       <BreadcrumbSchema trail={[{ name: "Legal", path }]} />
-      <Sec tone="crop" className="so-top so-legal-top">
-        <h1>Legal.</h1>
-        <nav aria-label="Legal documents">
+      <Hero tone="cream" kick="Legal" title="Legal.">
+        <nav aria-label="Legal documents" className="v3-legal-nav">
           <a href="#notice">Legal notice</a>
           <a href="#privacy">Privacy policy</a>
           <a href="#terms">Terms</a>
         </nav>
-      </Sec>
-      <Sec tone="white" className="l so-legal">
-        <Ln t="start" x="l" />
+      </Hero>
+      <Sec tone="white" className="v3-legal" label="Legal documents in full">
         <LegalDocs />
-        <Ln x="r" on="d" />
       </Sec>
-    </Shell>
+    </Page>
   );
 }
