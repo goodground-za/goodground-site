@@ -10,7 +10,7 @@ import { site } from "@/content/site";
 import { pageSocialMeta } from "@/lib/metadata";
 
 const title = { absolute: "Website Plans and Prices, South Africa | GoodGround" };
-const description = "Website plans from R950 a month on a 12-month term. Hosting, backups, a .co.za domain and monthly changes included. See what is in each plan.";
+const description = "Website plans from R950 a month on a 12-month term. Monthly changes included, and we set up hosting in your own name. See what is in each plan.";
 const path = "/pricing";
 
 export const metadata: Metadata = {
@@ -47,7 +47,7 @@ const DETAIL: { name: string; tone: "canola" | "blue" | "crop"; who: string; plu
     items: [
       ["Up to 5 pages", "Such as home, services and contact. Polished by hand, with POPIA notices."],
       ["Your web address", "A .co.za domain, registered in your name."],
-      ["Hosting and backups", "We keep your site online and backed up."],
+      ["Hosting in your name", "We set it up in your own account, with daily backups. You pay the hosting company directly, usually about R100 a month."],
       ["Google profile", "We set up and verify your Google Business Profile."],
       ["AI snapshot", "Every quarter, we check if AI assistants mention your business."],
       ["1 change a month", "New prices, photos or opening hours? Send them and we update the site."],
@@ -86,7 +86,7 @@ const DETAIL: { name: string; tone: "canola" | "blue" | "crop"; who: string; plu
 const ROWS: [string, string, string, string][] = [
   ["Pages", "Up to 5", "Up to 10", "Up to 15"],
   ["Changes", "1 a month", "3 a month", "6 a month"],
-  ["Hosting, backups and a .co.za domain in your name", "Included", "Included", "Included"],
+  ["Hosting and a .co.za domain in your own name", "We set it up", "We set it up", "We set it up"],
   ["Google Business Profile", "Set up for you", "2 posts a month", "Weekly posts"],
   ["AI visibility report", "Quarterly", "Monthly", "Monthly, with competitors"],
   ["Payment link and review QR code", "Not included", "Included", "Included"],
@@ -97,7 +97,8 @@ const ROWS: [string, string, string, string][] = [
 const FAQ: [string, string][] = [
   ["What do I pay to start?", "One month’s fee as a deposit. No VAT is added."],
   ["How long does it take?", "10 to 15 working days, once we have your deposit and your brief."],
-  ["What if I cancel early?", "Plans run for 12 months. Cancel before then and you pay what is left of the website’s full price, then take over the hosting and domain."],
+  ["What if I cancel early?", "Plans run for 12 months. Cancel before then and you pay what is left of the website’s full price. Your hosting and domain are already in your name, so they stay with you."],
+  ["Is hosting included?", "No. Your hosting is in your own name and you pay the hosting company directly, usually about R100 a month. We set it all up for you."],
   ["Can I add business email?", "Yes, R49 a month for each mailbox."],
   ["What if I need something bigger?", "Ask us for a fixed quote on a custom build."],
 ];

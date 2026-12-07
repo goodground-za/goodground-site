@@ -210,7 +210,7 @@ export const articles: Article[] = [
       { type: "h2", text: "GoodGround’s actual 2026 pricing" },
       {
         type: "p",
-        text: "We sell three monthly plans. Each one runs for 12 months and covers the website, hosting, backups and a .co.za domain in your name. A deposit of one month’s fee starts the build, and no VAT is added.",
+        text: "We sell three monthly plans. Each one runs for 12 months and covers the website, your Google profile and changes every month. We set up hosting and a .co.za domain in your own name, and you pay the hosting company directly, usually about R100 a month. A deposit of one month’s fee starts the build, and no VAT is added.",
       },
       { type: "plans" },
       {
@@ -229,7 +229,7 @@ export const articles: Article[] = [
       { type: "h2", text: "The costs nobody mentions until after you’ve paid" },
       {
         type: "p",
-        text: "A build price and a running cost are two different numbers. Hosting, a domain and ongoing maintenance usually sit outside the build price, and that includes our custom websites. Our monthly plans include the hosting and the domain.",
+        text: "A build price and a running cost are two different numbers. Hosting, a domain and ongoing maintenance usually sit outside the build price, and that includes our custom websites. On our monthly plans we set up the hosting and the domain in your own name, and you pay the hosting company directly.",
       },
       {
         type: "table",
@@ -277,7 +277,7 @@ export const articles: Article[] = [
         items: [
           {
             question: "Does the price include hosting and a domain?",
-            answer: "Yes on a monthly plan: hosting and a .co.za domain in your name are included. With a custom website you arrange them separately, and we’ll point you in the right direction.",
+            answer: "Not in the price. On a monthly plan we set up hosting and a .co.za domain in your own name, and you pay the hosting company directly, usually about R100 a month. With a custom website you arrange them separately, and we’ll point you in the right direction.",
           },
           {
             question: "Is there a deposit?",
@@ -795,7 +795,7 @@ export const articles: Article[] = [
       },
       {
         type: "p",
-        text: "You do not need to touch it weekly. But somebody should be checking that it still loads quickly, that the forms still deliver, and that what it says about your business is still true. If nobody in the business is going to do that, it is worth having someone do it for you. Our [monthly plans](/pricing) include hosting, backups and changes every month for this reason.",
+        text: "You do not need to touch it weekly. But somebody should be checking that it still loads quickly, that the forms still deliver, and that what it says about your business is still true. If nobody in the business is going to do that, it is worth having someone do it for you. Our [monthly plans](/pricing) put the domain and hosting in your own name from day one, and include changes every month, for this reason.",
       },
 
       { type: "h2", text: "7. Spending the entire budget on day one" },

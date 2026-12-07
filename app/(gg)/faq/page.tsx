@@ -23,10 +23,11 @@ const GROUPS: { title: string; tone: Tone; side: "l" | "r"; items: [string, stri
     tone: "blue",
     side: "l",
     items: [
-      ["What’s included?", "Your website, hosting, a .co.za domain in your name and your Google Business Profile."],
+      ["What’s included?", "Your website, your Google Business Profile and changes every month."],
+      ["Is hosting included?", "No. Your hosting is in your own name and you pay the hosting company directly, usually about R100 a month. We set it all up for you."],
       ["What do I pay to start?", "One month’s fee as a deposit. No VAT is added."],
       ["How long does it take?", "10 to 15 working days, once we have your deposit and your brief."],
-      ["What if I cancel early?", "Plans run for 12 months. Cancel before then and you pay what is left of the website’s full price, then take over the hosting and domain."],
+      ["What if I cancel early?", "Plans run for 12 months. Cancel before then and you pay what is left of the website’s full price. Your hosting and domain are already in your name, so they stay with you."],
     ],
   },
   {

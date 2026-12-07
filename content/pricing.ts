@@ -215,10 +215,10 @@ export const localPlans: LocalPlan[] = [
     monthly: 950,
     tagline: "A proper website and Google profile, so customers can find you and trust you.",
     oneLine: "5 pages and your Google profile",
-    highlights: ["Website up to 5 pages", ".co.za domain, hosting and backups", "Google Business Profile set up"],
+    highlights: ["Website up to 5 pages", "Hosting set up in your name", "Google Business Profile set up"],
     inclusions: [
       "Website up to 5 pages, built fast and polished by hand",
-      ".co.za domain in your name, hosting and backups",
+      ".co.za domain and hosting set up in your own name (hosting paid to the host)",
       "WhatsApp button and POPIA notices",
       "Google Business Profile set up and verified",
       "Quarterly AI visibility snapshot",

@@ -13,8 +13,8 @@
 
 ## How we price
 
-- Three monthly plans: Start R950, Plus R1 750 and Pro R2 750 a month (no VAT is added). Websites of up to 5, 10 and 15 pages. Each includes hosting, backups, a .co.za domain in the client’s name and changes every month.
-- The plans run for 12 months. A deposit of one month’s fee starts the build, and the site is built in 10 to 15 working days once the deposit is paid and the onboarding brief is in. If the client cancels during the 12 months, they are liable to pay the outstanding amount of the website’s full price and take over ownership of their hosting, their domain and everything that goes with it.
+- Three monthly plans: Start R950, Plus R1 750 and Pro R2 750 a month (no VAT is added). Websites of up to 5, 10 and 15 pages. Each includes changes every month. GoodGround sets up hosting and a .co.za domain in the client’s own name; the client pays the hosting company directly, usually about R100 a month.
+- The plans run for 12 months. A deposit of one month’s fee starts the build, and the site is built in 10 to 15 working days once the deposit is paid and the onboarding brief is in. If the client cancels during the 12 months, they are liable to pay the outstanding amount of the website’s full price and keep their hosting, their domain and everything that goes with them, which are in their own name from the start.
 - Custom websites: one fixed price in a quote. Pay a 50% deposit to secure the project and 50% on completion, before handover; or 12 monthly instalments, where the first secures the booking and the other 11 start once the project is completed.
 - Full Service: for custom designs, month to month, priced in a quote.
 - Care Plan: for custom-build clients after launch, a monthly retainer priced per site, with 30 days’ notice.

@@ -16,8 +16,8 @@ import type { IconName } from "../Icon";
 export const termsLive = true;
 
 /** "Last updated": changed only when the wording changes (README: from the CMS). */
-export const lastUpdated = { notice: "27 OCT 2026", privacy: "4 NOV 2026", terms: "4 DEC 2026" } as const;
-export const lastUpdatedShort = "4 DEC 2026";
+export const lastUpdated = { notice: "27 OCT 2026", privacy: "4 NOV 2026", terms: "7 DEC 2026" } as const;
+export const lastUpdatedShort = "7 DEC 2026";
 
 export type DocKey = "notice" | "privacy" | "terms";
 
@@ -441,7 +441,7 @@ export const termsSections: TermsSection[] = [
     n: "10",
     title: "Hosting, domains and third-party services",
     summary:
-      "Hosting, domains and email are arranged separately unless you’re on a monthly plan or Full Service. Third-party tools are governed by their own terms.",
+      "Hosting, domains and email are arranged separately unless you’re on Full Service. On a monthly plan we set up hosting and a domain in your own name, and you pay the hosting company directly. Third-party tools are governed by their own terms.",
   },
   {
     id: "terms-monthly",
@@ -487,7 +487,7 @@ export const termsSections: TermsSection[] = [
     n: "17",
     title: "Monthly plans",
     summary:
-      `A Start, Plus or Pro plan runs for 12 months. A deposit of one month’s fee starts the build. We build the site in ${buildTime} once the deposit is paid and your onboarding brief is in. If you cancel the plan during the 12 months, you are liable to pay the outstanding amount of the website’s full price, and you take over ownership of your hosting, your domain and everything that goes with it. The New Business Offer gives a new business its first month free and a business mailbox free for 12 months, for two new businesses a month. You still pay the one-month deposit to start, and it is credited against your second month, which is your first paid month. We work to improve the signals that search engines and AI assistants read, but we do not guarantee that any AI assistant will recommend your business or where it ranks.`,
+      `A Start, Plus or Pro plan runs for 12 months. A deposit of one month’s fee starts the build. We build the site in ${buildTime} once the deposit is paid and your onboarding brief is in. If you cancel the plan during the 12 months, you are liable to pay the outstanding amount of the website’s full price, Your hosting and domain are in your own name from the start, and you keep them and everything that goes with them. The New Business Offer gives a new business its first month free and a business mailbox free for 12 months, for two new businesses a month. You still pay the one-month deposit to start, and it is credited against your second month, which is your first paid month. We work to improve the signals that search engines and AI assistants read, but we do not guarantee that any AI assistant will recommend your business or where it ranks.`,
   },
   {
     id: "terms-early-exit",
