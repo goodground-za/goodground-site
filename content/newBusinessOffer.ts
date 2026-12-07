@@ -23,11 +23,11 @@ export const newBusinessOffer = {
   path: "/website-launch",
   eligibility: "Exclusively for new businesses going online for the first time.",
   spotsTotal: 2,
-  // Johandre 2026-11-04: November has both of its 2 spaces open, so none are taken.
+  // Johandre 2026-12-07: December is fully booked; bookings open for January 2027, none taken yet.
   spotsTaken: 0,
-  year: 2026,
-  month: "November",
-  nextMonth: "December",
+  year: 2027,
+  month: "January",
+  nextMonth: "February",
   terms: {
     /** The first month of the plan costs nothing. */
     firstMonthFree: true,

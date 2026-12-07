@@ -259,7 +259,7 @@ export function LaunchForm() {
         label="When would you like to launch your website?"
         name="launchTiming"
         idPrefix="ln"
-        placeholder="e.g. early December"
+        placeholder="e.g. early January"
         optional
         autoComplete="off"
         maxLength={launchFieldLimits.timeline}
