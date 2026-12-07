@@ -16,7 +16,7 @@ import type { IconName } from "../Icon";
 export const termsLive = true;
 
 /** "Last updated": changed only when the wording changes (README: from the CMS). */
-export const lastUpdated = { notice: "27 OCT 2026", privacy: "4 NOV 2026", terms: "7 DEC 2026" } as const;
+export const lastUpdated = { notice: "27 OCT 2026", privacy: "7 DEC 2026", terms: "7 DEC 2026" } as const;
 export const lastUpdatedShort = "7 DEC 2026";
 
 export type DocKey = "notice" | "privacy" | "terms";
@@ -347,7 +347,7 @@ export const privacySections: Section[] = [
 export const providers: { name: string; purpose: string; when: string; todo?: boolean }[] = [
   { name: "Google (Analytics 4)", purpose: "Analytics and performance", when: "Only after you accept cookies" },
   { name: "Afrihost", purpose: "Our email server: receiving and replying to enquiries sent through the forms", when: "When you contact us" },
-  { name: "Afrihost", purpose: "Hosting and running this website", when: "Every visit" },
+  { name: "Vercel", purpose: "Hosting and running this website", when: "Every visit" },
   { name: "OpenAI (ChatGPT)", purpose: "Answering the questions we ask for the free AI check, using the public details of your business", when: "Only if you request a free check" },
   { name: "Google (Gemini and Google AI)", purpose: "Answering the questions we ask for the free AI check, using the public details of your business", when: "Only if you request a free check" },
   { name: "Anthropic (Claude)", purpose: "Answering the questions we ask for the free AI check, using the public details of your business", when: "Only if you request a free check" },
