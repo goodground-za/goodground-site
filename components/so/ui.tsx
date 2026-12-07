@@ -18,19 +18,35 @@ export type Tone = "soil" | "blue" | "canola" | "crop" | "ink" | "white";
 /** Sets `--x` style numbers for CSS to turn into fluid sizes. */
 export const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
-/** Breaks a heading where the design breaks it, on desktop only. */
+/** Breaks a heading where the design breaks it, on desktop only. A closing full stop gets its own span, so a labelled section can colour it. */
 export function Lines({ text }: { text: string }) {
-  return text.split("/").map((part, i) => (
-    <span key={i}>
-      {i ? (
-        <>
-          {" "}
-          <br className="d" />
-        </>
-      ) : null}
-      {part}
-    </span>
-  ));
+  const parts = text.split("/");
+  return parts.map((part, i) => {
+    const dot = i === parts.length - 1 && part.endsWith(".");
+    return (
+      <span key={i}>
+        {i ? (
+          <>
+            {" "}
+            <br className="d" />
+          </>
+        ) : null}
+        {dot ? part.slice(0, -1) : part}
+        {dot ? <span className="dot">.</span> : null}
+      </span>
+    );
+  });
+}
+
+/** The small numbered label above a section heading, e.g. "01 How it works". */
+export function Kick({ n, children }: { n: string; children: ReactNode }) {
+  return (
+    <p className="so-kick">
+      <span>{n}</span>
+      <i aria-hidden="true" />
+      {children}
+    </p>
+  );
 }
 
 /** A marker for the line. `on` limits it to desktop ("d") or phones ("m"). */
@@ -185,12 +201,24 @@ const PLOTS = [
 ];
 
 /** The three plans, as plots of land. Each small box is a page you get. */
-export function Plots({ as: H = "h2" }: { as?: "h1" | "h2" }) {
+export function Plots({ as: H = "h2", kick }: { as?: "h1" | "h2"; kick?: string }) {
   const Name = H === "h1" ? "h2" : "h3";
+  const title = (
+    <H className="h104">
+      <Lines text="Pick your plot." />
+    </H>
+  );
   return (
     <>
       <div className="so-plots__head">
-        <H className="h104">Pick your plot.</H>
+        {kick ? (
+          <div>
+            <Kick n={kick}>Plans</Kick>
+            {title}
+          </div>
+        ) : (
+          title
+        )}
         <p>12-month plans. One month’s fee starts your build.</p>
       </div>
       <Ln t="end" />

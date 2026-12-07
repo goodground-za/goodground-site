@@ -819,3 +819,71 @@ html[data-motion="off"] .so-painted.first div { animation: none; }
   .so-home-hero .go { transform: translateY(calc(var(--u) * -64)); }
   .so .so-built h2 { font-size: calc(var(--u) * 64); }
 }
+
+/* Borrowed from the Modrex reference (Dec 2026): section labels, a coloured
+   full stop, the facts strip, step tags and the service panels. */
+.so-kick { display: flex; align-items: center; gap: calc(var(--u) * 12); margin-bottom: calc(var(--u) * 18); font-size: max(14px, calc(var(--u) * 15)); font-weight: 600; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; }
+.so-kick span { color: var(--canola); font-variant-numeric: tabular-nums; }
+.so-kick i { width: calc(var(--u) * 32); height: 2px; background: currentColor; opacity: 0.6; }
+.canola .so-kick span { color: var(--blue); }
+.so-kick + :is(h1, h2) .dot { color: var(--canola); }
+.canola .so-kick + :is(h1, h2) .dot { color: var(--blue); }
+
+.so-facts { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 28) calc(var(--u) * 20); max-width: calc(var(--u) * 320); margin-top: calc(var(--u) * 40); }
+.so-facts li { display: grid; align-content: start; gap: calc(var(--u) * 6); padding-top: calc(var(--u) * 14); border-top: 2px solid rgba(255, 255, 255, 0.55); }
+.so-facts strong { font-family: var(--so-display), "Arial Black", sans-serif; font-weight: 400; font-size: calc(var(--u) * 34); line-height: 1; letter-spacing: -0.02em; }
+.so-facts span { font-size: max(16px, calc(var(--u) * 16)); line-height: 1.3; }
+
+.so-tags { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 8); margin-top: calc(var(--u) * 16); }
+.so-tags li { padding: calc(var(--u) * 5) calc(var(--u) * 12); border: 1.5px solid rgba(255, 255, 255, 0.7); font-size: max(14px, calc(var(--u) * 15)); line-height: 1.3; }
+
+.so-do__head { display: grid; gap: calc(var(--u) * 16); margin-bottom: calc(var(--u) * 36); }
+.so-panels { display: grid; gap: calc(var(--u) * 8); }
+.so-panels a { display: grid; align-content: space-between; gap: calc(var(--u) * 28); min-height: calc(var(--u) * 220); padding: calc(var(--u) * 22) calc(var(--u) * 20) calc(var(--u) * 24); background: var(--crop); color: #fff; }
+.so-panels .p-canola a { background: var(--canola); color: var(--ink); }
+.so-panels .p-blue a { background: var(--blue); }
+.so-panels .p-soil a { background: var(--soil); }
+.so-panels .p-white a { background: #fff; color: var(--ink); }
+.so-panels a:focus-visible { outline: 4px solid var(--canola); outline-offset: 4px; }
+.so-panels .n { font-weight: 600; font-size: max(15px, calc(var(--u) * 16)); font-variant-numeric: tabular-nums; }
+.so-panels .side { display: none; }
+.so-panels .body { display: grid; gap: calc(var(--u) * 8); }
+.so-panels .name { font-size: max(14px, calc(var(--u) * 15)); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.so-panels strong { font-family: var(--so-display), "Arial Black", sans-serif; font-weight: 400; font-size: calc(var(--u) * 30); line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+.so-panels .text { font-size: max(16px, calc(var(--u) * 17)); line-height: 1.35; }
+.so-panels .go { margin-top: calc(var(--u) * 8); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+
+@container (min-width: 760px) {
+  .so-kick { margin-bottom: calc(var(--u) * 26); font-size: max(14px, calc(var(--u) * 16)); gap: calc(var(--u) * 16); }
+  .so-kick i { width: calc(var(--u) * 48); }
+  .so-facts { grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 32); max-width: calc(var(--u) * 1290); margin-top: calc(var(--u) * 80); }
+  .so-facts li { padding-top: calc(var(--u) * 20); }
+  .so-facts strong { font-size: calc(var(--u) * 72); }
+  .so-facts span { font-size: max(16px, calc(var(--u) * 20)); max-width: calc(var(--u) * 240); }
+  .so-tags { margin-top: calc(var(--u) * 22); gap: calc(var(--u) * 10); }
+  .so-tags li { padding: calc(var(--u) * 6) calc(var(--u) * 14); font-size: max(14px, calc(var(--u) * 16)); }
+
+  .so-do__head { display: flex; justify-content: space-between; align-items: end; gap: calc(var(--u) * 40); max-width: calc(var(--u) * 1290); margin-bottom: calc(var(--u) * 64); }
+  .so-do__head .lead { width: calc(var(--u) * 400); }
+  .so-panels { display: flex; gap: calc(var(--u) * 10); height: calc(var(--u) * 540); max-width: calc(var(--u) * 1290); }
+  .so-panels li { flex: 1 1 0; min-width: 0; overflow: hidden; transition: flex-grow 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .so-panels li:first-child { flex-grow: 6; }
+  .so-panels:has(li:hover, li:focus-within) li { flex-grow: 1; }
+  .so-panels:has(li:hover, li:focus-within) li:is(:hover, :focus-within) { flex-grow: 6; }
+  .so-panels a { display: block; position: relative; height: 100%; min-height: 0; padding: 0; }
+  .so-panels .n { position: absolute; top: calc(var(--u) * 28); left: calc(var(--u) * 28); font-size: max(15px, calc(var(--u) * 20)); }
+  .so-panels .side { display: block; position: absolute; left: calc(var(--u) * 24); bottom: calc(var(--u) * 28); writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--so-display), "Arial Black", sans-serif; font-size: calc(var(--u) * 34); line-height: 1; white-space: nowrap; transition: opacity 0.2s 0.25s; }
+  .so-panels .body { position: absolute; left: calc(var(--u) * 28); bottom: calc(var(--u) * 32); width: calc(var(--u) * 640); gap: calc(var(--u) * 14); opacity: 0; transform: translateY(calc(var(--u) * 12)); transition: opacity 0.1s, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .so-panels strong { font-size: calc(var(--u) * 64); }
+  .so-panels .text { font-size: max(16px, calc(var(--u) * 22)); max-width: calc(var(--u) * 520); }
+  .so-panels .go { font-size: max(15px, calc(var(--u) * 18)); }
+  .so-panels li:first-child .side { opacity: 0; transition: opacity 0.1s; }
+  .so-panels li:first-child .body { opacity: 1; transform: none; transition: opacity 0.3s 0.3s, transform 0.5s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .so-panels:has(li:hover, li:focus-within) li .side { opacity: 1; transition: opacity 0.2s 0.25s; }
+  .so-panels:has(li:hover, li:focus-within) li .body { opacity: 0; transform: translateY(calc(var(--u) * 12)); transition: opacity 0.1s, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .so-panels:has(li:hover, li:focus-within) li:is(:hover, :focus-within) .side { opacity: 0; transition: opacity 0.1s; }
+  .so-panels:has(li:hover, li:focus-within) li:is(:hover, :focus-within) .body { opacity: 1; transform: none; transition: opacity 0.3s 0.3s, transform 0.5s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .so-panels li, .so-panels .side, .so-panels .body { transition: none !important; }
+}
