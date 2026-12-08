@@ -27,7 +27,7 @@ const schema = {
 };
 
 const STEPS: { tone: Tone; n: string; title: string; text: string; you: string; get: string; src: string; alt: string }[] = [
-  { tone: "lav", n: "01", title: "Brief", text: "We send a short form and go through it with you on a call.", you: "Tell us about your business.", get: "Dates for every stage.", src: "/v3/step-brief.webp", alt: "A café owner and a GoodGround designer making notes over coffee" },
+  { tone: "lav", n: "01", title: "Brief", text: "We send a short form and go through it with you on a call.", you: "Tell us about your business.", get: "Dates for every stage.", src: "/v3/step-brief-designer.webp", alt: "A café owner pointing at a page layout a GoodGround designer is sketching" },
   { tone: "butter", n: "02", title: "Plan", text: "We map the page layout and the design direction in Figma.", you: "Comment on it, right on the page.", get: "A layout you can see before we build.", src: "/v3/step-plan.webp", alt: "A guesthouse owner pointing at a website layout on a large screen" },
   { tone: "ink", n: "03", title: "Set up", text: "We put your domain, hosting and backend in place.", you: "Share your logins if you already have a domain.", get: "A domain in your own name.", src: "/v3/step-setup.webp", alt: "A surf school owner on a laptop outside her surfboard shed by the sea" },
   { tone: "mint", n: "04", title: "Build and test", text: "We build on a private test site and check it on phones, tablets and desktops.", you: "Open the link and send us your changes.", get: "A finished site only you can see.", src: "/v3/step-build.webp", alt: "A website being built on a laptop, with the phone version beside it" },

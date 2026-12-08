@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const TICKER = ["Domain in your name", "Hosting set up", "Google Business Profile", "Monthly changes", "AI visibility", "Daily backups", "Built in 10 to 15 days"];
 
 const STEPS: Step[] = [
-  { n: "01", name: "Brief", title: "Tell us about your business.", text: "We collect everything the site needs, and you get dates for every stage before we start.", tags: ["Short form", "A call with us", "Dates for every stage"], src: "/v3/step-brief.webp", alt: "A café owner and a GoodGround designer making notes over coffee" },
+  { n: "01", name: "Brief", title: "Tell us about your business.", text: "We collect everything the site needs, and you get dates for every stage before we start.", tags: ["Short form", "A call with us", "Dates for every stage"], src: "/v3/step-brief-designer.webp", alt: "A café owner pointing at a page layout a GoodGround designer is sketching" },
   { n: "02", name: "Plan", title: "See it before we build it.", text: "You see the page layout and design direction in Figma, and tell us what to change.", tags: ["Page layout", "Design direction", "Your comments"], src: "/v3/step-plan.webp", alt: "A guesthouse owner pointing at a website layout on a large screen" },
   { n: "03", name: "Set up", title: "Your name on everything.", text: "Your domain, hosting and email go in, registered in your own name.", tags: ["Domain in your name", "Hosting", "Business email"], src: "/v3/step-setup.webp", alt: "A surf school owner on a laptop outside her surfboard shed by the sea" },
   { n: "04", name: "Build and test", title: "Built on a private test site.", text: "We build your site and check every page on phones and desktops before you see it.", tags: ["Private test site", "Phones and desktops", "Your changes"], src: "/v3/step-build.webp", alt: "A website being built on a laptop, with the phone version beside it" },
@@ -61,7 +61,7 @@ export default function HomePage() {
         {/* Hero */}
         <section className="v3-hero" data-scrub>
           <div className="photo">
-            <Image src="/v3/hero-bakery.webp" alt="A baker showing a customer her new website on her phone, across the counter of her bakery" fill priority sizes="100vw" />
+            <Image src="/v3/hero-studio.webp" alt="Two designers laughing as they review a website layout on a big screen in their studio" fill priority sizes="100vw" />
           </div>
           <svg className="arch" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <path d="M0 520V190C120 70 330 40 470 120c90 50 140 130 230 140 140 15 200-110 340-120 140-10 260 120 400 190v190Z" />

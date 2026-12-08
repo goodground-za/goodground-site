@@ -373,7 +373,7 @@
 }
 .v3-hero .photo img {
   object-fit: cover;
-  object-position: 50% 30%;
+  object-position: 78% 30%; /* keep both designers in frame on narrow screens */
   transform: translateY(calc(var(--p, 0) * 90px)) scale(1.06);
 }
 :root.js .v3-hero .photo img {
