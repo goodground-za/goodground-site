@@ -22,7 +22,7 @@ export default function LegalPage() {
   return (
     <Page close={<Close title="Any/questions?" text="Ask us about anything on this page." action={{ label: "Email us", href: `mailto:${site.email}` }} photo={null} />}>
       <BreadcrumbSchema trail={[{ name: "Legal", path }]} />
-      <Hero tone="cream" kick="Legal" title="Legal.">
+      <Hero tone="cream" kick="Terms and policies" title="Legal.">
         <nav aria-label="Legal documents" className="v3-legal-nav">
           <a href="#notice">Legal notice</a>
           <a href="#privacy">Privacy policy</a>

@@ -30,7 +30,7 @@ export default function AiVisibility() {
       <ServiceData name={aiPage.serviceName} description={aiPage.description} path={aiPage.path} faq={FAQ} />
       <ServiceTop
         tone="forest"
-        kick="AI visibility"
+        kick="AI visibility for local businesses"
         h1="Does AI/recommend/you?"
         lead="People now ask ChatGPT and Google’s AI who to call. Find out if it’s you."
         go={{ label: "Get my free check", href: "#book" }}

@@ -38,7 +38,7 @@ export default function OfferPage() {
       <ServiceData name={newBusinessOffer.name} description={description} path={path} faq={FAQ} />
       <ServiceTop
         tone="butter"
-        kick="New Business Offer"
+        kick="Website offer for new businesses"
         h1="New business?/First month/free."
         lead="Your first website, on the Start plan."
         go={go}

@@ -10,9 +10,9 @@ import { Close, Faq, Lines, Page, Review } from "@/components/v3/ui";
 import { services } from "@/content/services";
 
 export const metadata: Metadata = {
-  title: "Website Development in South Africa | GoodGround",
+  title: "Web Design & Website Development in South Africa | GoodGround",
   description:
-    "An AI-assisted web design agency in South Africa. One team plans, builds, launches and looks after your website, from R950 a month on a 12-month plan.",
+    "An AI-assisted web design studio in George, building websites for small businesses across South Africa. Plans from R950 a month for 12 months.",
   alternates: { canonical: "/" },
 };
 

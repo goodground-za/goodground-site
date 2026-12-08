@@ -114,7 +114,7 @@ export default function PricingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <FAQSchema items={FAQ.map(([question, answer]) => ({ question, answer }))} id="pricing-faq" />
 
-      <Hero tone="ink" kick="Plans and prices" title="A website that’s/easy to start." lead="Three plans, one price each. Pay once off with a 50% deposit to secure your slot, or monthly from R950 for 12 months. No VAT is added." />
+      <Hero tone="ink" kick="Website design prices" title="A website that’s/easy to start." lead="Three plans, one price each. Pay once off with a 50% deposit to secure your slot, or monthly from R950 for 12 months. No VAT is added." />
 
       <section className="v3-plans tight-top" id="plans">
         <div className="in">

@@ -38,7 +38,7 @@ export default function WorkPage() {
     <Page close={<Close title="This plot/is open." text="Your business could be the next one on this page. Tell us about it." />}>
       <BreadcrumbSchema trail={[{ name: "Work", path }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Hero tone="purple" kick="Our work" title="Have a look/around." lead="Every one opens in your browser. Have a click." />
+      <Hero tone="purple" kick="Web design portfolio" title="Have a look/around." lead="Every one opens in your browser. Have a click." />
       <Sec tone="white" className="tight" label="Projects">
         <ul className="v3-work-grid">
           {WORK.map((p, i) => (

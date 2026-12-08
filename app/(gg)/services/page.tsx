@@ -56,7 +56,7 @@ export default function ServicesPage() {
     <Page close={<Close />}>
       <BreadcrumbSchema trail={[{ name: "Services", path }]} />
       <ServicesSchema services={services} />
-      <Hero tone="ink" kick="Services" title="What/we do." lead="Websites, and everything that gets them found." />
+      <Hero tone="ink" kick="Web design and marketing services" title="What/we do." lead="Websites, and everything that gets them found." />
       {GROUPS.map((g, gi) => (
         <Sec key={g.title} tone={g.tone} label={g.title.replace("/", " ")}>
           <div className="v3-split">

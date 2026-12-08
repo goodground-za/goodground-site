@@ -56,7 +56,7 @@ export default function InsightsPage() {
     <Page close={<Close title="Ask us/anything." action={{ label: "Contact us", href: "/contact" }} />}>
       <BreadcrumbSchema trail={[{ name: "Articles", path }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Hero tone="butter" kick="Articles" title="Straight/answers." lead="Website prices, design and getting found, for small businesses in South Africa." />
+      <Hero tone="butter" kick="Website articles for small businesses" title="Straight/answers." lead="Website prices, design and getting found, for small businesses in South Africa." />
       <Sec tone="white" className="tight" label="Featured article">
         <Link href={`/insights/${first.slug}`} className="v3-lead-story t-ink" data-reveal>
           <span className="pic">

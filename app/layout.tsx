@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Website Development in South Africa | GoodGround",
+    default: "Web Design & Website Development in South Africa | GoodGround",
     template: "%s | GoodGround",
   },
   description:
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_ZA",
     siteName: "GoodGround",
-    title: "Website Development in South Africa | GoodGround",
+    title: "Web Design & Website Development in South Africa | GoodGround",
     description:
       "A South African website development studio building custom business websites, with a choice of payment plans.",
   },
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   // card rather than the default small thumbnail.
   twitter: {
     card: "summary_large_image",
-    title: "Website Development in South Africa | GoodGround",
+    title: "Web Design & Website Development in South Africa | GoodGround",
     description:
       "A South African website development studio building custom business websites, with a choice of payment plans.",
   },

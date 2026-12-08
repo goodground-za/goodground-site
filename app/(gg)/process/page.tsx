@@ -41,7 +41,7 @@ export default function ProcessPage() {
     <Page close={<Close title="Ready when/you are." />}>
       <BreadcrumbSchema trail={[{ name: "Our process", path }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Hero tone="lav" kick="How it works" title="Live in 10 to 15/working days." lead="Counted from the day we have your deposit and your brief. Five stages, and you know the date of each one before we start." />
+      <Hero tone="lav" kick="Our web design process" title="Live in 10 to 15/working days." lead="Counted from the day we have your deposit and your brief. Five stages, and you know the date of each one before we start." />
 
       <Sec tone="white" className="tight" label="The five stages">
         <ol className="v3-stages">

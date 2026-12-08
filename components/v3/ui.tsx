@@ -15,10 +15,11 @@ export type Tone = "ink" | "forest" | "lav" | "mint" | "peach" | "butter" | "nav
 export const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
 /** Each line of a heading rises out of its own mask. "/" marks a line break. */
-export function Lines({ text, as: H = "h2", className = "", id }: { text: string; as?: "h1" | "h2" | "h3" | "p"; className?: string; id?: string }) {
+export function Lines({ text, as: H = "h2", className = "", id, pre }: { text: string; as?: "h1" | "h2" | "h3" | "p"; className?: string; id?: string; pre?: ReactNode }) {
   const lines = text.split("/");
   return (
     <H className={`v3-lines ${className}`} id={id}>
+      {pre}
       {lines.map((l, i) => (
         <span key={l + i} className="m">
           <span style={vars({ "--i": i })}>{l}</span>
@@ -26,6 +27,20 @@ export function Lines({ text, as: H = "h2", className = "", id }: { text: string
         </span>
       ))}
     </H>
+  );
+}
+
+/**
+ * The small line above a page title. It sits inside the h1, so the heading
+ * search engines read says what the page is about ("SEO services for small
+ * businesses"), not just the slogan under it.
+ */
+export function TopKick({ text }: { text: string }) {
+  return (
+    <span className="kick" data-reveal>
+      {text}
+      <span className="sr">: </span>
+    </span>
   );
 }
 
@@ -69,12 +84,7 @@ export function Hero({
     <section className={`v3-top t-${tone} ${photo ? "has-photo" : ""} ${className}`}>
       <div className="in">
         <div className="copy">
-          {kick ? (
-            <p className="kick" data-reveal>
-              {kick}
-            </p>
-          ) : null}
-          <Lines as="h1" text={title} />
+          <Lines as="h1" text={title} pre={kick ? <TopKick text={kick} /> : null} />
           {lead ? (
             <div className="lead" data-reveal style={vars({ "--d": "300ms" })}>
               {typeof lead === "string" ? <p>{lead}</p> : lead}

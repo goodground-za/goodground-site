@@ -59,7 +59,7 @@ export default function AboutPage() {
     <Page close={<Close title="Find your/good ground." />}>
       <BreadcrumbSchema trail={[{ name: "About", path }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Hero tone="ink" kick="About GoodGround" title="Where you/plant matters." lead="Our name comes from an old parable. Same seed, four kinds of ground." />
+      <Hero tone="ink" kick="GoodGround, a web design studio in George" title="Where you/plant matters." lead="Our name comes from an old parable. Same seed, four kinds of ground." />
 
       <Sec tone="white" className="tight" label="Four kinds of ground">
         <ol className="v3-grounds" data-stagger>

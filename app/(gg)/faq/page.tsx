@@ -61,7 +61,7 @@ export default function FaqPage() {
     <Page close={<Close title="Still/wondering?" text="Ask us anything. We reply within 1 to 2 business days." action={{ label: "Ask us", href: "/contact" }} />}>
       <BreadcrumbSchema trail={[{ name: "FAQ", path }]} />
       <FAQSchema items={GROUPS.flatMap((g) => g.items.map(([question, answer]) => ({ question, answer })))} id="faq-page-faq" />
-      <Hero tone="mint" kick="FAQ" title="Ask away." lead="Short answers to what people ask us most." />
+      <Hero tone="mint" kick="Web design questions" title="Ask away." lead="Short answers to what people ask us most." />
       {GROUPS.map((g, i) => (
         <Faq key={g.title} title={g.title} items={g.items} more={false} id={`group-${i + 1}`} />
       ))}

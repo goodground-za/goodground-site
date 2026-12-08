@@ -80,7 +80,7 @@ export const articles: Article[] = [
       "Most website pricing pages hide the number behind a quote form. This one doesn’t. Real 2026 prices for DIY builders, freelancers, agencies, and GoodGround’s own monthly plans, so you know what you’re actually paying for before you enquire.",
     metaTitle: "Website Cost in South Africa: 2026 Guide",
     metaDescription:
-      "What does a website actually cost in South Africa? Real 2026 prices from R12 000: DIY builders vs freelancers vs agencies.",
+      "What does a website cost in South Africa in 2026? Real prices for DIY builders, freelancers and agencies, and our plans from R950 a month.",
     keyword: "website cost South Africa",
     author: "GoodGround",
     date: "2026-08-13",

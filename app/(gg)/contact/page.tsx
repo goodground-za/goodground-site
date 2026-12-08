@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   ...pageSocialMeta({ title, description, path }),
 };
 
-/** ContactPage + LocalBusiness (George, Western Cape, email, sameAs Instagram/Facebook). */
+/** ContactPage, about the one business entity defined on the homepage (#organization). */
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -29,21 +29,6 @@ const schema = {
       isPartOf: { "@id": `${site.url}/#website` },
       about: { "@id": `${site.url}/#organization` },
     },
-    {
-      "@type": "LocalBusiness",
-      "@id": `${site.url}/#localbusiness`,
-      name: site.name,
-      url: site.url,
-      email: site.email,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: site.address.locality,
-        addressRegion: site.address.region,
-        addressCountry: site.address.country,
-      },
-      areaServed: { "@type": "Country", name: "South Africa" },
-      sameAs: site.socials.map((s) => s.href),
-    },
   ],
 };
 
@@ -53,7 +38,7 @@ export default function ContactPage() {
     <Page close={<Close title="Want prices/first?" text="Every plan, what is in it and what it costs, on one page." action={{ label: "See the plans", href: "/pricing" }} photo={{ src: "/v3/card-plumber.webp", alt: "A plumber checking his phone in the back of his van" }} />}>
       <BreadcrumbSchema trail={[{ name: "Contact", path }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Hero tone="forest" kick="Contact" title="Talk to us." lead="We reply within 1 to 2 business days." />
+      <Hero tone="forest" kick="Contact GoodGround" title="Talk to us." lead="We reply within 1 to 2 business days." />
 
       <Sec tone="white" className="tight" label="Ways to reach us">
         <div className="v3-rows" data-reveal>

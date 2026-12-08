@@ -3,10 +3,11 @@ import Link from "next/link";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
 import { FAQSchema } from "@/components/Schema";
+import { articles } from "@/content/articles";
 import { industryPages } from "@/content/industryPages";
 import { servicePages } from "@/content/servicePages";
 import { site } from "@/content/site";
-import { Close, Faq, Lines, Page, Review, Sec, vars, type Tone } from "./ui";
+import { Close, Faq, Lines, TopKick, Page, Review, Sec, vars, type Tone } from "./ui";
 
 type Action = { label: string; href: string };
 type Pic = { src: string; alt: string; w?: number; h?: number };
@@ -50,10 +51,7 @@ export function ServiceTop({
     <section className={`v3-top v3-svc-top t-${tone} ${photo ? "has-photo" : "has-draw"}`}>
       <div className="in">
         <div className="copy">
-          <p className="kick" data-reveal>
-            {kick}
-          </p>
-          <Lines as="h1" text={h1} />
+          <Lines as="h1" text={h1} pre={<TopKick text={kick} />} />
           <div className="lead" data-reveal style={vars({ "--d": "300ms" })}>
             <p>{lead}</p>
           </div>
@@ -137,7 +135,91 @@ export function ServiceData({ name, description, path, faq }: { name: string; de
   );
 }
 
+type Link2 = { label: string; href: string };
+
+/**
+ * The longer explanation under the headline sections: what goes wrong, what's
+ * included and how we work. Same words as the earlier service pages
+ * (content/servicePages.ts, content/industryPages.ts), so the page has enough
+ * substance for search engines and for people who want the detail.
+ */
+function Detail({
+  title,
+  intro,
+  pains,
+  included,
+  more,
+  links,
+}: {
+  title: string;
+  intro: string;
+  pains: { title: string; body: string }[];
+  included?: string[];
+  more: string;
+  links: Link2[];
+}) {
+  return (
+    <Sec tone="cream" className="v3-detail" label="In detail">
+      <div className="v3-detail-head" data-reveal>
+        <p className="v3-kick">In detail</p>
+        <h2>{title}</h2>
+        <p className="intro">{intro}</p>
+      </div>
+      <h3 className="v3-detail-sub">Where it usually goes wrong</h3>
+      <ul className="v3-detail-pains" data-stagger>
+        {pains.map((x, n) => (
+          <li key={x.title} style={vars({ "--i": n })}>
+            <h4>{x.title}</h4>
+            <p>{x.body}</p>
+          </li>
+        ))}
+      </ul>
+      {included?.length ? (
+        <>
+          <h3 className="v3-detail-sub">What’s included</h3>
+          <ul className="v3-detail-list">
+            {included.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+      <div className="v3-detail-more">
+        <h3 className="v3-detail-sub">How we work</h3>
+        <p>{more}</p>
+        {links.length ? (
+          <ul className="v3-detail-links" aria-label="Related pages">
+            {links.map((l) => (
+              <li key={l.href}>
+                <Link className="v3-link" href={l.href}>
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    </Sec>
+  );
+}
+
+const articleLinks = (slugs: string[] = []): Link2[] =>
+  slugs.flatMap((slug) => {
+    const a = articles.find((x) => x.slug === slug);
+    return a ? [{ label: `Read: ${a.title}`, href: `/insights/${a.slug}` }] : [];
+  });
+
+/** content/services.ts slugs, as the pages that now cover them. */
+const SERVICE_LINKS: Record<string, Link2> = {
+  "website-development": { label: "Website plans and prices", href: "/pricing" },
+  "seo-foundations": { label: "SEO services", href: "/services/seo" },
+  "google-ads": { label: "Google Ads management", href: "/services/google-ads" },
+  "meta-ads": { label: "Facebook and Instagram ads", href: "/services/meta-ads" },
+  "ux-design": { label: "UX and UI design", href: "/services/ux-design" },
+};
+
 type ServiceDef = {
+  kick: string;
   tone: Tone;
   deal: Tone;
   h1: string;
@@ -153,6 +235,7 @@ type ServiceDef = {
 /** The same words as the "setting out" service pages, restyled. */
 const SERVICES: Record<string, ServiceDef> = {
   seo: {
+    kick: "SEO services for small businesses",
     tone: "lav",
     deal: "butter",
     h1: "Be the one/they find.",
@@ -177,6 +260,7 @@ const SERVICES: Record<string, ServiceDef> = {
     icon: "M230 60 C324 60 400 136 400 230 C400 324 324 400 230 400 C136 400 60 324 60 230 C60 136 136 60 230 60|M350 350 L470 470 C515 515 540 545 540 620",
   },
   "google-ads": {
+    kick: "Google Ads management",
     tone: "navy",
     deal: "mint",
     h1: "They’re/searching/right now.",
@@ -197,6 +281,7 @@ const SERVICES: Record<string, ServiceDef> = {
     icon: "M60 420 L200 270 L300 360 L480 120|M345 110 L490 110 L490 255|M0 530 L430 530 C500 530 540 570 540 640",
   },
   "meta-ads": {
+    kick: "Facebook and Instagram ads",
     tone: "peach",
     deal: "lav",
     h1: "Boosting/posts isn’t/a plan.",
@@ -217,6 +302,7 @@ const SERVICES: Record<string, ServiceDef> = {
     icon: "M170 30 L370 30 C403 30 430 57 430 90 L430 510 C430 543 403 570 370 570 L170 570 C137 570 110 543 110 510 L110 90 C110 57 137 30 170 30|M270 390 C195 330 165 290 165 245 C165 208 190 188 218 188 C243 188 260 203 270 223 C280 203 297 188 322 188 C350 188 375 208 375 245 C375 290 345 330 270 390|M430 460 C505 460 540 500 540 580",
   },
   "website-redesign": {
+    kick: "Website redesign",
     tone: "ink",
     deal: "peach",
     h1: "You’ve/outgrown/your website.",
@@ -241,6 +327,7 @@ const SERVICES: Record<string, ServiceDef> = {
     icon: "M90 50 L440 50 C473 50 500 77 500 110 L500 420 C500 453 473 480 440 480 L90 480 C57 480 30 453 30 420 L30 110 C30 77 57 50 90 50|M30 170 L500 170|M120 275 L270 275|M120 375 L390 375|M500 400 C530 410 540 450 540 560",
   },
   "ux-design": {
+    kick: "UX and UI design",
     tone: "mint",
     deal: "lav",
     h1: "One clear/next step.",
@@ -268,15 +355,24 @@ export function Service({ slug }: { slug: string }) {
   return (
     <Page close={<Close title={p.close} action={p.go} />}>
       <ServiceData name={entry.title} description={entry.metaDescription} path={`/services/${slug}`} faq={p.faq} />
-      <ServiceTop tone={p.tone} kick="Services" h1={p.h1} lead={p.lead} go={p.go} icon={p.icon} />
+      <ServiceTop tone={p.tone} kick={p.kick} h1={p.h1} lead={p.lead} go={p.go} icon={p.icon} />
       <Points items={p.points} />
       <Deal tone={p.deal} title={p.offer.title} text={p.offer.text} go={p.offer.go} />
+      <Detail
+        title={entry.h1}
+        intro={entry.heroIntro}
+        pains={entry.painPoints}
+        included={entry.included}
+        more={entry.localProof}
+        links={[...articleLinks(entry.relatedArticleSlugs), { label: "Website plans and prices", href: "/pricing" }]}
+      />
       <Faq title="People/ask us." items={p.faq} />
     </Page>
   );
 }
 
 type IndustryDef = {
+  kick: string;
   tone: Tone;
   h1: string;
   lead: string;
@@ -290,6 +386,7 @@ type IndustryDef = {
 
 const INDUSTRIES: Record<string, IndustryDef> = {
   "trades-and-home-services": {
+    kick: "Websites for trades and home services",
     tone: "ink",
     h1: "They look you up/before they call.",
     lead: "Websites for electricians, plumbers and builders.",
@@ -308,6 +405,7 @@ const INDUSTRIES: Record<string, IndustryDef> = {
     close: "Look like the/pro you are.",
   },
   "health-and-wellness": {
+    kick: "Websites for health and wellness practices",
     tone: "mint",
     h1: "They check/you out before/they book.",
     lead: "Websites for clinics, dentists and physiotherapists.",
@@ -326,6 +424,7 @@ const INDUSTRIES: Record<string, IndustryDef> = {
     icon: "M0 300 L130 300 L185 215 L245 445 L325 60 L390 380 L425 300 C500 300 540 345 540 415",
   },
   "hospitality-and-food": {
+    kick: "Websites for restaurants, cafés and guesthouses",
     tone: "peach",
     h1: "They decide/before they see/the place.",
     lead: "Websites for restaurants, cafés, guesthouses and B&Bs.",
@@ -344,6 +443,7 @@ const INDUSTRIES: Record<string, IndustryDef> = {
     close: "Show them/the real thing.",
   },
   "professional-and-consulting": {
+    kick: "Websites for accountants, lawyers and consultants",
     tone: "navy",
     h1: "Your website/is the first/proof.",
     lead: "Websites for accountants, law firms and consultants.",
@@ -362,6 +462,7 @@ const INDUSTRIES: Record<string, IndustryDef> = {
     icon: "M0 330 L540 330|M170 170 L170 110 C170 80 190 60 220 60 L320 60 C350 60 370 80 370 110 L370 170|M540 500 L60 500 C27 500 0 473 0 440 L0 230 C0 197 27 170 60 170 L480 170 C513 170 540 197 540 230 L540 600",
   },
   "non-profits-and-community": {
+    kick: "Websites for non-profits",
     tone: "butter",
     h1: "Supporters/decide in/moments.",
     lead: "Websites for non-profits and community organisations.",
@@ -409,9 +510,16 @@ export function Industry({ slug }: { slug: string }) {
   return (
     <Page close={<Close title={p.close} />}>
       <ServiceData name={entry.title} description={entry.metaDescription} path={path} faq={p.faq} />
-      <ServiceTop tone={p.tone} kick={entry.title.replace("&", "and")} h1={p.h1} lead={p.lead} go={go} from="From R950 a month, on a 12-month plan." icon={p.icon} photo={p.photo} />
+      <ServiceTop tone={p.tone} kick={p.kick} h1={p.h1} lead={p.lead} go={go} from="From R950 a month, on a 12-month plan." icon={p.icon} photo={p.photo} />
       <Points items={p.points} />
       {slug === "trades-and-home-services" ? <Built /> : <Review />}
+      <Detail
+        title={entry.h1}
+        intro={entry.heroIntro}
+        pains={entry.painPoints}
+        more={entry.localProof}
+        links={entry.relevantServiceSlugs.flatMap((s) => (SERVICE_LINKS[s] ? [SERVICE_LINKS[s]] : []))}
+      />
       <Faq title={p.faqTitle} items={p.faq} />
     </Page>
   );

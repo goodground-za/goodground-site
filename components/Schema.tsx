@@ -94,7 +94,11 @@ export function HomeSchema() {
     // stays the real registered one so the local pack and the Google Business
     // Profile keep matching NAP.
     serviceType: "Website development and design",
-    areaServed: { "@type": "Country", name: "South Africa" },
+    areaServed: [
+      { "@type": "Country", name: "South Africa" },
+      { "@type": "City", name: "George" },
+      { "@type": "AdministrativeArea", name: "Garden Route" },
+    ],
     address: {
       "@type": "PostalAddress",
       addressLocality: site.address.locality,
