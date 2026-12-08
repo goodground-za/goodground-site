@@ -33,7 +33,6 @@ const CHOICES: Record<PickKey, { ask: string; text?: string; list: Choice[] }> =
       { value: "local", name: "A monthly plan", text: "Your website, Google profile and AI visibility, from R950 a month." },
       { value: "new-website", name: "Custom site", text: "Built from scratch." },
       { value: "redesign", name: "Redesign", text: "We rebuild the site you have." },
-      { value: "full-service", name: "Full Service", text: "Build, hosting, email, SEO and upkeep." },
       { value: "not-sure", name: "Not sure", text: "We’ll help you work it out." },
     ],
   },

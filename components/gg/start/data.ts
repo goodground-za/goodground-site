@@ -86,7 +86,6 @@ const SERVICE_STEP: StepDef = {
     },
     { value: "new-website", label: "A new custom website", desc: "A brand-new site, built from scratch.", icon: "sprout" },
     { value: "redesign", label: SERVICES.redesign, desc: "Rebuild or refresh an existing site.", icon: "repeat" },
-    { value: "full-service", label: SERVICES["full-service"], desc: "Build, hosting, mailboxes, SEO and maintenance, monthly.", icon: "shield" },
     { value: "not-sure", label: SERVICES["not-sure"], desc: "Help me work out what I need.", icon: "compass" },
   ],
 };

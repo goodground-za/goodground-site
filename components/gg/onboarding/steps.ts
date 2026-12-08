@@ -231,7 +231,7 @@ export const steps: Step[] = [
         label: "What are you working with us on?",
         req: true,
         helper: "Pre-ticked from your quote. Add anything else you’re considering.",
-        options: ["A new website", "A redesign of our current website", "Full Service (monthly)", "A monthly Care Plan", "SEO and content", "Google Ads", "Meta Ads", "A new brand (logo and identity)", "A refresh of our existing brand", "Not sure yet"],
+        options: ["A new website", "A redesign of our current website", "SEO and content", "Google Ads", "Meta Ads", "A new brand (logo and identity)", "A refresh of our existing brand", "Not sure yet"],
       },
       {
         kind: "checks",
@@ -581,7 +581,7 @@ export const steps: Step[] = [
       { kind: "select", id: "builtWith", label: "What is your current website built with?", span: 3, options: ["WordPress", "Wix", "Squarespace", "Shopify", "Webflow", "Custom-built", "No website yet", "Don’t know"] },
       { kind: "select", id: "emailProvider", label: "Who provides your business email?", req: true, span: 3, options: ["Google Workspace (Gmail)", "Microsoft 365", "Email from our web host", "Personal Gmail/Outlook.com", "Other", "Don’t know"] },
       { kind: "textarea", id: "prevDeveloper", label: "Previous developer’s name and contact details, if we need a handover" },
-      { kind: "radio", id: "updater", label: "Who will update the website after launch?", req: true, cols: 2, options: od(["Me"], ["Someone on my team"], ["GoodGround", "On a Care Plan or Full Service"], ["It will rarely need updating"]) },
+      { kind: "radio", id: "updater", label: "Who will update the website after launch?", req: true, cols: 2, options: od(["Me"], ["Someone on my team"], ["GoodGround", "On a monthly plan"], ["It will rarely need updating"]) },
       { kind: "radio", id: "comfort", label: "How comfortable is that person with editing websites?", cols: 3, options: o("Very comfortable", "Some experience", "Beginner"), show: [{ id: "updater", in: ["Me", "Someone on my team"] }] },
       {
         kind: "checks",

@@ -17,9 +17,7 @@ export type Service = {
   flagship?: boolean;
   /** Growth services (ads) are tagged distinctly from the build services. */
   growth?: boolean;
-  /** Billed monthly rather than as part of a build: Full Service (the
-   * all-inclusive plan, which covers the build itself) and, formerly, Care Plans (which
-   * start once a one-time build is paid off). Every other service here is
+  /** Billed monthly rather than as part of a build. Every other service here is
    * either bundled free into a build (includedInEveryBuild) or a one-time
    * paid add-on. */
   monthly?: boolean;
@@ -86,22 +84,6 @@ export const services: Service[] = [
       "A website that starts working in search results from launch, instead of needing a second project six months later to “fix the SEO”.",
     includedInEveryBuild: true,
     relatedLink: { label: "Full SEO details", href: "/services/seo" },
-  },
-  {
-    slug: "full-service",
-    primaryTrack: "custom",
-    title: "Full Service",
-    description: "Build, hosting, mailboxes, SEO, and maintenance, all for one monthly price.",
-    monthly: true,
-    subheading: "Everything handled, for one monthly price.",
-    problem:
-      "A website is only the start. Someone still has to set up hosting, run the mailboxes, keep the software updated, watch for security issues, and stay on top of SEO, and most business owners don’t have the time or the technical background for any of it.",
-    solution:
-      "We build the site, then keep running it: hosting and mailboxes set up and managed for you, ongoing SEO work, and ongoing updates and maintenance, all handled monthly so you don’t have to think about it.",
-    outcome:
-      "A website that stays fast, secure, and found in search, without you needing to manage a single technical detail of it yourself.",
-    paymentLine: "Monthly, from R1 500, depending on your website’s requirements. No minimum term, cancel any time.",
-    cta: { label: "See Full Service Pricing", href: "/pricing#full-service" },
   },
   {
     slug: "google-ads",

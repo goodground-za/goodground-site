@@ -24,7 +24,6 @@ export const trackOf = (kind: FormKind): TrackKey | null =>
 export const SERVICES = {
   "new-website": "New website",
   redesign: "Website redesign",
-  "full-service": "Full Service",
   "not-sure": "Not sure yet",
 } as const;
 export const SIZES = {

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 
-import { addOns, fullServicePackage, localPlans, localPromises, planDepositFor, PLAN_TERM_LABEL, type LocalPlan } from "@/content/pricing";
+import { addOns, localPlans, localPromises, planDepositFor, PLAN_TERM_LABEL, type LocalPlan } from "@/content/pricing";
 import { newBusinessOffer } from "@/content/newBusinessOffer";
 import { funnelEvents } from "@/lib/analytics";
 import type { OfferSpots } from "@/lib/liveCounters";
@@ -61,7 +61,7 @@ export function OfferBoxView({ offer }: { offer: OfferBox }) {
 /**
  * Pricing 02 (v2), the "Monthly plans" panel of the Plans section. The three
  * monthly Local plans in the package-card styling, a promise row, the add-ons
- * row and the plum Full Service strip. Monthly only, 12-month plans.
+ * row. Monthly only, 12-month plans.
  * On phones the cards collapse to a name and a price except Local Plus
  * (accordion, one open), like the custom builds.
  */
@@ -175,18 +175,6 @@ export function MonthlyPlans({ offer: typed }: { offer: OfferBox }) {
         </ul>
       </div>
 
-      <div id="full-service" className="pr-strip" data-reveal="fade-up">
-        <div className="pr-strip__text">
-          <h3>Want a fully custom design and managed mailboxes too?</h3>
-          <p>
-            Full Service: we build a custom-coded site, host it, run the mailboxes and keep it working. From{" "}
-            {formatRand(fullServicePackage.monthlyFrom)}/mo, confirmed in your quote.
-          </p>
-        </div>
-        <ButtonLink href="/start-project?service=full-service&ref=pricing" variant="coral">
-          Get a Full Service quote
-        </ButtonLink>
-      </div>
     </>
   );
 }

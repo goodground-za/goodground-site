@@ -138,29 +138,6 @@ export const projectScopeNote = {
   ],
 };
 
-/**
- * Full Service: a monthly, all-inclusive alternative to the four fixed
- * one-time packages above (confirmed 2026-08-25). Covers the build itself,
- * so there is no separate upfront project fee on top of the monthly price.
- * Month-to-month (Full Service is not one of the 12-month Local plans). "From" because the final monthly figure
- * depends on the website's own requirements and is confirmed in the quote,
- * the same "starting at" logic as the four packages above.
- */
-export const fullServicePackage = {
-  name: "Full Service",
-  monthlyFrom: 1500,
-  pitch: "Everything handled, for one monthly price. We build the site, host it, run the mailboxes, and keep it working.",
-  billing: "Monthly. No minimum term, cancel any time.",
-  includes: [
-    "Website build, fully custom-coded",
-    "Hosting, set up and managed for you",
-    "Business email mailboxes, set up and managed for you",
-    "Ongoing SEO work",
-    "Ongoing updates and maintenance",
-  ],
-  note: "The exact monthly price depends on your website’s requirements and is confirmed in your quote.",
-};
-
 /* ---------------------------------------------------------------- v2: monthly */
 
 /**
@@ -340,64 +317,3 @@ export const customExtras = {
   rush: 3500,
 } as const;
 
-/**
- * Pricing-page Q&A. Every answer is derivable from figures already confirmed
- * elsewhere in this file (revision counts per package, the two payment
- * options above, the "free quote before work begins" line) or from the "1–2
- * business days" reply time already used in ContactForm/PricingEnquiryForm.
- * Nothing here states a policy that isn't backed by one of those.
- *
- * The two questions added 2026-09-23 ("Full Service or instalments", "Do I
- * own my website?") answer what the critique found buyers left guessing.
- * Ownership rests on what the site already publishes: a build that is paid
- * off is the client's outright (see the cost article), and the monthly Local plans'
- * end-of-term transfer. Full Service ownership on cancellation is not settled,
- * so it is described, not promised.
- */
-export type PricingFaqItem = { question: string; answer: string };
-
-export const pricingFaq: PricingFaqItem[] = [
-  {
-    question: "Do these prices include hosting and a domain?",
-    answer:
-      "Monthly plans do: hosting and a .co.za domain registered in your name are included. Full Service includes hosting, mailboxes, SEO and maintenance in its monthly price. Custom builds are priced separately from hosting, domain and upkeep, which we arrange with you when you enquire.",
-  },
-  {
-    question: "How do I pay, and is there a deposit?",
-    answer:
-      "You choose: pay 50% upfront to secure the project and the remaining 50% on completion, before handover, or split the total into 12 equal monthly instalments. On the instalment plan the first payment secures your booking, and the remaining 11 become payable once the project is completed. Either way, the price is fixed and agreed before work begins. Monthly plans work differently: a deposit of one month’s fee starts your build, and the plan runs for 12 months.",
-  },
-  {
-    question: "Why does every package say “from”?",
-    answer:
-      "Because no two projects need the same amount of work. The figure on each card is what that package starts at; what you actually pay depends on your content, your page count, and what the site has to do. We work that out from your brief and put it in writing before anything gets built.",
-  },
-  {
-    question: "What if my scope grows partway through?",
-    answer:
-      "If you add something beyond what was agreed, we quote it separately and confirm the cost with you before building it. We never adjust the price quietly.",
-  },
-  {
-    question: "What looks after the site once it’s live?",
-    answer:
-      "While you’re paying the build off over 12 months, basic maintenance, basic health checks, and site monitoring are included. A monthly Care Plan picks up from there: the site is checked around the clock, the security certificate is tracked before it lapses, software and content updates are handled as agreed, and your latest Google reviews are added to the site once a month. If you settle the build in full instead, a Care Plan can start from launch. Care Plans are priced per project and run month to month, with 30 days’ notice either way.",
-  },
-  {
-    question: "Full Service or instalments: which should I choose?",
-    answer:
-      "Instalments pay off one fixed price. After 12 payments you’re done and the site is yours, but hosting, your domain and upkeep are yours to arrange. Full Service is an ongoing monthly service: the build, hosting, mailboxes, SEO and upkeep all sit in one price, and you can cancel any time. If you want to own the site outright, pay it off. If you’d rather not think about your website at all, Full Service is built for that.",
-  },
-  {
-    question: "Do I own my website?",
-    answer:
-      "Yes, once it’s paid for. On a package, paid by deposit or instalments, the site is yours outright once the last payment clears. On a monthly Local plan, which runs for 12 months, your domain is registered in your name, and if you cancel during the 12 months you take over ownership of your hosting, your domain and everything that goes with it. Full Service works differently. It’s a monthly service, and we host and run the site for you while you’re on it.",
-  },
-  {
-    question: "How many rounds of revisions do I get?",
-    answer: `It depends on the package. Micro and Launch include 1 round, Grow includes 2, and Scale includes 3. Need more? An extra round is ${formatRand(customExtras.extraRound)}.`,
-  },
-  {
-    question: "How soon will I hear back after I enquire?",
-    answer: "Within 1–2 business days, with a firm quote and timeline based on what you’ve told us.",
-  },
-];
