@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 
-import { Onboarding } from "@/components/gg/onboarding/Onboarding";
-import { parsePlan, parseTrack } from "@/components/gg/onboarding/steps";
-import "@/components/gg/gg.css";
-import "@/components/gg/home/home.css";
-import "@/components/gg/onboarding/onboarding.css";
-import "@/components/so/onboard.css";
+import { parseTrack } from "@/components/gg/onboarding/steps";
+import { v3Fonts } from "@/components/v3/fonts";
+import { Brief } from "@/components/v3/onboarding/Brief";
+import "@/components/v3/v3.css";
+import "@/components/v3/onboarding/brief.css";
 
 // Private working document sent by link: never indexed, never in the sitemap, never linked from the site.
 export const metadata: Metadata = {
@@ -22,15 +21,14 @@ const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v
 export default async function OnboardingPage({ params, searchParams }: { params: Promise<{ token?: string[] }>; searchParams: Promise<Search> }) {
   const { token } = await params;
   const query = await searchParams;
-  // The token will select the saved brief once server storage exists; for now it only names the local draft.
+  // The token names the local draft, so two clients on one computer never share a brief.
   const key = (token?.[0] ?? "default").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64) || "default";
-  // v2: ?track=local is the short brief for monthly-plan clients, ?plan= (local-start | local-plus | local-pro) names their plan.
-  // Both are whitelisted: anything else is ignored and the full brief is used.
+  // ?track=local is the short brief; anything else is the full one. ?plan= and the prefill
+  // parameters are read in the browser (Brief.tsx) and whitelisted there.
   const track = parseTrack(first(query.track));
-  const plan = track === "local" ? parsePlan(first(query.plan)) : "";
   return (
-    <div className="gg so-onb">
-      <Onboarding token={key} track={track} plan={plan} />
+    <div className={`v3 ${v3Fonts}`}>
+      <Brief token={key} track={track} />
     </div>
   );
 }

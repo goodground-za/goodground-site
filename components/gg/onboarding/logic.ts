@@ -33,8 +33,8 @@ export function isShown(show: Cond[] | undefined, a: Answers): boolean {
   });
 }
 
-type InputField = Exclude<Field, { kind: "group" | "note" | "quote" }>;
-const isInput = (f: Field): f is InputField => f.kind !== "group" && f.kind !== "note" && f.kind !== "quote";
+type InputField = Exclude<Field, { kind: "group" | "note" }>;
+const isInput = (f: Field): f is InputField => f.kind !== "group" && f.kind !== "note";
 
 export const visibleFields = (step: Step, a: Answers): Field[] => step.fields.filter((f) => ("show" in f ? isShown(f.show, a) : true));
 
@@ -139,7 +139,7 @@ export function briefSections(a: Answers, list: Step[] = steps): BriefSection[] 
         const rows = rowsOf(a, field.id).filter((r) => field.fields.some((f) => (r[f.id] ?? "").trim()));
         const lines = rows.flatMap((row, i) => [
           `${field.item} ${i + 1}`,
-          ...field.fields.flatMap((f) => (f.kind === "group" || f.kind === "note" || f.kind === "quote" ? [] : [f])).flatMap((f) => ((row[f.id] ?? "").trim() ? [`  ${f.label}: ${clean(row[f.id])}`] : [])),
+          ...field.fields.flatMap((f) => (f.kind === "group" || f.kind === "note" ? [] : [f])).flatMap((f) => ((row[f.id] ?? "").trim() ? [`  ${f.label}: ${clean(row[f.id])}`] : [])),
         ]);
         items.push({ label: field.label, lines, blank: lines.length === 0 });
         continue;
@@ -163,16 +163,20 @@ export function briefSections(a: Answers, list: Step[] = steps): BriefSection[] 
   });
 }
 
-export function buildBrief(a: Answers, meta: { who: string; business: string; quote: string; sent: Date; track?: string; list?: Step[] }): string {
+export function buildBrief(a: Answers, meta: { who: string; business: string; sent: Date; track?: string; plan?: string; actions?: string[]; list?: Step[] }): string {
   const out: string[] = [];
   out.push("# Client onboarding brief");
   out.push("");
   out.push(`Client: ${meta.who}${meta.business ? ` · ${meta.business}` : ""}`);
+  if (meta.plan) out.push(`Plan: ${meta.plan}`);
   if (meta.track) out.push(`Track: ${meta.track}`);
-  if (meta.quote) out.push(`Quote: ${meta.quote}`);
   out.push(`Received ${meta.sent.toISOString().slice(0, 16).replace("T", " ")} UTC`);
   const summary = overall(a, meta.list);
   out.push(`Required answers: ${summary.answered} of ${summary.required}${summary.missing.length ? ` (${summary.missing.length} missing)` : ""}`);
+  if (meta.actions?.length) {
+    out.push("", "## To do first", "");
+    for (const action of meta.actions) out.push(`- ${action}`);
+  }
   out.push("");
   for (const section of briefSections(a, meta.list)) {
     out.push(`## ${String(section.n).padStart(2, "0")}. ${section.name}`, "");
@@ -202,7 +206,7 @@ export function sanitizeAnswers(raw: unknown, list: Step[] = steps): Answers {
 
   for (const step of list) {
     for (const f of step.fields) {
-      if (f.kind === "group" || f.kind === "note" || f.kind === "quote") continue;
+      if (f.kind === "group" || f.kind === "note") continue;
       const value = src[f.id];
       if (f.kind === "checks") {
         out[f.id] = Array.isArray(value) ? value.filter((x): x is string => typeof x === "string" && f.options.includes(x)).slice(0, 30) : [];
@@ -219,7 +223,7 @@ export function sanitizeAnswers(raw: unknown, list: Step[] = steps): Answers {
           const r = row as Record<string, unknown>;
           const clean: Row = { _id: text(r._id, 24) || `r${i}` } as Row;
           for (const inner of f.fields) {
-            if (inner.kind === "group" || inner.kind === "note" || inner.kind === "quote" || inner.kind === "repeat" || inner.kind === "colors") continue;
+            if (inner.kind === "group" || inner.kind === "note" || inner.kind === "repeat" || inner.kind === "colors") continue;
             clean[inner.id] = text(r[inner.id], inner.kind === "textarea" ? 2000 : 300);
           }
           return [clean];

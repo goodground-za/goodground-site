@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { briefSections, buildBrief, EMAIL_RE, overall, sanitizeAnswers, str } from "@/components/gg/onboarding/logic";
-import { parsePlan, parseTrack, trackConfig } from "@/components/gg/onboarding/steps";
+import { FILES_SEND, parsePlan, parseTrack, trackConfig } from "@/components/gg/onboarding/steps";
 import { buildTime, localPlanBySlug } from "@/content/pricing";
 import { site } from "@/content/site";
 import { sendMail } from "@/lib/mailer";
@@ -16,12 +16,15 @@ import { sendMail } from "@/lib/mailer";
  * brief. If that fails the client sees a failure. If it works the brief counts as sent and a
  * confirmation goes to the address given in the brief (best effort, never an error).
  *
- * TRACKS (v2). The body may carry `track: "local"` (the short brief for monthly-plan clients, with
- * 4 steps plus Review) and, with it, an optional `plan` (local-start | local-plus | local-pro). Both
- * are whitelisted: anything else means the full brief. The track picks which steps the answers are
- * rebuilt from and which required answers are counted, so a local submission never fails (or shows
- * as "missing") for answers that only the full brief asks. Both show in the team email subject and
- * body, and in the client confirmation.
+ * TRACKS. The body may carry `track: "local"` (the short brief) and a `plan` slug from the link.
+ * Both are whitelisted: anything else means the full brief. The track picks which steps the
+ * answers are rebuilt from and which required answers are counted. The plan shown is the
+ * client's own answer on the full brief, the link's on the short one.
+ *
+ * TO DO FIRST. The brief opens with the jobs the studio owes the client: sharing a Google Drive
+ * folder (when they asked for one instead of pasting a link), registering a domain, setting up
+ * mailboxes or a Google Business Profile, and the secure access link. A Drive request also shows
+ * in the subject line, because it is promised within one working day.
  *
  * WHAT IT DOES NOT DO YET: store drafts on a server, email a private link, attach a
  * PDF, or write to an admin view. Those wait on the storage region, retention period and recipient
@@ -101,75 +104,110 @@ export async function POST(request: Request) {
   const track = parseTrack(body.track);
   const local = track === "local";
   const list = trackConfig(track).steps;
-  const plan = local ? parsePlan(body.plan) : "";
-  const planName = plan ? localPlanBySlug(plan)?.name ?? "" : "";
-  const trackLabel = local ? `Local plan${planName ? ` · ${planName}` : ""}` : "";
 
   const answers = sanitizeAnswers(body.answers, list);
   const email = str(answers, "email").trim();
-  const business = oneLine(str(answers, "businessName")).slice(0, 120);
-  const quoteRaw = (body.quote ?? null) as { package?: unknown; price?: unknown; payment?: unknown; addons?: unknown } | null;
-  const quote = quoteRaw && !local
-    ? [quoteRaw.package, quoteRaw.price, quoteRaw.payment, ...(Array.isArray(quoteRaw.addons) ? quoteRaw.addons : [])]
-        .filter((x): x is string => typeof x === "string" && x.length > 0)
-        .map((x) => oneLine(x).slice(0, 60))
-        .join(" · ")
-    : "";
+  const business = oneLine(str(answers, "tradingName") || str(answers, "businessName")).slice(0, 120);
+  // The plan: the client's own answer on the full brief, the link's ?plan= on the short one.
+  const linkPlan = parsePlan(body.plan);
+  const planName = str(answers, "plan") || (linkPlan ? localPlanBySlug(linkPlan)?.name ?? "" : "");
+  const onPlan = /^Local /.test(planName);
 
   const fingerprint = `${email.toLowerCase()}|${confirmName.toLowerCase()}|${JSON.stringify(answers).length}`;
   if (recent.has(fingerprint)) return NextResponse.json({ ok: true });
 
+  // What the studio has to do before anything else, at the top of the brief.
+  const driveEmail = str(answers, "filesMethod") === FILES_SEND ? oneLine(str(answers, "driveEmail")).slice(0, 120) : "";
+  const wantedDomain = str(answers, "hasDomain") === "No, register one for us" ? oneLine(str(answers, "wantedDomain")).slice(0, 200) : "";
+  const actions = [
+    driveEmail ? `Share a Google Drive folder with ${driveEmail} (promised within one working day)` : "",
+    wantedDomain ? `Check and register a domain in the client’s name: ${wantedDomain}` : "",
+    str(answers, "mailboxes") === "Yes, please set them up" ? `Set up mailboxes: ${oneLine(str(answers, "mailboxList")) || "addresses not listed"}` : "",
+    str(answers, "gbpAccess") === "I’ll add you as a manager" ? "Email the client the address to add as Google Business Profile manager" : "",
+    str(answers, "gbpAccess") === "Please set one up" ? "Set up and verify a Google Business Profile" : "",
+    "Send the secure access link for the accounts they ticked",
+  ].filter(Boolean);
+
   const summary = overall(answers, list);
-  const brief = buildBrief(answers, { who: confirmName, business, quote, sent: new Date(now), track: trackLabel, list });
+  const trackLabel = local ? "Short brief" : "";
+  const brief = buildBrief(answers, { who: confirmName, business, sent: new Date(now), track: trackLabel, plan: planName, actions, list });
   const sent = await sendMail({
-    subject: `${local ? "Local plan brief received" : "Client brief received"} · ${business || confirmName}${planName ? ` · ${planName}` : ""}${summary.missing.length ? ` · ${summary.missing.length} required missing` : ""}`,
+    subject: [
+      "Client brief received",
+      business || confirmName,
+      planName,
+      driveEmail ? "Drive folder requested" : "",
+      summary.missing.length ? `${summary.missing.length} required missing` : "",
+    ]
+      .filter(Boolean)
+      .join(" · "),
     replyTo: EMAIL_RE.test(email) ? email : undefined,
     text: `${brief}\nConfirmed by: ${confirmName}\nConsents: accurate, right to use materials, use to deliver the project\n`,
   });
   if (!sent.ok) return fail(502);
   recent.set(fingerprint, now);
 
-  // Confirmation to the client. Best effort.
+  // Confirmation to the client, with a copy of their answers. Best effort.
   if (EMAIL_RE.test(email)) {
     try {
       const first = confirmName.split(/\s+/)[0] || "there";
-      const sections = briefSections(answers, list).map((s) => `${String(s.n).padStart(2, "0")} ${s.name}`);
       const missingLine = summary.missing.length
         ? `${summary.missing.length} required answer(s) are still missing. We’ll follow up on those.`
         : "Every required answer is filled in.";
-      const next = local
-        ? ["We check what you’ve sent.", "We send a separate secure link for access to your accounts.", `We build your site in ${buildTime}, counted from now.`]
-        : ["We confirm we’ve read it within one working day.", "We send a separate secure link for access to your accounts.", "We book your kick-off call."];
-      const editNote = local
-        ? "You can keep editing until your site goes live. After that, message us with any changes."
-        : "You can keep editing until your kick-off call. After that, changes go through your project lead.";
-      const lead = local ? `Thanks, ${first}. Your details are in, and a real person will read them.` : `Thanks, ${first}. Your brief is in, and a real person will read it.`;
+      const next = [
+        "We read your brief and confirm within one working day.",
+        ...(driveEmail ? [`We share a Google Drive folder with ${driveEmail} within one working day, for your logo, photos and documents.`] : []),
+        "We send a separate secure link for access to your accounts. Never type passwords in an email.",
+        onPlan ? `We build your site in ${buildTime}, counted from when your deposit is paid and your brief is in.` : "We book a short kick-off call to agree the plan and the timeline.",
+      ];
+      const lead = `Thanks, ${first}. Your brief is in, and a real person will read it.`;
+      const sections = briefSections(answers, list);
+      const copyText = sections
+        .map((section) =>
+          [
+            `${String(section.n).padStart(2, "0")} ${section.name.toUpperCase()}`,
+            ...section.items.filter((item) => !item.blank).flatMap((item) => [`${item.label}:`, ...item.lines.map((line) => `  ${item.bullets ? "- " : ""}${line}`)]),
+          ].join("\n"),
+        )
+        .join("\n\n");
       const text = [
         lead,
-        ...(trackLabel ? ["", `Your plan: ${planName || "Local plan"}`] : []),
+        ...(planName ? ["", `Your plan: ${planName}`] : []),
         "",
         missingLine,
         "",
         "WHAT HAPPENS NEXT",
         ...next.map((line, i) => `${i + 1}. ${line}`),
         "",
-        "SECTIONS WE RECEIVED",
-        ...sections,
-        "",
-        editNote,
+        "You can keep editing on the same device and send it again until your site goes live.",
         "",
         "The GoodGround team",
         site.email,
+        "",
+        "YOUR ANSWERS",
+        "",
+        copyText,
       ].join("\n");
-      const html = `<div style="font-family:Arial,Helvetica,sans-serif;color:#111;line-height:1.55;max-width:560px">
-<p style="font-size:17px">${escapeHtml(lead)}</p>${trackLabel ? `
-<p>Your plan: <strong>${escapeHtml(planName || "Local plan")}</strong></p>` : ""}
+      const copyHtml = sections
+        .map((section) => {
+          const items = section.items.filter((item) => !item.blank);
+          if (!items.length) return "";
+          return `<h3 style="font-size:15px;margin:22px 0 6px;color:#005236">${String(section.n).padStart(2, "0")} ${escapeHtml(section.name)}</h3>${items
+            .map((item) => `<p style="margin:0 0 8px"><strong>${escapeHtml(item.label)}</strong><br>${item.lines.map(escapeHtml).join("<br>")}</p>`)
+            .join("")}`;
+        })
+        .join("");
+      const html = `<div style="font-family:Arial,Helvetica,sans-serif;color:#0c1e18;line-height:1.55;max-width:560px">
+<p style="font-size:17px">${escapeHtml(lead)}</p>${planName ? `
+<p>Your plan: <strong>${escapeHtml(planName)}</strong></p>` : ""}
 <p>${escapeHtml(missingLine)}</p>
 <p style="margin:20px 0 6px;font-weight:bold">What happens next</p>
 <ol style="margin:0;padding-left:20px">${next.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ol>
-<p style="color:#5f5b66">${escapeHtml(editNote)}</p>
-<p>The GoodGround team<br><a href="mailto:${site.email}">${site.email}</a></p></div>`;
-      const result = await sendMail({ to: email, fromName: "GoodGround", replyTo: site.email, subject: local ? "We’ve got your details" : "We’ve got your brief", text, html });
+<p style="color:#5d6b65">You can keep editing on the same device and send it again until your site goes live.</p>
+<p>The GoodGround team<br><a href="mailto:${site.email}">${site.email}</a></p>
+<hr style="border:0;border-top:1px solid #d8ddd9;margin:28px 0 8px">
+<p style="font-weight:bold;margin:0">Your answers</p>${copyHtml}</div>`;
+      const result = await sendMail({ to: email, fromName: "GoodGround", replyTo: site.email, subject: "We’ve got your brief", text, html });
       if (!result.ok) console.error("[onboarding] confirmation failed:", result.reason);
     } catch (error) {
       console.error("[onboarding] confirmation threw:", (error as Error).name);
