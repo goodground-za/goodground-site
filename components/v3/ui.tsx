@@ -111,7 +111,7 @@ export function Close({
   text = "Tell us about your business. We’ll reply within 1 to 2 business days with what we’d build and what it costs.",
   action = { label: "Start my website", href: "/start-project" },
   extra,
-  photo = { src: "/v3/cta-electrician-site.webp", alt: "An electrician on a job, smiling at a new message on his phone beside an open distribution board" },
+  photo = { src: "/v3/cta-designer-studio.webp", alt: "A designer holding an open laptop in a studio, in front of a wall of website layouts and colour swatches" },
 }: {
   title?: string;
   text?: string;
