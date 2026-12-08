@@ -111,7 +111,7 @@ export function Close({
   text = "Tell us about your business. We’ll reply within 1 to 2 business days with what we’d build and what it costs.",
   action = { label: "Start my website", href: "/start-project" },
   extra,
-  photo = { src: "/v3/cta-electrician.webp", alt: "An electrician walking to his next job with his tool bag" },
+  photo = { src: "/v3/cta-electrician-site.webp", alt: "An electrician on a job, smiling at a new message on his phone beside an open distribution board" },
 }: {
   title?: string;
   text?: string;
@@ -139,7 +139,7 @@ export function Close({
                 <path pathLength={1} d="M20 120 C 160 20 300 40 420 70 C 560 105 640 60 690 30 M690 300 C 600 420 520 500 380 500" />
               </svg>
               <div className="photo">
-                <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 26vw, 70vw" />
+                <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 34vw, 70vw" />
               </div>
             </>
           ) : null}
