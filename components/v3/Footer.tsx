@@ -7,7 +7,7 @@ import { Logo } from "./Nav";
 const NAV = [
   { label: "Plans", href: "/pricing", hi: true },
   { label: "Website plans", href: "/pricing" },
-  { label: "Custom builds", href: "/pricing#custom" },
+  { label: "Custom quotes", href: "/pricing#custom" },
   { label: "AI visibility", href: "/services/ai-visibility" },
   { label: "Services", href: "/services", hi: true },
   { label: "Work", href: "/work" },

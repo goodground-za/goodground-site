@@ -22,20 +22,18 @@ const GROUPS: { title: string; items: [string, string][] }[] = [
     items: [
       ["What’s included?", "Your website, your Google Business Profile and changes every month."],
       ["Is hosting included?", "No. Your hosting is in your own name and you pay the hosting company directly, usually about R100 a month. We set it all up for you."],
-      ["What do I pay to start?", "One month’s fee as a deposit. No VAT is added."],
+      ["What do I pay to start?", "One month’s fee as a deposit, or the full 12 months at once. The total is the same either way. No VAT is added."],
+      ["How do I pay?", "Every payment goes through PayFast."],
       ["How long does it take?", "10 to 15 working days, once we have your deposit and your brief."],
       ["What if I cancel early?", "Plans run for 12 months. Cancel before then and you pay what is left of the website’s full price. Your hosting and domain are already in your name, so they stay with you."],
     ],
   },
   {
-    title: "Custom/websites.",
+    title: "Bigger/sites.",
     items: [
-      ["Plan or custom?", "A plan gets you online and found. Go custom for special features or a bigger site."],
-      ["How do I pay?", "One fixed price. Pay half to start and half when it’s done, or spread it over 12 months."],
-      ["How long does it take?", "1 to 6 weeks, depending on the size."],
+      ["Plan or custom?", "A plan gets you online and found. Ask for a quote if you need more than 15 pages or special features."],
+      ["How is a custom build priced?", "We send you a price first. Once you accept it, that’s the price."],
       ["What if I want to add something?", "We quote for it first. The price never changes without you knowing."],
-      ["What if I cancel partway?", "The rest of the agreed price is still due."],
-      ["Who looks after it?", "We can. A monthly Care Plan keeps it online and up to date."],
     ],
   },
   {

@@ -186,6 +186,9 @@ export const PLAN_TERM_LABEL = "12-month plan";
 /** The deposit that starts a plan's build: one month's fee. */
 export const planDepositFor = (plan: Pick<LocalPlan, "monthly">) => plan.monthly;
 
+/** A plan's full price: 12 months of its fee. Paid at once or monthly through PayFast, the total is the same (owner decision 2026-12-08). */
+export const planTotal = (monthly: number) => monthly * PLAN_TERM_MONTHS;
+
 export type LocalPlanSlug = "local-start" | "local-plus" | "local-pro";
 
 export type LocalPlan = {

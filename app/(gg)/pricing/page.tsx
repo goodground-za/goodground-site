@@ -6,12 +6,12 @@ import { FAQSchema } from "@/components/Schema";
 import { formatRand } from "@/components/gg/format";
 import { Plans } from "@/components/v3/Plans";
 import { Close, Faq, Hero, Lines, Page, Review, Sec, type Tone } from "@/components/v3/ui";
-import { localPlans, packages } from "@/content/pricing";
+import { localPlans, planTotal } from "@/content/pricing";
 import { site } from "@/content/site";
 import { pageSocialMeta } from "@/lib/metadata";
 
 const title = { absolute: "Website Plans and Prices, South Africa | GoodGround" };
-const description = "Website plans from R950 a month on a 12-month term. Monthly changes included, and we set up hosting in your own name. See what is in each plan.";
+const description = "Website plans from R11 400 for 12 months, or R950 a month. Monthly changes included, and we set up hosting in your own name. See what is in each plan.";
 const path = "/pricing";
 
 export const metadata: Metadata = {
@@ -85,6 +85,8 @@ const DETAIL: { name: string; tone: Tone; who: string; plus?: string; items: [st
 ];
 
 const ROWS: [string, string, string, string][] = [
+  ["Price for 12 months", ...localPlans.map((p) => formatRand(planTotal(p.monthly)))] as [string, string, string, string],
+  ["Or monthly", ...localPlans.map((p) => `${formatRand(p.monthly)} a month`)] as [string, string, string, string],
   ["Pages", "Up to 5", "Up to 10", "Up to 15"],
   ["Changes", "1 a month", "3 a month", "6 a month"],
   ["Hosting and a .co.za domain in your own name", "We set it up", "We set it up", "We set it up"],
@@ -96,12 +98,13 @@ const ROWS: [string, string, string, string][] = [
 ];
 
 const FAQ: [string, string][] = [
-  ["What do I pay to start?", "One month’s fee as a deposit. No VAT is added."],
+  ["What do I pay to start?", "One month’s fee as a deposit, or the full 12 months at once. The total is the same either way. No VAT is added."],
+  ["How do I pay?", "Every payment goes through PayFast."],
   ["How long does it take?", "10 to 15 working days, once we have your deposit and your brief."],
   ["What if I cancel early?", "Plans run for 12 months. Cancel before then and you pay what is left of the website’s full price. Your hosting and domain are already in your name, so they stay with you."],
   ["Is hosting included?", "No. Your hosting is in your own name and you pay the hosting company directly, usually about R100 a month. We set it all up for you."],
   ["Can I add business email?", "Yes, R49 a month for each mailbox."],
-  ["What if I need something bigger?", "Ask us for a fixed quote on a custom build."],
+  ["What if I need something bigger?", "Ask us for a quote. Once you accept it, that’s the price."],
 ];
 
 export default function PricingPage() {
@@ -111,7 +114,7 @@ export default function PricingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <FAQSchema items={FAQ.map(([question, answer]) => ({ question, answer }))} id="pricing-faq" />
 
-      <Hero tone="ink" kick="Plans and prices" title="A website that’s/easy to start." lead="12-month plans from R950 a month. One month’s fee starts your build, and no VAT is added." />
+      <Hero tone="ink" kick="Plans and prices" title="A website that’s/easy to start." lead="Three plans, one price each. Pay for the 12 months at once, or monthly from R950. No VAT is added." />
 
       <section className="v3-plans tight-top" id="plans">
         <div className="in">
@@ -123,7 +126,9 @@ export default function PricingPage() {
         <Sec key={p.name} tone={p.tone} id={p.name.toLowerCase()} className="v3-plan-detail">
           <div className="v3-split">
             <div>
-              <p className="v3-kick">{formatRand(localPlans[i].monthly)} a month</p>
+              <p className="v3-kick">
+                {formatRand(planTotal(localPlans[i].monthly))} for 12 months, or {formatRand(localPlans[i].monthly)} a month
+              </p>
               <Lines text={p.name} className="h-xl" />
               <p className="lead-txt" data-reveal>
                 {p.who}
@@ -204,26 +209,11 @@ export default function PricingPage() {
             <p className="v3-kick">Custom builds</p>
             <Lines text="Need something/bigger?" className="h-l" />
           </div>
-          <p className="lead-txt">One fixed price, from your quote. Pay half to start and half when it’s done, or spread it over 12 months.</p>
+          <p className="lead-txt">More than 15 pages, online bookings, a calculator or something else the plans don’t cover. Tell us what you need and we’ll send a price, usually within a day or two. Once you accept it, that’s the price.</p>
         </div>
-        <ul className="v3-tiles" data-stagger>
-          {packages.map((k, n) => (
-            <li key={k.slug} style={{ "--i": n } as React.CSSProperties}>
-              <span className="v3-kick" style={{ marginBottom: 0 }}>
-                {k.name}
-              </span>
-              <strong className="price">
-                <small>From</small>
-                {formatRand(k.total)}
-              </strong>
-              <p>{k.pitch}</p>
-              <p>{k.timeline.replace("~", "About ")}</p>
-            </li>
-          ))}
-        </ul>
         <div className="go-row">
           <Link className="v3-btn" href="/start-project?intent=quote&service=new-website">
-            Ask for a fixed quote
+            Ask for a quote
           </Link>
         </div>
       </Sec>
