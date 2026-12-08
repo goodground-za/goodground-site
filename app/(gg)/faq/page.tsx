@@ -22,7 +22,7 @@ const GROUPS: { title: string; items: [string, string][] }[] = [
     items: [
       ["What’s included?", "Your website, your Google Business Profile and changes every month."],
       ["Is hosting included?", "No. Your hosting is in your own name and you pay the hosting company directly, usually about R100 a month. We set it all up for you."],
-      ["What do I pay to start?", "One month’s fee as a deposit, or the full 12 months at once. The total is the same either way. No VAT is added."],
+      ["What do I pay to start?", "Paying once off, a 50% deposit secures your slot. Paying monthly, one month’s fee starts your build. The total is the same either way, and no VAT is added."],
       ["How do I pay?", "Every payment goes through PayFast."],
       ["How long does it take?", "10 to 15 working days, once we have your deposit and your brief."],
       ["What if I cancel early?", "Plans run for 12 months. Cancel before then and you pay what is left of the website’s full price. Your hosting and domain are already in your name, so they stay with you."],

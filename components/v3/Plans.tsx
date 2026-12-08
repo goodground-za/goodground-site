@@ -51,13 +51,14 @@ export function Plans() {
               <p className="price">
                 {mode === "full" ? (
                   <>
-                    <strong>{formatRand(total)}</strong> <span className="per">for 12 months</span>
-                    <span className="then">or {formatRand(plan.monthly)} a month</span>
+                    <strong>{formatRand(total)}</strong> <span className="per">once off</span>
+                    <span className="then">50% deposit to secure your slot</span>
+                    <span className="then">or {formatRand(plan.monthly)} a month for 12 months</span>
                   </>
                 ) : (
                   <>
                     <strong>{formatRand(plan.monthly)}</strong> <span className="per">a month</span>
-                    <span className="then">{formatRand(total)} over 12 months</span>
+                    <span className="then">for 12 months, or {formatRand(total)} once off</span>
                   </>
                 )}
               </p>
@@ -74,7 +75,7 @@ export function Plans() {
         })}
       </ul>
       <p className="v3-note">
-        Same total either way. Pay it all at once, or start with one month’s fee. Payments go through PayFast. No VAT added.
+        Same total either way. Once off, a 50% deposit secures your slot. Monthly, one month’s fee starts your build. Payments go through PayFast. No VAT added.
       </p>
       <p className="v3-note small">
         Need more than 15 pages or something custom? <Link href="/pricing#custom">Ask for a quote</Link>.

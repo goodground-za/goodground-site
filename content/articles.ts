@@ -210,7 +210,7 @@ export const articles: Article[] = [
       { type: "h2", text: "GoodGround’s actual 2026 pricing" },
       {
         type: "p",
-        text: "We sell three monthly plans. Each one runs for 12 months and covers the website, your Google profile and changes every month. We set up hosting and a .co.za domain in your own name, and you pay the hosting company directly, usually about R100 a month. You can pay for the 12 months at once, or start with one month’s fee. The total is the same either way, payments go through PayFast, and no VAT is added.",
+        text: "We sell three monthly plans. Each one runs for 12 months and covers the website, your Google profile and changes every month. We set up hosting and a .co.za domain in your own name, and you pay the hosting company directly, usually about R100 a month. You can pay once off, with a 50% deposit to secure your slot, or monthly for 12 months, starting with one month’s fee. The total is the same either way, payments go through PayFast, and no VAT is added.",
       },
       { type: "plans" },
       {
@@ -281,7 +281,7 @@ export const articles: Article[] = [
           },
           {
             question: "Is there a deposit?",
-            answer: "On a monthly plan you pay the 12 months at once, or start with one month’s fee. A custom website starts with 50%, or with the first of 12 monthly instalments.",
+            answer: "On a plan, paying once off starts with a 50% deposit to secure your slot, and paying monthly starts with one month’s fee. A custom website starts with 50%, or with the first of 12 monthly instalments.",
           },
           {
             question: "What if I need more than a plan includes?",
@@ -513,7 +513,7 @@ export const articles: Article[] = [
       },
       {
         type: "p",
-        text: "It’s also why our monthly plans let you choose how to pay: the full 12 months at once, or one month at a time, for the same total. A website that’s actually built to grow keeps earning its cost well past launch day, and the way you pay for it should match that.",
+        text: "It’s also why our monthly plans let you choose how to pay: once off, or one month at a time for 12 months, for the same total. A website that’s actually built to grow keeps earning its cost well past launch day, and the way you pay for it should match that.",
       },
 
       { type: "h2", text: "The short version" },
@@ -962,7 +962,7 @@ export const articles: Article[] = [
       },
       {
         type: "p",
-        text: "This is exactly why every GoodGround plan offers a choice in how you pay: the full 12 months at once, or month by month, for the same total. A website can sit in your budget like any other business expense, not force you to choose between growing online and covering next month’s costs. When the barrier to starting drops, the only expensive option left is standing still while your competitors get found instead of you.",
+        text: "This is exactly why every GoodGround plan offers a choice in how you pay: once off, or month by month for 12 months, for the same total. A website can sit in your budget like any other business expense, not force you to choose between growing online and covering next month’s costs. When the barrier to starting drops, the only expensive option left is standing still while your competitors get found instead of you.",
       },
 
       { type: "h2", text: "Start with the ground, not the decoration" },

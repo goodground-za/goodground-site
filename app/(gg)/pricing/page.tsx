@@ -11,7 +11,7 @@ import { site } from "@/content/site";
 import { pageSocialMeta } from "@/lib/metadata";
 
 const title = { absolute: "Website Plans and Prices, South Africa | GoodGround" };
-const description = "Website plans from R11 400 for 12 months, or R950 a month. Monthly changes included, and we set up hosting in your own name. See what is in each plan.";
+const description = "Website plans from R11 400 once off, or R950 a month for 12 months. Monthly changes included, and we set up hosting in your own name. See what is in each plan.";
 const path = "/pricing";
 
 export const metadata: Metadata = {
@@ -85,8 +85,8 @@ const DETAIL: { name: string; tone: Tone; who: string; plus?: string; items: [st
 ];
 
 const ROWS: [string, string, string, string][] = [
-  ["Price for 12 months", ...localPlans.map((p) => formatRand(planTotal(p.monthly)))] as [string, string, string, string],
-  ["Or monthly", ...localPlans.map((p) => `${formatRand(p.monthly)} a month`)] as [string, string, string, string],
+  ["Once off", ...localPlans.map((p) => formatRand(planTotal(p.monthly)))] as [string, string, string, string],
+  ["Or monthly, for 12 months", ...localPlans.map((p) => `${formatRand(p.monthly)} a month`)] as [string, string, string, string],
   ["Pages", "Up to 5", "Up to 10", "Up to 15"],
   ["Changes", "1 a month", "3 a month", "6 a month"],
   ["Hosting and a .co.za domain in your own name", "We set it up", "We set it up", "We set it up"],
@@ -98,7 +98,7 @@ const ROWS: [string, string, string, string][] = [
 ];
 
 const FAQ: [string, string][] = [
-  ["What do I pay to start?", "One month’s fee as a deposit, or the full 12 months at once. The total is the same either way. No VAT is added."],
+  ["What do I pay to start?", "Paying once off, a 50% deposit secures your slot. Paying monthly, one month’s fee starts your build. The total is the same either way, and no VAT is added."],
   ["How do I pay?", "Every payment goes through PayFast."],
   ["How long does it take?", "10 to 15 working days, once we have your deposit and your brief."],
   ["What if I cancel early?", "Plans run for 12 months. Cancel before then and you pay what is left of the website’s full price. Your hosting and domain are already in your name, so they stay with you."],
@@ -114,7 +114,7 @@ export default function PricingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <FAQSchema items={FAQ.map(([question, answer]) => ({ question, answer }))} id="pricing-faq" />
 
-      <Hero tone="ink" kick="Plans and prices" title="A website that’s/easy to start." lead="Three plans, one price each. Pay for the 12 months at once, or monthly from R950. No VAT is added." />
+      <Hero tone="ink" kick="Plans and prices" title="A website that’s/easy to start." lead="Three plans, one price each. Pay once off with a 50% deposit to secure your slot, or monthly from R950 for 12 months. No VAT is added." />
 
       <section className="v3-plans tight-top" id="plans">
         <div className="in">
@@ -127,7 +127,7 @@ export default function PricingPage() {
           <div className="v3-split">
             <div>
               <p className="v3-kick">
-                {formatRand(planTotal(localPlans[i].monthly))} for 12 months, or {formatRand(localPlans[i].monthly)} a month
+                {formatRand(planTotal(localPlans[i].monthly))} once off, or {formatRand(localPlans[i].monthly)} a month for 12 months
               </p>
               <Lines text={p.name} className="h-xl" />
               <p className="lead-txt" data-reveal>

@@ -80,7 +80,7 @@ export function HomeSchema() {
     name: site.name,
     legalName: site.legalName,
     description:
-      "AI-assisted web design studio for small businesses across South Africa. Three 12-month website plans, paid in full or monthly through PayFast, and custom websites by quote.",
+      "AI-assisted web design studio for small businesses across South Africa. Three 12-month website plans, paid once off or monthly through PayFast, and custom websites by quote.",
     url: site.url,
     foundingDate: site.foundingDate,
     // Raster, not the SVG: Google's Organization.logo requires a raster format
