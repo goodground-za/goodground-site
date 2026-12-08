@@ -29,8 +29,8 @@ export type ArticleCard = {
 const CARD_EXCERPT: Record<string, { excerpt: string; short?: string }> = {
   "how-much-does-a-website-cost-in-south-africa": {
     excerpt:
-      "Most website pricing pages hide the number behind a quote form. This one doesn’t. Real 2026 prices for DIY builders, freelancers, agencies, and GoodGround’s own fixed packages.",
-    short: "Real 2026 prices for DIY builders, freelancers, agencies and GoodGround’s fixed packages.",
+      "Most website pricing pages hide the number behind a quote form. This one doesn’t. Real 2026 prices for DIY builders, freelancers, agencies, and GoodGround’s own monthly plans.",
+    short: "Real 2026 prices for DIY builders, freelancers, agencies and GoodGround’s monthly plans.",
   },
   "website-vs-facebook-page": {
     excerpt:

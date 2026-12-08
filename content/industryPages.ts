@@ -134,7 +134,7 @@ export const industryPages: IndustryPageData[] = [
       {
         question: "I only need a simple menu and hours page for my café. Is that too small a project?",
         answer:
-          "No. Our Micro and Starter packages are built for exactly that: a clean, fast site with your menu, hours, and location, without paying for features you don’t need. See /pricing for the breakdown.",
+          "No. Our Start plan is built for exactly that: a clean, fast site with your menu, hours, and location, without paying for features you don’t need. See /pricing for the breakdown.",
       },
       {
         question: "Do you work with venues outside the Garden Route?",
@@ -192,7 +192,7 @@ export const industryPages: IndustryPageData[] = [
       {
         question: "Is a website worth it for a small, single-practitioner practice?",
         answer:
-          "Usually, yes. Even a simple site that clearly states what you treat, where you are, and how to book outperforms relying on referrals alone. Our smaller packages are built for exactly this case.",
+          "Usually, yes. Even a simple site that clearly states what you treat, where you are, and how to book outperforms relying on referrals alone. Our Start plan is built for exactly this case.",
       },
     ],
   },
@@ -240,7 +240,7 @@ export const industryPages: IndustryPageData[] = [
       {
         question: "We’re a small practice. Do we need something this involved?",
         answer:
-          "Not necessarily. Our smaller fixed packages cover a clean, credible site for a sole practitioner or small firm without paying for features built for a larger practice. See /pricing for what’s actually included.",
+          "Not necessarily. Our Start plan covers a clean, credible site for a sole practitioner or small firm without paying for features built for a larger practice. See /pricing for what’s actually included.",
       },
       {
         question: "Do you work with firms anywhere in South Africa?",

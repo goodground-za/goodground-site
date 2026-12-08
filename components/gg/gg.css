@@ -5,8 +5,7 @@
  * file PI4P3fF9RVIAiTI7ZMxohj. Global motion note: node 12:150.
  *
  * Everything here is namespaced `--gg-*` / `.gg-*`. Every page is on it now;
- * the old ht-* tokens are gone. Only the Home hero (home2026.css, scoped under
- * .home-2026) still carries its own variables, by design.
+ * the old ht-* tokens are gone.
  *
  * Plain CSS rather than Tailwind utilities, on purpose: the motion states
  * (`.js` start states, `[data-motion="off"]`, hover only on fine pointers) are

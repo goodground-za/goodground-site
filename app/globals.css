@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  Base layer for the whole site. Colours are the ones in components/so/so.css.
+  Base layer for the whole site. The V3 colours live in components/v3/v3.css.
   Tailwind v4 has no config file: @theme is the equivalent layer, and only the
   two font tokens that the base layer below reads are kept here.
 */

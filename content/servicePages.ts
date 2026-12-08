@@ -215,10 +215,10 @@ export const servicePages: ServicePageData[] = [
       "A full audit of your current site before we touch anything, so nothing that’s actually working gets thrown out by accident",
       "Content and structure carried over deliberately, not lost in the rebuild",
       "Existing URLs and redirects preserved where possible, so your search rankings aren’t reset to zero on launch day",
-      "The same fixed-price model as every GoodGround build: 50% deposit and the rest on completion, or 12 monthly instalments",
+      "One fixed price from your quote, agreed before work begins",
       "SEO foundations rebuilt properly, not just carried over broken",
       "A clean handover from whatever platform or codebase you’re currently on, however messy it’s become over the years",
-      "The same care plan option available at launch as any new build, so the new site doesn’t quietly age the same way the old one did",
+      "Monthly changes on any of our plans, so the new site doesn’t quietly age the same way the old one did",
     ],
     localProof:
       "We redesign websites for businesses across South Africa, whether the current site was built by a freelancer, an old agency, or a DIY builder you’ve since outgrown. A redesign often surfaces things a fresh build never has to deal with: old tracking codes nobody remembers installing, pages indexed by Google that shouldn’t be, redirects from an even earlier version of the site that were never cleaned up. Part of the audit before we touch anything is finding that clutter and deciding deliberately what carries forward and what finally gets retired. It’s also usually the point where a business realises how much has quietly changed since the original site launched, services added or dropped, a different customer base, a brand that’s matured, none of which the old site was ever updated to reflect.",
@@ -381,7 +381,7 @@ export const servicePages: ServicePageData[] = [
       {
         question: "How many rounds of design revisions do I get?",
         answer:
-          "It depends on the package: Micro and Launch include 1 round, Grow includes 2, and Scale includes 3. Extra rounds can be added on request. Most projects don’t need every available round, because the customer-journey mapping upfront catches a lot of what a later revision round would otherwise be fixing.",
+          "It depends on the size of the project, and your quote says how many rounds are included. Extra rounds can be added on request. Most projects don’t need every available round, because the customer-journey mapping upfront catches a lot of what a later revision round would otherwise be fixing.",
       },
       {
         question: "Do you use design tools like Figma, or design straight in code?",

@@ -1,4 +1,4 @@
-import { packages } from "@/content/pricing";
+import { localPlans, planTotal } from "@/content/pricing";
 import { site } from "@/content/site";
 import type { Service } from "@/content/services";
 
@@ -80,7 +80,7 @@ export function HomeSchema() {
     name: site.name,
     legalName: site.legalName,
     description:
-      "Website development studio building custom, fast business websites across South Africa. Every project is one fixed price, payable as a 50% deposit and the rest on completion, or over 12 monthly instalments.",
+      "AI-assisted web design studio for small businesses across South Africa. Three 12-month website plans, paid in full or monthly through PayFast, and custom websites by quote.",
     url: site.url,
     foundingDate: site.foundingDate,
     // Raster, not the SVG: Google's Organization.logo requires a raster format
@@ -88,9 +88,8 @@ export function HomeSchema() {
     // /icon.png is Next's generated app icon, so it's guaranteed to exist.
     logo: `${site.url}/icon.png`,
     image: `${site.url}/icon.png`,
-    // Derived from the real packages array rather than hard-coded, so it can't
-    // drift when prices change.
-    priceRange: `R${Math.min(...packages.map((p) => p.total))}-R${Math.max(...packages.map((p) => p.total))}`,
+    // The 12-month plan totals, read from content/pricing.ts so they can't drift.
+    priceRange: `R${planTotal(localPlans[0].monthly)}-R${planTotal(localPlans[localPlans.length - 1].monthly)}`,
     // Positioned nationally. areaServed is the country; the postal address
     // stays the real registered one so the local pack and the Google Business
     // Profile keep matching NAP.
