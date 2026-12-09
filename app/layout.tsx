@@ -15,7 +15,7 @@ const headScript = `(function(){var d=document.documentElement;d.classList.add('
 
 // Browser bar colour: the soil, as in app/manifest.ts.
 export const viewport: Viewport = {
-  themeColor: "#a23a17",
+  themeColor: "#005236",
 };
 
 export const metadata: Metadata = {

@@ -13,7 +13,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #a23a17;
+    background-color: #005236;
     /* Hard guard against any horizontal scroll from decorative overflow
        (bleed images, full-bleed sections). `clip` (not `hidden`) doesn't
        create a scroll container, so the sticky nav keeps working and
@@ -22,8 +22,8 @@
   }
 
   body {
-    background-color: #a23a17;
-    color: #17110e;
+    background-color: #005236;
+    color: #0c1e18;
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -32,19 +32,19 @@
   /*
     Browser surfaces. Text selection, the caret, the scrollbar and native
     control accents all ship with browser defaults that belong to no design
-    system: a blue highlight and a grey scrollbar on a cream-and-orange page
+    system: a blue highlight and a grey scrollbar on a white-and-green page
     read as unfinished. Themed from the palette so the parts we did not draw
     still carry the brand.
   */
   ::selection {
-    background-color: #f4c21f;
-    color: #17110e;
+    background-color: #e6ff55;
+    color: #0c1e18;
   }
 
   html {
-    caret-color: #1b3fc4;
-    accent-color: #1b3fc4;
-    scrollbar-color: #17110e #f1ece8;
+    caret-color: #005236;
+    accent-color: #005236;
+    scrollbar-color: #005236 #ffffff;
   }
 
   /* Chrome/Safari ignore scrollbar-color; these give them the same treatment
@@ -56,17 +56,17 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #f1ece8;
+    background: #ffffff;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #17110e;
-    border: 3px solid #f1ece8;
+    background: #005236;
+    border: 3px solid #ffffff;
     border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #1b3fc4;
+    background: #0c1e18;
   }
 
   /* Parkinsans for every heading, per the client. `text-wrap:
