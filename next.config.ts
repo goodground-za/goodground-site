@@ -116,6 +116,14 @@ const nextConfig: NextConfig = {
       { source: "/work/goodground-site", destination: "/work", permanent: true },
     ];
   },
+  async rewrites() {
+    return [
+      // Team business cards: /joe-business-card is served by app/card/[name]
+      // (content/team.ts), along with its contact file and home screen manifest.
+      { source: "/:name([a-z0-9]+)-business-card", destination: "/card/:name" },
+      { source: "/:name([a-z0-9]+)-business-card/:file(contact\\.vcf|manifest\\.webmanifest)", destination: "/card/:name/:file" },
+    ];
+  },
   images: {
     // Placeholder photography only — every one of these is replaced by the
     // client's own shoot before launch. See content/images.ts.

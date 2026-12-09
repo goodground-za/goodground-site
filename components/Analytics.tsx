@@ -2,6 +2,7 @@
 
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { REOPEN_EVENT, setConsent, useConsent, type Consent } from "@/lib/consent";
 import "@/components/so/cookie.css";
@@ -25,6 +26,8 @@ import "@/components/so/cookie.css";
  */
 export function Analytics({ gaId }: { gaId?: string }) {
   const consent = useConsent();
+  // Team business cards are a contact card, not a visit to the site: no banner, no measurement.
+  const onCard = /-business-card(\/|$)|^\/card\//.test(usePathname() ?? "");
   // The footer's "Cookie settings" link reopens the banner even after a choice was made.
   const [reopened, setReopened] = useState(false);
 
@@ -48,11 +51,11 @@ export function Analytics({ gaId }: { gaId?: string }) {
   // No measurement ID means nothing can set a cookie, so asking for consent
   // would be theatre — and it would train visitors to dismiss a banner that
   // does nothing. Keeps dev and preview builds clean too.
-  const showBanner = (consent === "undecided" || (reopened && consent !== "unread")) && Boolean(gaId);
+  const showBanner = !onCard && (consent === "undecided" || (reopened && consent !== "unread")) && Boolean(gaId);
 
   return (
     <>
-      {gaId && consent === "granted" ? <GoogleAnalytics gaId={gaId} /> : null}
+      {gaId && consent === "granted" && !onCard ? <GoogleAnalytics gaId={gaId} /> : null}
 
       {showBanner ? (
         // CSS-only entrance: this sits in the root layout, so a library here would ship to every page.
