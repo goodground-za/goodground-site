@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { briefSections, buildBrief, EMAIL_RE, overall, sanitizeAnswers, str } from "@/components/gg/onboarding/logic";
+import { briefSections, buildBrief, EMAIL_RE, overall, sanitizeAnswers, str, strs } from "@/components/gg/onboarding/logic";
 import { FILES_SEND, parsePlan, parseTrack, trackConfig } from "@/components/gg/onboarding/steps";
 import { buildTime, localPlanBySlug } from "@/content/pricing";
 import { site } from "@/content/site";
@@ -23,7 +23,7 @@ import { sendMail } from "@/lib/mailer";
  *
  * TO DO FIRST. The brief opens with the jobs the studio owes the client: sharing a Google Drive
  * folder (when they asked for one instead of pasting a link), registering a domain, setting up
- * mailboxes or a Google Business Profile, and the secure access link. A Drive request also shows
+ * mailboxes or a Google Business Profile, and the access steps (add us as a user, no passwords). A Drive request also shows
  * in the subject line, because it is promised within one working day.
  *
  * WHAT IT DOES NOT DO YET: store drafts on a server, email a private link, attach a
@@ -125,7 +125,9 @@ export async function POST(request: Request) {
     str(answers, "mailboxes") === "Yes, please set them up" ? `Set up mailboxes: ${oneLine(str(answers, "mailboxList")) || "addresses not listed"}` : "",
     str(answers, "gbpAccess") === "I’ll add you as a manager" ? "Email the client the address to add as Google Business Profile manager" : "",
     str(answers, "gbpAccess") === "Please set one up" ? "Set up and verify a Google Business Profile" : "",
-    "Send the secure access link for the accounts they ticked",
+    strs(answers, "accessCan").length
+      ? `Email the access steps for: ${strs(answers, "accessCan").map(oneLine).join(", ").slice(0, 400)} (template: access-steps email)`
+      : "Email the access steps for their domain and Google Business Profile (template: access-steps email)",
   ].filter(Boolean);
 
   const summary = overall(answers, list);
@@ -157,7 +159,7 @@ export async function POST(request: Request) {
       const next = [
         "We read your brief and confirm within one working day.",
         ...(driveEmail ? [`We share a Google Drive folder with ${driveEmail} within one working day, for your logo, photos and documents.`] : []),
-        "We send a separate secure link for access to your accounts. Never type passwords in an email.",
+        "We email you simple steps to add us as a user on your domain, Google profile and other accounts. You keep your passwords; please never send one by email.",
         onPlan ? `We build your site in ${buildTime}, counted from when your deposit is paid and your brief is in.` : "We book a short kick-off call to agree the plan and the timeline.",
       ];
       const lead = `Thanks, ${first}. Your brief is in, and a real person will read it.`;

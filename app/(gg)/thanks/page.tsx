@@ -58,7 +58,7 @@ const COPY = {
   "start-project": { got: "We’ve got it.", next: QUOTE, retry: "/start-project" },
   contact: { got: "We’ve got it.", next: [READ, ["We reply", "By email, from a real person."], ["You decide", "No pressure either way."]], retry: "/contact" },
   "pricing-quote": { got: "We’ve got it.", next: QUOTE, retry: "/pricing" },
-  onboarding: { got: "We’ve got it.", next: [["We check it", "And ask for anything that’s missing."], ["We ask for access", "With a secure link, never by email."], ["We build", "And show you as we go."]], retry: "/start-project" },
+  onboarding: { got: "We’ve got it.", next: [["We check it", "And ask for anything that’s missing."], ["We ask for access", "By adding us as a user. You keep your passwords."], ["We build", "And show you as we go."]], retry: "/start-project" },
   "local-preview": { got: "We’ve got it.", next: PLAN, retry: "/start-project" },
   "new-business-offer": { got: "Your space is held.", next: [["We confirm", "Within 1 to 2 business days, with your deposit invoice."], ["You tell us more", "A short form about your business."], BUILD], retry: "/website-launch" },
   "ai-check": { got: "Your check is booked.", next: CHECK, retry: "/services/ai-visibility#book" },

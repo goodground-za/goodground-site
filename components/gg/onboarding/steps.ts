@@ -730,9 +730,9 @@ const access: Step = {
   title: "Domain, email and access",
   intro: "Your web address, your email, and who can log in to what.",
   minutes: 6,
-  why: "Your domain is registered in your name, always. Knowing where things live now lets us move them without your email going down. We only ask who has access here; the access itself happens later, securely.",
+  why: "Your domain is registered in your name, always. Knowing where things live now lets us move them without your email going down. We only ask who has access here. Giving us access comes later, step by step, and you keep your passwords.",
   fields: [
-    { kind: "note", id: "n-passwords", tone: "blush", icon: "lock", text: "Never type passwords in this form. After you send it, we’ll send you a secure way to give us access." },
+    { kind: "note", id: "n-passwords", tone: "blush", icon: "lock", text: "Never type passwords in this form. After you send it, we’ll email simple steps to add us as a user on each account, so your passwords stay with you." },
     { kind: "group", id: "g-domain", label: "Your domain (web address)" },
     {
       kind: "radio",

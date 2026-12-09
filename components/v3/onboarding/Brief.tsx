@@ -441,7 +441,7 @@ export function Brief({ token, track = "full" }: { token: string; track?: Track 
         </ol>
         <p className="ob-nopass">
           <Icon name="lock" size={18} stroke={2} />
-          Never type passwords in this form. We’ll send you a secure way to share access.
+          Never type passwords in this form. We’ll email simple steps to add us as a user instead.
         </p>
       </section>
     </div>
@@ -645,7 +645,7 @@ export function Brief({ token, track = "full" }: { token: string; track?: Track 
   const nextSteps: [IconName, string, string][] = [
     ["cal", "We read your brief", missingCount ? `Within one working day, and we’ll follow up on the ${missingCount} missing answer${missingCount === 1 ? "" : "s"}.` : "And confirm within one working day."],
     ...(driveRequested ? ([["upload", "We share your Drive folder", `With ${str(a, "driveEmail") || "you"}, within one working day. Drop your files in when it arrives.`]] as [IconName, string, string][]) : []),
-    ["lock", "We ask for access, securely", "A separate secure link for your domain, email and Google profile. Never by email."],
+    ["lock", "We help you give us access", "Simple steps to add us as a user on your accounts. You keep your passwords to yourself."],
     onPlan ? ["bolt", "We build your site", `In ${buildTime}, counted from when your deposit is paid and your brief is in.`] : ["users", "We book a kick-off call", "A short call to agree the plan and the timeline."],
   ];
   const sent = (
