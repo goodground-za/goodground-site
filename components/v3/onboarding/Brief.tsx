@@ -44,14 +44,14 @@ const READY: [IconName, string][] = [
   ["layout", "Brand colours and fonts, if you know them"],
   ["list", "Your services, prices and the towns you serve"],
   ["star", "A few reviews or testimonials"],
-  ["compass", "Where your domain and email are managed"],
+  ["compass", "Where your domain and email are managed, if applicable"],
   ["shield", "Your POPIA Information Officer’s name"],
 ];
 const READY_SHORT: [IconName, string][] = [
   ["doc", "Your business’s registered name and address"],
   ["list", "Your services and the towns you serve"],
   ["image", "Your logo and photos, if you have them"],
-  ["compass", "Where your domain and email are managed"],
+  ["compass", "Where your domain and email are managed, if applicable"],
 ];
 const HOW: [string, string][] = [
   ["Answer what you can", "Rough notes are fine. Skip anything and come back to it."],
