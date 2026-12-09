@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
-import { Close, Hero, Lines, Page, Sec } from "@/components/v3/ui";
+import { ContactJourney } from "@/components/v3/ContactJourney";
+import { Close, Lines, Page, Sec } from "@/components/v3/ui";
 import { site } from "@/content/site";
 import { pageSocialMeta } from "@/lib/metadata";
 
 const title = { absolute: "Contact GoodGround | Website Development, South Africa" };
-const description = "Email us or fill in a one-minute form. GoodGround replies within 1 to 2 business days. Web design from George, for businesses across South Africa.";
+const description = "Send GoodGround a message in three quick steps, or email us. We reply within 1 to 2 business days. Web design from George, for businesses across South Africa.";
 const path = "/contact";
 
 export const metadata: Metadata = {
@@ -38,9 +39,9 @@ export default function ContactPage() {
     <Page close={<Close title="Want prices/first?" text="Every plan, what is in it and what it costs, on one page." action={{ label: "See the plans", href: "/pricing" }} photo={{ src: "/v3/card-plumber.webp", alt: "A plumber checking his phone in the back of his van" }} />}>
       <BreadcrumbSchema trail={[{ name: "Contact", path }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Hero tone="forest" kick="Contact GoodGround" title="Talk to us." lead="We reply within 1 to 2 business days." />
+      <ContactJourney />
 
-      <Sec tone="white" className="tight" label="Ways to reach us">
+      <Sec tone="white" className="tight" label="Other ways to reach us">
         <div className="v3-rows" data-reveal>
           <a href={`mailto:${site.email}`} style={{ "--row": "var(--lime)" } as React.CSSProperties}>
             <span className="col">

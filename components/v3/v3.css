@@ -3246,6 +3246,44 @@
   margin-top: 32px;
 }
 
+/* ---------- Contact (/contact): the Start layout, three steps ---------- */
+.v3-contact .direct {
+  margin-top: 32px;
+  font-size: 17px;
+}
+.v3-contact .direct a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+.v3-contact .direct a:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+.v3-form .picks.topics b {
+  font-size: 19px;
+}
+@media (min-width: 700px) {
+  .v3-form .picks.topics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .v3-form .picks.topics button {
+    align-items: start;
+    min-height: 100%;
+  }
+}
+.v3-form .count {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.v3-form .notice a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .v3-form .bar {
   height: 6px;
   border-radius: 999px;
