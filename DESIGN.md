@@ -1,120 +1,143 @@
 ---
 name: GoodGround
-description: Website development studio in George, South Africa. Plain, grounded, quietly confident. Warm canvas, ink type, plum and coral accents.
+description: Website studio in George, South Africa. Plain, grounded, quietly confident. White page, deep forest ink, colour-blocked sections in a dozen tones, lime for focus and highlight.
 colors:
-  canvas: "#F7F7F4"
-  surface: "#FFFFFF"
-  ink: "#111111"
-  muted: "#5F5B66"
-  line: "#E7E3DC"
-  plum: "#2E1848"
-  plum-deep: "#1C0F2E"
-  coral: "#EF4A23"
-  coral-text: "#C2300E"
-  coral-fill: "#D0340F"
-  peach: "#F7B48F"
-  lilac: "#EEE8F6"
-  blush: "#FCEDE6"
-  mint: "#E3F1EA"
+  white: "#FFFFFF"
+  ink: "#0C1E18"
+  forest: "#005236"
+  forest-2: "#0B6B47"
+  lime: "#E6FF55"
+  mint: "#D4F5E0"
+  purple: "#4B1A9A"
+  lav: "#F1ECFB"
+  lav-2: "#DDD0F4"
+  navy: "#12397A"
+  sky: "#CFE6FA"
+  peach: "#F7C9BA"
+  orange: "#C23C0E"
+  brown: "#372411"
+  butter: "#FCEE98"
+  cream: "#F4EFE4"
+  muted: "#5D6B65"
+  grey: "#8B9590"
 typography:
   display:
-    fontFamily: "Oswald, Arial Narrow, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(56px, 35.2px + 5.333vw, 112px)"
-    fontWeight: 500
-    lineHeight: 0.92
-  h2:
-    fontFamily: "IBM Plex Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(32px, 23.09px + 2.286vw, 56px)"
-    fontWeight: 600
-    lineHeight: 1.07
+    fontFamily: "Parkinsans, system-ui, sans-serif"
+    fontWeight: 700
+    lineHeight: 1.02
     letterSpacing: "-0.025em"
-  lead:
-    fontFamily: "IBM Plex Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.55
+  hero:
+    fontFamily: "Parkinsans, system-ui, sans-serif"
+    fontSize: "clamp(56px, 8.6vw, 136px)"
+    fontWeight: 700
+  page-title:
+    fontFamily: "Parkinsans, system-ui, sans-serif"
+    fontSize: "clamp(52px, 7.4vw, 112px)"
+    fontWeight: 700
   body:
-    fontFamily: "IBM Plex Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "14px"
+    fontFamily: "Instrument Sans, system-ui, sans-serif"
+    fontSize: "18px"
     fontWeight: 400
     lineHeight: 1.55
-  kicker:
-    fontFamily: "Oswald, Arial Narrow, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "12px"
-    fontWeight: 500
-    letterSpacing: "0.06em"
+  button:
+    fontFamily: "Parkinsans, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 600
 rounded:
+  button: "12px"
+  card: "28px"
   pill: "999px"
-  chip: "12px"
-  card: "20px"
-  card-lg: "24px"
-  cta: "32px"
 spacing:
-  gutter: "20px"
-  section: "64px"
+  gutter: "clamp(20px, 4vw, 64px)"
+  max: "1312px"
 components:
-  button-primary:
+  button:
     backgroundColor: "{colors.ink}"
-    textColor: "#FFFFFF"
-    rounded: "{rounded.pill}"
-  button-coral:
-    backgroundColor: "{colors.coral-fill}"
-    textColor: "#FFFFFF"
-    rounded: "{rounded.pill}"
-  button-outline:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-  button-light:
-    backgroundColor: "#FFFFFF"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.button}"
+  focus-ring:
+    outline: "3px solid {colors.lime}"
+    shadow: "0 0 0 6px {colors.ink}"
 ---
 
-# Design System: GoodGround
+# Design System: GoodGround (V3)
 
-Source of truth for the look: `components/gg/gg.css` (tokens and shared components) and the private `/brand-guide` and `/_styleguide` pages, which show every value and component as built. This file records the decisions behind them. It replaces the earlier palette (cream, purple, orange, pink) and the Parkinsans and Instrument Sans pairing, which were retired by the October 2026 redesign from the Figma file PI4P3fF9RVIAiTI7ZMxohj.
+Live sitewide since 8 December 2026. Source of truth for the look: `components/v3/v3.css` (every token is scoped under `.v3`), the fonts in `components/v3/fonts.ts`, and the shared building blocks in `components/v3/ui.tsx`. Designed in Figma (homepage 60:1106 desktop, 66:1128 mobile; motion notes 72:1150).
+
+This replaces the October 2026 "setting out" system (warm canvas, plum and coral, Oswald and IBM Plex Sans, `components/gg/gg.css`). That system is retired as a look. `gg.css` still ships only for a few internal or shared pieces (`/brand-guide`, `/_styleguide`, article body blocks, the cookie settings link and the bottom sheet). Do not design anything new in it.
 
 ## Overview
 
-A warm off-white canvas, near-black type, and two accents with distinct jobs: plum for weight and promotion, coral for the one action. Cards are white with a hairline, corners are generous, buttons are pills with an arrow chip. Headlines are tall condensed Oswald in capitals; everything that has to be read is IBM Plex Sans. It should feel like a straight-talking craftsperson who built the thing, not a template: the site is also the portfolio.
-
-The Home hero keeps the live gradient-video hero, scoped under `.home-2026` (`components/home2026`). It is the one place that carries its own variables, by design.
+A white page and near-black forest ink, broken into full-width colour-blocked sections. Each section picks one tone, and the tone sets its background, text, heading and muted colours together. Lime is the signature: the focus ring, highlights on dark sections and the one spark of colour. Headlines are big, heavy, rounded Parkinsans with tight tracking. Everything meant to be read is Instrument Sans at 18px. It should feel bright, friendly and confident, made by people who build things by hand. The site is also the portfolio, so it must never look templated.
 
 ## Colour
 
-- **Canvas, surface, ink, muted, line.** The neutral set. Ink on canvas is 17.6:1, muted on canvas 6.2:1.
-- **Plum and plum-deep.** Dark and promotional surfaces: the Full Service strip, summary cards, the cookie banner, the menu. White on plum is 15.7:1.
-- **Coral.** `coral` is for fills, icons, focus rings and display-size type only: as small text it is 3.1 to 3.7:1 and fails. Use `coral-text` for small text and links on light surfaces (4.7:1 or better on white, canvas, blush, lilac, mint) and `coral-fill` behind white labels (5.02:1).
-- **Peach.** Accent on dark surfaces (totals, links on plum). Coral would be 4.1:1 there.
-- **Lilac, blush, mint.** Soft tints for icon chips, selected and warning states, success states.
-- One gradient only: `--gg-gradient-cta`, plum to wine to coral to plum, on the call-to-action card.
+Tones are the system. Use a section tone class rather than picking colours one by one. Each class sets `--bg`, `--fg`, `--hd` (headings) and `--mut` (secondary text):
+
+| Tone | Background | Text | Headings | Contrast (text on bg) |
+|---|---|---|---|---|
+| `t-white` | white | ink | ink | 17.3:1 |
+| `t-cream` | cream | ink | forest | muted on cream 4.9:1 |
+| `t-lav` | lav | purple | purple | 9.5:1 |
+| `t-mint` | mint | forest | forest | 7.9:1 |
+| `t-peach` | peach | brown | forest | 9.9:1 (forest 6.2:1) |
+| `t-butter` | butter | brown | brown | 12.5:1 |
+| `t-forest` | forest | mint | lime | 7.9:1 (lime 8.3:1) |
+| `t-ink` | ink | white | lime | 17.3:1 (lime 15.5:1) |
+| `t-navy` | navy | white | white | 11.1:1 (sky 8.6:1) |
+| `t-purple` | purple | white | peach | peach 7.3:1 |
+| `t-brown` | brown | butter | butter | 12.5:1 |
+| `t-orange` | orange | white | white | 5.3:1 |
+
+- `muted` (#5D6B65) is for secondary text on white (5.6:1) and cream (4.9:1). Nowhere else.
+- `grey` (#8B9590) is 3.1:1 on white: borders, dividers and decoration only, never text.
+- Lime is never text on a light background. It works on ink, forest and as a fill behind ink text.
+- Neighbouring sections use different tones, so the page reads as a sequence of blocks without needing borders.
 
 ## Typography
 
-Two faces, self-hosted. **Oswald 500**, uppercase, line-height 0.92: every page H1, large numbers, route labels, kickers. **IBM Plex Sans** 400, 500 and 600: section titles, paragraphs, forms, buttons. Titles under the H1 are Plex SemiBold in sentence case with tight negative tracking. Scale classes: `gg-display-xl|l|m`, `gg-h2`, `gg-h2-side`, `gg-title-l`, `gg-lead`, `gg-body`, `gg-kicker`, `gg-number`. Body measure stays between 45 and 75 characters.
+Two faces from Google Fonts through `next/font` (`--v3-display`, `--v3-body`).
+
+- **Parkinsans** 500, 600 and 700: every heading (700, line-height 1.02, tracking -0.025em, `text-wrap: balance`), buttons (600), big numbers and prices. Hero H1 `clamp(56px, 8.6vw, 136px)`; inner page H1 `clamp(52px, 7.4vw, 112px)`.
+- **Instrument Sans** 400, 500 and 600: body copy at 18px / 1.55, forms, labels, notes.
+- Headings often break onto two lines on purpose. Content data writes them as `"Line one./Line two."` and the `Lines` component splits on the slash.
 
 ## Layout and spacing
 
-Content width 1200px. Gutter 20px, 40px from 768, 120px from 1200. Section padding 64px, 96px from 768, 120px from 1200. Spacing is on a 4px base. Breakpoints: 390 (phone), 768, 1100 to 1200. Every page is checked at 1440, 820 and 390.
+Content width `--max` 1312px, gutter `clamp(20px, 4vw, 64px)`, wrapped in `.in`. Sections are full-bleed (`Sec`, `.v3-sec`), content sits inside. Common layouts: `.v3-split` (pitch left, content right), `.v3-tiles`, `.v3-rows`, `.v3-cards`, `.v3-table`, `.v3-stages`. Every page is checked at 1440, 820 and 390 wide.
+
+## Shape and elevation
+
+Cards and panels use `--r` 28px. Buttons 12px. Chips, toggles and badges are pills. Separation comes from tone changes first. Shadows are rare and only appear on hover (button lift: `0 10px 24px -12px` ink at 55%).
 
 ## Components
 
-Button (primary ink, coral, outline, light; pill with an arrow chip that slides on hover), Tag, SectionHeader, SplitHeading, FaqAccordion (one open at a time, first open, anchors), GradientCta (v2: a `track` prop of `local`, `custom` or `check` sets its main button and adds one text link to the next-best track), the Local plan cards and offer box (`/pricing`, Home, articles), Turnstile (the free-check form only), BottomSheet, PillToggle, Field/TextArea/CheckField, LinkedCard, PlanTermButton (the "12-month plan" text-button and its native `<dialog>`, portalled into `.gg`; `gg-term-btn` and `gg-dlg` in gg.css; every place a monthly plan is sold uses it), ArticleCover, CountUp, Icon (Lucide shapes at one stroke), SiteHeader and SiteFooter (canonical, with a "Cookie settings" link). All live in `components/gg/`. Page-specific pieces are namespaced per page (`pr-`, `ln-`, `fq-`, `lg-`, `ob-`, `bgd-` and so on) beside their page's CSS.
+All in `components/v3/`:
 
-## Elevation
-
-Hairline first, shadow second. Four shadows exist: visual (hero illustrations), float (menus and sheets), hover (card lift), sticky (floating bars). On dark surfaces separation is a white 8 to 14% border or nothing.
+- `ui.tsx`: `Page` (wraps every page with Nav, Footer and Motion), `Hero`, `TopKick`, `Sec`, `Lines`, `Close` (the closing call to action), `Faq`, `Review` (the Roam Local quote), `Kick`.
+- `Nav.tsx`, `Footer.tsx`, `Motion.tsx`.
+- `Plans.tsx`: the three plan cards with the In full / Monthly price toggle. Prices come from `content/pricing.ts`, never typed.
+- `StartJourney.tsx` (`/start-project`) and `ContactJourney.tsx` (`/contact`): multi-step forms with a progress bar, Back, answers kept in sessionStorage, focus moved to each step's heading, and an email fallback when sending fails. They share `.v3-form` (`.step`, `.bar`, `.picks`, `.notice`, `.bad`, `.alt`, `.trap`).
+- `Finder.tsx` (plan finder), `Steps.tsx`, `Service.tsx`, `Case.tsx`.
+- `onboarding/` (the client brief) and `card/` (the digital business cards at `/<name>-business-card`), each with their own CSS.
+- Buttons: `.v3-btn` (ink pill-ish, sizes `sm` and `lg`) and `.v3-link`.
 
 ## Motion
 
-Declared with `data-reveal` (fade-up, stagger, header, group, line-mask, count-up, fill) and run once by one helper (`components/gg/motion/GgMotion.tsx`). Timings 120, 200, 400, 700 and 1200ms; `ease-out` cubic-bezier(.16, 1, .3, 1), `ease-in-out` cubic-bezier(.65, 0, .35, 1), a back ease for small pops only. Motion explains hierarchy or feedback and never decorates; prices never count up through other numbers. `prefers-reduced-motion` and `html[data-motion="off"]` jump everything to its end state, and pages work with no JavaScript.
+One helper, `components/v3/Motion.tsx`. `[data-reveal]`, `[data-stagger]` and `.v3-lines` fade and rise in once. `[data-scrub]` elements get `--p` (0 to 1 progress through the viewport), which CSS turns into the hero parallax, the self-drawing swirl, the tilting price card and the stacked fact cards. Ease `cubic-bezier(0.22, 1, 0.36, 1)`. Nothing is hidden unless `html.js` is set. Reduced motion, or the stored "Pause motion" choice (`html[data-motion="off"]`), shows everything at its end state, and pages work without JavaScript.
+
+## Accessibility
+
+- Focus: 3px lime outline with a 6px ink halo, visible on every tone.
+- A skip link (`.v3-skip`) on every page.
+- Touch targets at least 44px. Buttons are 52px by default.
+- Targets for every page: Lighthouse mobile Accessibility 100, SEO 100, CLS 0.
 
 ## Do and don't
 
-- Do use `coral-text` for any small coral text and white labels only on `coral-fill`.
-- Do keep one coral button per page or step.
-- Do not use Oswald for anything that must be read as a sentence.
-- Do not add a third typeface, new gradients, or a fifth shadow.
-- Do not invent statistics, quotes, clients or case studies. Where proof does not exist, say so.
+- Do give each section one tone class, and change tone between neighbouring sections.
+- Do keep prices in `content/pricing.ts` and read them through `formatRand`.
+- Do not put text in `grey`, or lime text on a light background.
+- Do not add a third typeface or reach back into `gg.css` tokens (plum, coral, Oswald) for new work.
+- Do not invent statistics, quotes, clients or case studies.
 - Do not write em dashes in user-facing copy.
