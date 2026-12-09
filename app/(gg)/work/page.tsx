@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { BreadcrumbSchema } from "@/components/Breadcrumbs";
-import { Close, Hero, Page, Sec, type Tone } from "@/components/v3/ui";
+import { Close, Hero, Page, Sec } from "@/components/v3/ui";
 import { site } from "@/content/site";
+import { work } from "@/content/work";
 import { pageSocialMeta } from "@/lib/metadata";
 
 const title = { absolute: "Our Work | GoodGround Website Development" };
@@ -18,12 +19,7 @@ export const metadata: Metadata = {
   ...pageSocialMeta({ title, description, path }),
 };
 
-const WORK: { tone: Tone; slug: string; src: string; name: string; kind: string; text: string }[] = [
-  { tone: "purple", slug: "renovation-solutions", src: "/so/renovation.webp", name: "Renovation Solutions", kind: "Client build", text: "A renovation contractor in Brackenfell, with five real jobs shown in full." },
-  { tone: "navy", slug: "point-break-surf", src: "/so/point-break.webp", name: "Point Break Surf Academy", kind: "Concept build", text: "A surf school in Jeffreys Bay, with an instant lesson quote." },
-  { tone: "ink", slug: "b3tter-bottle", src: "/so/b3tter.webp", name: "B3TTER", kind: "Concept build", text: "A product page for an insulated bottle." },
-  { tone: "butter", slug: "sunbird-early-learners", src: "/so/sunbird.webp", name: "Sunbird Early Learners", kind: "Concept build", text: "A preschool in Somerset West, with visits booked online." },
-];
+const WORK = work;
 
 const schema = {
   "@context": "https://schema.org",

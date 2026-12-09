@@ -192,7 +192,7 @@
 
 .v3 .bc-foot {
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 28px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -223,6 +223,70 @@
   font-size: 14px;
   color: var(--mint);
   opacity: 0.85;
+}
+
+/* Recent work: the same projects as /work (content/work.ts). */
+.v3 .bc-work {
+  margin-top: 10px;
+}
+.v3 .bc-work h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 22px;
+  margin: 0 4px 12px;
+}
+.v3 .bc-work ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.v3 .bc-work li a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px 8px 8px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--white);
+  text-decoration: none;
+  transition: background-color 160ms var(--ease);
+}
+.v3 .bc-work li a:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.v3 .bc-work li a > .gg-icon {
+  margin-left: auto;
+  color: var(--mint);
+  opacity: 0.7;
+}
+.v3 .bc-work__pic {
+  position: relative;
+  width: 96px;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  flex: none;
+  background: var(--ink);
+}
+.v3 .bc-work__pic img {
+  object-fit: cover;
+  object-position: top;
+}
+.v3 .bc-work .bc-lbl {
+  color: var(--lime);
+}
+.v3 .bc-work__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 4px 0;
+  color: var(--lime);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
 }
 
 /* QR dialog */
@@ -299,7 +363,8 @@
   .v3 .bc-save,
   .v3 .bc-links a,
   .v3 .bc-actions button,
-  .v3 .bc-foot a {
+  .v3 .bc-foot a,
+  .v3 .bc-work li a {
     transition: none;
   }
   .v3 .bc-save:active {

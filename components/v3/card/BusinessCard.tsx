@@ -4,6 +4,7 @@ import { Icon } from "@/components/gg/Icon";
 import { Logo } from "@/components/v3/Nav";
 import { site } from "@/content/site";
 import { cardPath, type TeamCard } from "@/content/team";
+import { work } from "@/content/work";
 import { CardActions } from "./CardActions";
 
 const SOCIAL_PATHS = {
@@ -67,6 +68,30 @@ export function BusinessCard({ card, url, qr }: { card: TeamCard; url: string; q
         </ul>
 
         <CardActions name={card.name} url={url} qr={qr} />
+
+        <section className="bc-work" aria-labelledby="bc-work-title">
+          <h2 id="bc-work-title">Recent work</h2>
+          <ul>
+            {work.map((w) => (
+              <li key={w.slug}>
+                <a href={`${site.url}/work/${w.slug}`}>
+                  <span className="bc-work__pic">
+                    <Image src={w.src} alt="" fill sizes="112px" />
+                  </span>
+                  <span className="bc-txt">
+                    <span className="bc-val">{w.name}</span>
+                    <span className="bc-lbl">{w.kind}</span>
+                  </span>
+                  <Icon name="chev" size={18} stroke={2} />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a className="bc-work__all" href={`${site.url}/work`}>
+            See all our work
+            <Icon name="arrow" size={18} stroke={2} />
+          </a>
+        </section>
 
         <footer className="bc-foot">
           <ul aria-label="GoodGround on social media">
