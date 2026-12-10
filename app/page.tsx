@@ -12,11 +12,11 @@ import { services } from "@/content/services";
 export const metadata: Metadata = {
   title: "Web Design & Website Development in South Africa | GoodGround",
   description:
-    "An AI-assisted web design studio in George, building websites for small businesses across South Africa. Plans from R950 a month for 12 months.",
+    "An AI-assisted web design studio building websites for small businesses anywhere in South Africa, fully online. Plans from R950 a month for 12 months.",
   alternates: { canonical: "/" },
 };
 
-const TICKER = ["Domain in your name", "Hosting set up", "Google Business Profile", "Monthly changes", "AI visibility", "Daily backups", "Built in 10 to 15 days"];
+const TICKER = ["Anywhere in South Africa", "Domain in your name", "Hosting set up", "Google Business Profile", "Monthly changes", "AI visibility", "Daily backups", "Built in 10 to 15 days"];
 
 const STEPS: Step[] = [
   { n: "01", name: "Brief", title: "Tell us about your business.", text: "We collect everything the site needs, and you get dates for every stage before we start.", tags: ["Short form", "A call with us", "Dates for every stage"], src: "/v3/step-brief-designer.webp", alt: "A café owner pointing at a page layout a GoodGround designer is sketching" },
@@ -69,7 +69,7 @@ export default function HomePage() {
           <div className="in">
             <Lines as="h1" text="Web design,/start to finish*" />
             <p className="foot" data-reveal style={{ "--d": "450ms" } as React.CSSProperties}>
-              *AI-assisted. One team plans it, builds it, launches it and looks after it.
+              *AI-assisted. One team plans it, builds it, launches it and looks after it, for businesses anywhere in South Africa.
             </p>
             <div className="go" data-reveal style={{ "--d": "600ms" } as React.CSSProperties}>
               <Link className="v3-btn lime lg" href="/start-project">

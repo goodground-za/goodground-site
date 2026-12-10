@@ -129,7 +129,7 @@ export function SiteHeader({ crumbs, dark = false }: { crumbs?: Crumb[]; dark?: 
 
         <div className="gg-menu__bottom">
           <a href="mailto:hello@goodground.co.za">hello@goodground.co.za</a>
-          <span>George, Garden Route</span>
+          <span>Across South Africa</span>
         </div>
       </dialog>
     </>

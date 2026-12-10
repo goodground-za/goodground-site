@@ -8,7 +8,7 @@ import { site } from "@/content/site";
 import { pageSocialMeta } from "@/lib/metadata";
 
 const title = { absolute: "Contact GoodGround | Website Development, South Africa" };
-const description = "Send GoodGround a message in three quick steps, or email us. We reply within 1 to 2 business days. Web design from George, for businesses across South Africa.";
+const description = "Send GoodGround a message in three quick steps, or email us. We reply within 1 to 2 business days. Web design for businesses anywhere in South Africa.";
 const path = "/contact";
 
 export const metadata: Metadata = {
@@ -69,8 +69,8 @@ export default function ContactPage() {
 
       <Sec tone="white" className="tight" label="Where we are">
         <div className="v3-panel t-butter v3-offer" data-reveal>
-          <Lines text="George,/Garden Route." className="h-l" />
-          <p className="lead-txt">We build websites for businesses across South Africa.</p>
+          <Lines text="All of/South Africa." className="h-l" />
+          <p className="lead-txt">We build websites for businesses in every province, from Cape Town to Polokwane. Calls, reviews and sign-off all happen online. Our studio is in George, Western Cape.</p>
         </div>
       </Sec>
     </Page>

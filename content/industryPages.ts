@@ -40,7 +40,7 @@ export const industryPages: IndustryPageData[] = [
   {
     slug: "trades-and-home-services",
     primaryTrack: "local",
-    aiQuery: "Who’s the best plumber in George?",
+    aiQuery: "Who’s the best plumber in Pretoria?",
     icon: "trades",
     title: "Trades & Home Services",
     metaTitle: "Website Design for Electricians & Plumbers",
@@ -93,7 +93,7 @@ export const industryPages: IndustryPageData[] = [
   {
     slug: "hospitality-and-food",
     primaryTrack: "local",
-    aiQuery: "Where can we eat dinner in George tonight?",
+    aiQuery: "Where can we eat dinner in Cape Town tonight?",
     icon: "hospitality",
     title: "Hospitality & Food",
     metaTitle: "Website Design for Restaurants & Guesthouses",
@@ -137,7 +137,7 @@ export const industryPages: IndustryPageData[] = [
           "No. Our Start plan is built for exactly that: a clean, fast site with your menu, hours, and location, without paying for features you don’t need. See /pricing for the breakdown.",
       },
       {
-        question: "Do you work with venues outside the Garden Route?",
+        question: "Do you work with venues outside George?",
         answer:
           "Yes, we build for restaurants, cafés, and accommodation businesses across South Africa. The whole process runs comfortably online, wherever you’re based.",
       },
@@ -146,7 +146,7 @@ export const industryPages: IndustryPageData[] = [
   {
     slug: "health-and-wellness",
     primaryTrack: "local",
-    aiQuery: "Which physiotherapist in George is taking new patients?",
+    aiQuery: "Which physiotherapist in Durban is taking new patients?",
     icon: "health",
     title: "Health & Wellness",
     metaTitle: "Website Design for Clinics & Dentists",
@@ -199,7 +199,7 @@ export const industryPages: IndustryPageData[] = [
   {
     slug: "professional-and-consulting",
     primaryTrack: "custom",
-    aiQuery: "Which accountant in George works with small businesses?",
+    aiQuery: "Which accountant in Johannesburg works with small businesses?",
     icon: "professional",
     title: "Professional & Consulting",
     metaTitle: "Website Design for Accountants & Consultants",

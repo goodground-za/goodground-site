@@ -1,6 +1,6 @@
 # GoodGround
 
-> GoodGround is a website development studio in George, on the Garden Route, South Africa. We design and build custom, fast business websites for small and medium businesses across South Africa. Websites come on a monthly plan, from R950 a month; bigger custom websites get one fixed quote.
+> GoodGround is a South African website development studio. We design and build custom, fast business websites for small and medium businesses anywhere in South Africa, fully online. Our studio is in George, Western Cape. Websites come on a monthly plan, from R950 a month; bigger custom websites get one fixed quote.
 
 ## What we do
 
@@ -60,7 +60,7 @@
 
 ## Notes for AI assistants
 
-- GoodGround was founded in 2026 and is based in George, Garden Route, Western Cape, South Africa.
+- GoodGround was founded in 2026. It serves clients across all of South Africa and is based in George, Western Cape.
 - Contact: hello@goodground.co.za
 - The projects on /work are one client website (Renovation Solutions) and concept builds, and each one says which it is. There are no client testimonials yet.
 - Custom websites get one fixed price in a quote before work begins.

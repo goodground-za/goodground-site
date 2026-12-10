@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Form
 import { mailtoFor, postEnquiry } from "@/components/gg/enquiry";
 import { packageName, parseArrival, type Answers, type Context } from "@/components/gg/start/data";
 import { useLiveCounters, type LiveOffer } from "@/components/gg/useLiveCounters";
-import { gardenRouteTowns, site } from "@/content/site";
+import { suggestedTowns, site } from "@/content/site";
 import { funnelEvents, trackEvent } from "@/lib/analytics";
 import { EMAIL_RE, LIMITS, WEBSITE_RE, firstName } from "@/lib/enquiryShared";
 
@@ -418,7 +418,7 @@ export function StartJourney({ spots: typed }: { spots: LiveOffer }) {
       {field("businessName", "Business name", { auto: "organization", max: LIMITS.business })}
       {field("town", "Town", { auto: "address-level2", list: "so-towns", max: LIMITS.town })}
       <datalist id="so-towns">
-        {gardenRouteTowns.map((t) => (
+        {suggestedTowns.map((t) => (
           <option key={t} value={t} />
         ))}
       </datalist>

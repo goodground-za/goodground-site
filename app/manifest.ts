@@ -10,7 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: site.name,
     short_name: site.name,
-    description: "Website development studio in George, South Africa.",
+    description: "Website development studio for businesses across South Africa.",
     start_url: "/",
     display: "browser",
     background_color: "#005236",

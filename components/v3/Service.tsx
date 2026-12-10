@@ -438,7 +438,7 @@ const INDUSTRIES: Record<string, IndustryDef> = {
     faq: [
       ["Can you connect our booking system?", "Yes. We link it, or add a simple enquiry form."],
       ["Can we show live availability?", "Usually, if your booking system has a public calendar."],
-      ["Do you work outside the Garden Route?", "Yes, across South Africa."],
+      ["Do you work outside George?", "Yes. We build websites for businesses all over South Africa, and the whole process runs online."],
     ],
     close: "Show them/the real thing.",
   },

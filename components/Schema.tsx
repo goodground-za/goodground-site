@@ -96,8 +96,6 @@ export function HomeSchema() {
     serviceType: "Website development and design",
     areaServed: [
       { "@type": "Country", name: "South Africa" },
-      { "@type": "City", name: "George" },
-      { "@type": "AdministrativeArea", name: "Garden Route" },
     ],
     address: {
       "@type": "PostalAddress",

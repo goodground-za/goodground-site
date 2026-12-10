@@ -70,7 +70,8 @@ export function Footer() {
               <li>
                 <a href={`mailto:${site.email}`}>{site.email}</a>
               </li>
-              <li>George, Western Cape</li>
+              <li>Serving all of South Africa</li>
+              <li>Studio in George, Western Cape</li>
               <li>
                 <Link href="/contact">Contact page</Link>
               </li>

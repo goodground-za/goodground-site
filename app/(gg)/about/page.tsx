@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 import { pageSocialMeta } from "@/lib/metadata";
 
 const title = { absolute: "About GoodGround | Website Development Studio, South Africa" };
-const description = "An AI-assisted web design agency in George on the Garden Route, founded in 2026 and building websites for businesses across South Africa.";
+const description = "An AI-assisted web design agency building websites for businesses across South Africa. Founded in 2026 and based in George.";
 const path = "/about";
 
 export const metadata: Metadata = {
@@ -59,7 +59,7 @@ export default function AboutPage() {
     <Page close={<Close title="Find your/good ground." />}>
       <BreadcrumbSchema trail={[{ name: "About", path }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Hero tone="ink" kick="GoodGround, a web design studio in George" title="Where you/plant matters." lead="Our name comes from an old parable. Same seed, four kinds of ground." />
+      <Hero tone="ink" kick="GoodGround, a South African web design studio" title="Where you/plant matters." lead="Our name comes from an old parable. Same seed, four kinds of ground." />
 
       <Sec tone="white" className="tight" label="Four kinds of ground">
         <ol className="v3-grounds" data-stagger>
@@ -78,8 +78,8 @@ export default function AboutPage() {
         <Lines as="p" text="Too many websites look good and do nothing./We started GoodGround to fix that." className="v3-say" />
         <div className="v3-who">
           <div>
-            <h2 className="h-m">We are based in George, on the Garden Route.</h2>
-            <p className="lead-txt">GoodGround was founded in 2026 by a web developer with more than 10 years in UX/UI, website and graphic design.</p>
+            <h2 className="h-m">Based in George. Building websites for all of South Africa.</h2>
+            <p className="lead-txt">GoodGround was founded in 2026 by a web developer with more than 10 years in UX/UI, website and graphic design. Everything runs online, from the first call to launch day, so it makes no difference where your business is.</p>
           </div>
           <div className="face">
             <p>

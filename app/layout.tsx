@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     siteName: "GoodGround",
     title: "Web Design & Website Development in South Africa | GoodGround",
     description:
-      "An AI-assisted web design studio in George, building websites for small businesses across South Africa. Plans from R950 a month for 12 months.",
+      "An AI-assisted web design studio building websites for small businesses anywhere in South Africa, fully online. Plans from R950 a month for 12 months.",
   },
   // The generated opengraph-image is 1200x630, so it should render as a large
   // card rather than the default small thumbnail.
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Web Design & Website Development in South Africa | GoodGround",
     description:
-      "An AI-assisted web design studio in George, building websites for small businesses across South Africa. Plans from R950 a month for 12 months.",
+      "An AI-assisted web design studio building websites for small businesses anywhere in South Africa, fully online. Plans from R950 a month for 12 months.",
   },
 };
 

@@ -70,10 +70,23 @@ export const freeCheck = {
 
 /**
  * Towns offered in the town field (a datalist: free text is still allowed).
- * The first six are the towns named on the industry pages; the rest are other
- * Garden Route towns, a plain factual list. Trim or extend it as needed.
+ * Major South African cities first (we work nationwide), then the Garden
+ * Route towns near our studio. Trim or extend it as needed.
  */
-export const gardenRouteTowns = [
+export const suggestedTowns = [
+  "Johannesburg",
+  "Pretoria",
+  "Cape Town",
+  "Durban",
+  "Gqeberha",
+  "Bloemfontein",
+  "East London",
+  "Polokwane",
+  "Mbombela",
+  "Kimberley",
+  "Rustenburg",
+  "Pietermaritzburg",
+  "Stellenbosch",
   "George",
   "Wilderness",
   "Mossel Bay",

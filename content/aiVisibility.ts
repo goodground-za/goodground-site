@@ -19,7 +19,7 @@ export const aiPage = {
   path: "/services/ai-visibility",
   title: "AI Visibility Check: Does AI Recommend You? | GoodGround",
   description:
-    "Find out how often ChatGPT, Gemini and Google’s AI recommend your business when local customers ask. Free check for Garden Route businesses.",
+    "Find out how often ChatGPT, Gemini and Google’s AI recommend your business when local customers ask. Free check for South African businesses.",
   breadcrumb: "AI visibility",
   serviceName: "AI visibility check and monthly report",
 } as const;

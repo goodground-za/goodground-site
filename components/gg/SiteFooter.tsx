@@ -113,7 +113,7 @@ export function SiteFooter({ ruled = false, stickyBar = false }: { ruled?: boole
         </div>
       </div>
       <div className="gg-footer__bottom">
-        <p className="gg-footer__copy">© {year} GoodGround · George, Garden Route</p>
+        <p className="gg-footer__copy">© {year} GoodGround · Web design across South Africa</p>
         <nav className="gg-footer__legal" aria-label="More">
           {LEGAL.map((link, i) => (
             <span key={link.href}>

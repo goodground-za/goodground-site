@@ -42,7 +42,7 @@ const GROUPS: { title: string; items: [string, string][] }[] = [
       ["Is SEO included?", "The basics are in every website we build."],
       ["Can you get me to number one?", "Nobody honest can promise that."],
       ["Does AI recommend my business?", "We can check. The first one is free."],
-      ["Do you work outside the Garden Route?", "Yes, across South Africa."],
+      ["Do you work outside George?", "Yes. We build websites for businesses all over South Africa, and the whole process runs online."],
     ],
   },
   {

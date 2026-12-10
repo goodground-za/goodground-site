@@ -41,7 +41,7 @@ export function BusinessCard({ card, url, qr }: { card: TeamCard; url: string; q
           <h1 id="bc-name">{card.name}</h1>
           <p className="bc-role">{card.role}</p>
           <p className="bc-org">
-            GoodGround <span aria-hidden="true">·</span> {site.address.locality}, {site.address.area}
+            GoodGround <span aria-hidden="true">·</span> Web design across South Africa
           </p>
         </div>
 

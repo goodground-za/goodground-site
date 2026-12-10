@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type FormEvent, type HTMLInputTypeAttribut
 import { postEnquiry, sourceParams } from "@/components/gg/enquiry";
 import { Turnstile, turnstileEnabled } from "@/components/gg/Turnstile";
 import { useLiveCounters } from "@/components/gg/useLiveCounters";
-import { gardenRouteTowns, site } from "@/content/site";
+import { suggestedTowns, site } from "@/content/site";
 import { funnelEvents } from "@/lib/analytics";
 import { EMAIL_RE, LIMITS, WEBSITE_RE } from "@/lib/enquiryShared";
 
@@ -92,7 +92,7 @@ export function AiCheck({ full: typedFull, nextRun: typedNextRun }: { full: bool
         setDone({ title: "You’re on the list.", text: result.message ?? `This month is full. We’ll run yours on ${nextRun}.` });
       } else {
         // Only a town from our own list goes to analytics.
-        const town = gardenRouteTowns.find((t) => t.toLowerCase() === get("town").toLowerCase()) ?? "other";
+        const town = suggestedTowns.find((t) => t.toLowerCase() === get("town").toLowerCase()) ?? "other";
         funnelEvents.aiCheckRequestSent({ ref: source.ref, town });
         setDone({ title: "Your check is booked.", text: "We run it, read it ourselves, and email you the report within 2 business days." });
       }
@@ -159,7 +159,7 @@ export function AiCheck({ full: typedFull, nextRun: typedNextRun }: { full: bool
       {field("town", "Town", { auto: "address-level2", list: "ai-towns", max: LIMITS.town })}
       {field("mainService", "What do you do?", { hint: "Plumber", max: LIMITS.services })}
       <datalist id="ai-towns">
-        {gardenRouteTowns.map((t) => (
+        {suggestedTowns.map((t) => (
           <option key={t} value={t} />
         ))}
       </datalist>
