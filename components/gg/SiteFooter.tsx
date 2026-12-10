@@ -103,6 +103,9 @@ export function SiteFooter({ ruled = false, stickyBar = false }: { ruled?: boole
             <a className="gg-text-link" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
               Instagram
             </a>
+            <a className="gg-text-link" href="https://www.linkedin.com/company/goodground-za" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
             <a className="gg-text-link" href={FACEBOOK} target="_blank" rel="noopener noreferrer">
               Facebook
             </a>

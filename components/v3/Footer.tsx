@@ -78,6 +78,13 @@ export function Footer() {
               <li>
                 <Link href="/faq">FAQ</Link>
               </li>
+              {site.socials.map((s) => (
+                <li key={s.platform}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer">
+                    {s.name}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </nav>

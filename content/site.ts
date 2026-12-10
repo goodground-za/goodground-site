@@ -51,7 +51,9 @@ export const site = {
   socials: [
     { platform: "facebook", name: "Facebook", href: "https://www.facebook.com/share/14jTaX4tHhU/" },
     { platform: "instagram", name: "Instagram", href: "https://www.instagram.com/goodground.company" },
-  ] as { platform: "facebook" | "instagram"; name: string; href: string }[],
+    // Company page created 2026-12-10 (the bare /company/goodground slug belongs to an unrelated NZ business).
+    { platform: "linkedin", name: "LinkedIn", href: "https://www.linkedin.com/company/goodground-za" },
+  ] as { platform: "facebook" | "instagram" | "linkedin"; name: string; href: string }[],
 } as const;
 
 /**
