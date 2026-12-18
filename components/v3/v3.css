@@ -2736,31 +2736,10 @@
   margin-bottom: clamp(48px, 6vw, 88px);
 }
 .v3-who {
-  display: grid;
-  grid-template-columns: 1fr 0.7fr;
-  gap: 40px;
-  align-items: center;
+  max-width: 760px;
 }
 .v3-who .lead-txt {
   margin-top: 20px;
-}
-.v3-who .face {
-  aspect-ratio: 4 / 5;
-  max-height: 440px;
-  border-radius: 28px;
-  border: 3px dashed rgb(75 26 154 / 0.35);
-  display: grid;
-  place-items: center;
-  text-align: center;
-  font-weight: 600;
-}
-@media (max-width: 800px) {
-  .v3-who {
-    grid-template-columns: 1fr;
-  }
-  .v3-who .face {
-    max-width: 320px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .v3-grounds > li,

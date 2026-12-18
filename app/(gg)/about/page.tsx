@@ -77,17 +77,8 @@ export default function AboutPage() {
       <Sec tone="lav" label="Why we started">
         <Lines as="p" text="Too many websites look good and do nothing./We started GoodGround to fix that." className="v3-say" />
         <div className="v3-who">
-          <div>
-            <h2 className="h-m">Based in George. Building websites for all of South Africa.</h2>
-            <p className="lead-txt">GoodGround was founded in 2026 by a web developer with more than 10 years in UX/UI, website and graphic design. Everything runs online, from the first call to launch day, so it makes no difference where your business is.</p>
-          </div>
-          <div className="face">
-            <p>
-              Founder photo
-              <br />
-              and name go here
-            </p>
-          </div>
+          <h2 className="h-m">Based in George. Building websites for all of South Africa.</h2>
+          <p className="lead-txt">GoodGround was founded in 2026 by a web developer with a background in UX/UI, website and graphic design. Everything runs online, from the first call to launch day, so it makes no difference where your business is.</p>
         </div>
       </Sec>
 
