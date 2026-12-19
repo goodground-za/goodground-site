@@ -67,9 +67,9 @@ export default function HomePage() {
             <path d="M0 520V190C120 70 330 40 470 120c90 50 140 130 230 140 140 15 200-110 340-120 140-10 260 120 400 190v190Z" />
           </svg>
           <div className="in">
-            <Lines as="h1" text="Web design,/start to finish*" />
+            <Lines as="h1" text="Websites that/show your work*" />
             <p className="foot" data-reveal style={{ "--d": "450ms" } as React.CSSProperties}>
-              *AI-assisted. One team plans it, builds it, launches it and looks after it, for businesses anywhere in South Africa.
+              *For renovators and trades first, and any local business in South Africa. We plan, build, launch and look after it, with help from AI.
             </p>
             <div className="go" data-reveal style={{ "--d": "600ms" } as React.CSSProperties}>
               <Link className="v3-btn lime lg" href="/start-project">
@@ -195,7 +195,7 @@ export default function HomePage() {
 
         {/* Industries */}
         <section className="v3-trades" aria-labelledby="v3-trades-h">
-          <p id="v3-trades-h">We build for local businesses of every kind</p>
+          <p id="v3-trades-h">Renovators and trades first, and local businesses of every kind</p>
           <div className="v3-marquee">
             <ul className="track">
               {[0, 1].map((copy) =>

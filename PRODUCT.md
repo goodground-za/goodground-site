@@ -18,6 +18,8 @@ GoodGround is a website studio in George, on the Garden Route (Western Cape), fo
 
 ## Who sees it, and where
 
+**Lead with renovators and trades** (decided 19 December 2026); the site still serves every small business.
+
 **The buyer.** An owner of a small South African business: a trade, a practice, a shop, a services firm. They have no site, or one that looked fine and did nothing. They have been quoted R40 to R80k upfront by an agency and flinched. They are asking two questions:
 
 1. Can these people actually build the thing?

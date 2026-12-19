@@ -386,19 +386,19 @@ type IndustryDef = {
 
 const INDUSTRIES: Record<string, IndustryDef> = {
   "trades-and-home-services": {
-    kick: "Websites for trades and home services",
+    kick: "Websites for renovators and home trades",
     tone: "ink",
-    h1: "They look you up/before they call.",
-    lead: "Websites for electricians, plumbers and builders.",
+    h1: "Show the work./Get the call.",
+    lead: "Websites for renovators, builders, electricians and plumbers.",
     photo: { src: "/v3/card-plumber.webp", alt: "A plumber checking his phone in the back of his van" },
     points: [
-      ["Found in every town you cover.", "A page for each service and each area you work in."],
+      ["Your finished jobs.", "Before and after, so people see your work before they call."],
       ["Made for one thumb.", "Fast on a phone, with your number always in reach."],
-      ["Reviews up front.", "Your Google reviews, right on the page."],
+      ["Add your latest job.", "Send us the photos. That is one of your monthly changes."],
     ],
     faqTitle: "Trades/ask us.",
     faq: [
-      ["Can you show my whole service area?", "Yes. We build the site around every town you cover."],
+      ["Can you show my whole service area?", "Yes. We list every town you work in. A separate page for each service comes with the Plus plan."],
       ["Can people ask for a callout on the site?", "Yes, with a short form and a number they can tap."],
       PAY,
     ],
