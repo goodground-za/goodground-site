@@ -246,7 +246,7 @@ const SERVICES: Record<string, ServiceDef> = {
     ],
     offer: {
       title: "Already have/a website?",
-      text: "Advanced SEO starts at R3 000. We check your site first.",
+      text: "We check your site first, then send you a price.",
       go: { label: "Check my site", href: "/start-project?intent=seo-audit&service=not-sure&ref=service-seo" },
     },
     faq: [
