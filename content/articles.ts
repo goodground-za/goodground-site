@@ -698,7 +698,7 @@ export const articles: Article[] = [
       },
       {
         type: "p",
-        text: "Here are the mistakes we see most often, roughly in order of how much damage they do.",
+        text: "Here are the common mistakes, roughly in order of how much damage they do.",
       },
 
       { type: "h2", text: "1. Building a brochure when you needed a salesperson" },
@@ -968,7 +968,7 @@ export const articles: Article[] = [
       { type: "h2", text: "Start with the ground, not the decoration" },
       {
         type: "p",
-        text: "If there is one mistake we see again and again, it is treating a website as decoration. Owners ask for something that looks impressive, when what they actually need is something that works: a clear structure, a message a stranger understands in seconds, and an obvious next step. A logo without strategy has little value. A website without purpose rarely performs. The prettiness comes last, once the foundation underneath it is solid.",
+        text: "If there is one common mistake, it is treating a website as decoration. Owners ask for something that looks impressive, when what they actually need is something that works: a clear structure, a message a stranger understands in seconds, and an obvious next step. A logo without strategy has little value. A website without purpose rarely performs. The prettiness comes last, once the foundation underneath it is solid.",
       },
       {
         type: "quote",

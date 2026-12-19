@@ -57,7 +57,7 @@ const CHOICES: Record<PickKey, { ask: string; text?: string; list: Choice[] }> =
   },
   plan: {
     ask: "Pick your plot.",
-    text: "12-month plans. One month’s fee starts your build.",
+    text: "12-month plans, paid monthly or once off.",
     list: [
       { value: "local-start", name: "Start", text: "R950 a month", pages: 5 },
       { value: "local-plus", name: "Plus", text: "R1 750 a month", pages: 10 },
@@ -72,9 +72,9 @@ const ROUTES: Record<"local" | "custom", StepKey[]> = {
 };
 const NEXT = {
   local: [
-    ["1. We invoice", "One month’s fee, within 1 to 2 business days."],
+    ["1. We invoice", "Within 1 to 2 business days: one month’s fee, or 50% if you pay once off."],
     ["2. You brief us", "Once it’s paid, we send a short online brief."],
-    ["3. We build", "Your site is live in 10 to 15 working days."],
+    ["3. We build", "Built in 10 to 15 working days. It goes live once you approve it."],
   ],
   custom: [
     ["1. We reply", "Within 1 to 2 business days."],

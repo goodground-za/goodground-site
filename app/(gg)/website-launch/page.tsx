@@ -17,14 +17,14 @@ export const metadata: Metadata = {
 };
 
 const MONTHS: [string, string][] = [
-  ["Month 1: free", "You pay nothing."],
-  ["Month 2: paid", "Your deposit covers it."],
+  ["To start: R950", "Your deposit. It pays for month 2."],
+  ["Month 1: free", "Nothing more to pay."],
   ["Month 3: R950", "The same every month, to the end of your 12-month plan."],
 ];
 
 const FAQ: [string, string][] = [
   ["Who can get it?", "New businesses without a website. It’s not for redesigns."],
-  ["I have a Facebook page. Does that count?", "No. You can still get the offer."],
+  ["I have a Facebook page. Can I still get it?", "Yes. A Facebook page is not a website."],
   ["What do I pay to start?", "A deposit of R950. It pays for your second month."],
   ["What else is free?", "A business mailbox, for 12 months."],
   ["How many spaces are there?", "Two a month. When they’re gone, you join the waitlist."],

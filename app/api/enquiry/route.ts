@@ -534,7 +534,7 @@ function buildAutoReply(input: ReplyInput) {
       break;
     case "local-preview":
       subject = `We’ve got your plan request${first ? `, ${first}` : ""}`;
-      opening = `${hello} Your plan request is in, and a real person will read it. A monthly plan runs for 12 months, and the deposit that starts your build is one month’s fee.`;
+      opening = `${hello} Your plan request is in, and a real person will read it. A monthly plan runs for 12 months, and the deposit that starts your build is one month’s fee, or 50% if you pay once off.`;
       steps = LOCAL_NEXT_STEPS;
       closing = [sampleLink, { text: "Or ", url: `${site.url}/pricing#monthly`, label: "compare the monthly plans again" }];
       break;

@@ -200,7 +200,7 @@ export const localPlans: LocalPlan[] = [
       "Website up to 5 pages, built fast and polished by hand",
       ".co.za domain and hosting set up in your own name (hosting paid to the host)",
       "WhatsApp button and POPIA notices",
-      "Google Business Profile set up and verified",
+      "Google Business Profile set up, with help getting it verified",
       "Quarterly AI visibility snapshot",
       "1 change request a month",
     ],

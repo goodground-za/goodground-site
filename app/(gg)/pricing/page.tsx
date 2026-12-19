@@ -49,7 +49,7 @@ const DETAIL: { name: string; tone: Tone; who: string; plus?: string; items: [st
       ["Up to 5 pages", "Such as home, services and contact. Polished by hand, with POPIA notices."],
       ["Your web address", "A .co.za domain, registered in your name."],
       ["Hosting in your name", "We set it up in your own account, with daily backups. You pay the hosting company directly, usually about R100 a month."],
-      ["Google profile", "We set up and verify your Google Business Profile."],
+      ["Google profile", "We set up your Google Business Profile and help you get Google to verify it."],
       ["AI snapshot", "Every quarter, we check if AI assistants mention your business."],
       ["1 change a month", "New prices, photos or opening hours? Send them and we update the site."],
     ],
@@ -104,6 +104,7 @@ const FAQ: [string, string][] = [
   ["What if I cancel early?", "Plans run for 12 months. Cancel before then and you pay what is left of the website’s full price. Your hosting and domain are already in your name, so they stay with you."],
   ["Is hosting included?", "No. Your hosting is in your own name and you pay the hosting company directly, usually about R100 a month. We set it all up for you."],
   ["Can I add business email?", "Yes, R49 a month for each mailbox."],
+  ["What is Visibility Watch?", "The monthly AI visibility report on its own, R199 a month, for sites we’ve built."],
   ["What if I need something bigger?", "Ask us for a quote. Once you accept it, that’s the price."],
 ];
 

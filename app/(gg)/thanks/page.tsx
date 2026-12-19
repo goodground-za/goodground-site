@@ -47,7 +47,7 @@ type Copy = { got: string; next: [string, string][]; retry: string };
 const READ: [string, string] = ["We read it", "Within 1 to 2 business days."];
 const BUILD: [string, string] = ["We build", "Your site is ready in 10 to 15 working days."];
 const QUOTE: [string, string][] = [READ, ["We talk", "A short chat about what you need."], ["You get a price", "One fixed price, in writing."]];
-const PLAN: [string, string][] = [["You get an invoice", "Within 1 to 2 business days. The deposit is one month’s fee."], ["You tell us more", "A short form about your business."], BUILD];
+const PLAN: [string, string][] = [["You get an invoice", "Within 1 to 2 business days: one month’s fee, or 50% if you pay once off."], ["You tell us more", "A short form about your business."], BUILD];
 const CHECK: [string, string][] = [
   ["We run it", "We ask AI what your customers ask."],
   ["We read it", "A person checks the results."],

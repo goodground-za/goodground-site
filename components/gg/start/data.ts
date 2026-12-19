@@ -129,7 +129,7 @@ export const STEPS_LOCAL: StepDef[] = [
     key: "plan",
     label: "Plan",
     question: "Which plan?",
-    sub: "Every plan runs for 12 months. A deposit of one month’s fee starts your build.",
+    sub: "Every plan runs for 12 months. Pay monthly or once off.",
     kind: "plans",
     options: [
       ...localPlans.map((plan) => ({

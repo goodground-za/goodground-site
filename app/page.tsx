@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const TICKER = ["Anywhere in South Africa", "Domain in your name", "Hosting set up", "Google Business Profile", "Monthly changes", "AI visibility", "Daily backups", "Built in 10 to 15 days"];
+const TICKER = ["Anywhere in South Africa", "Domain in your name", "Hosting set up", "Google Business Profile", "Monthly changes", "AI visibility", "Daily backups", "Built in 10 to 15 working days"];
 
 const STEPS: Step[] = [
   { n: "01", name: "Brief", title: "Tell us about your business.", text: "We collect everything the site needs, and you get dates for every stage before we start.", tags: ["Short form", "A call with us", "Dates for every stage"], src: "/v3/step-brief-designer.webp", alt: "A café owner pointing at a page layout a GoodGround designer is sketching" },
@@ -30,7 +30,7 @@ const FACTS = [
   { tone: "lav", title: "Fast", big: "10–15", text: "working days to build your site, once we have your deposit and your brief.", src: "/v3/fact-contractor.webp", alt: "A building contractor showing a couple their plans on a tablet, with mountains behind" },
   { tone: "peach", title: "Yours", big: ".co.za", text: "Your domain and hosting are in your own name. If you ever leave, they stay with you.", src: "/v3/fact-cafe.webp", alt: "Two café owners laughing at something on their laptop" },
   { tone: "mint", title: "Looked after", big: "1–6", text: "changes a month, depending on your plan. New prices, photos or opening hours, done for you.", src: "/v3/fact-florist.webp", alt: "A florist making a protea bouquet beside her laptop" },
-  { tone: "butter", title: "Found", big: "Google", text: "Your Business Profile set up and verified, so people nearby find you, call you and visit.", src: "/v3/fact-mechanic.webp", alt: "Two mechanics in their workshop looking at a phone" },
+  { tone: "butter", title: "Found", big: "Google", text: "Your Business Profile set up, with help getting it verified, so people nearby find you, call you and visit.", src: "/v3/fact-mechanic.webp", alt: "Two mechanics in their workshop looking at a phone" },
 ];
 
 const INDUSTRIES = ["Trades", "Health", "Hospitality", "Professionals", "Non-profits", "Salons", "Builders", "Cafés"];
@@ -38,7 +38,7 @@ const INDUSTRIES = ["Trades", "Health", "Hospitality", "Professionals", "Non-pro
 const FAQ: [string, string][] = [
   ["What’s included?", "Your website, your Google Business Profile and changes every month."],
   ["Is hosting included?", "No. Your hosting is in your own name and you pay the hosting company directly, usually about R100 a month. We set it all up for you."],
-  ["What do I pay to start?", "One month’s fee as a deposit. No VAT is added."],
+  ["What do I pay to start?", "Paying monthly, one month’s fee as a deposit. Paying once off, 50%. No VAT is added."],
   ["How long does it take?", "10 to 15 working days, once we have your deposit and your brief."],
   ["What if I cancel early?", "Plans run for 12 months. Cancel before then and you pay what is left of the website’s full price. Your hosting and domain are already in your name, so they stay with you."],
 ];
@@ -80,7 +80,7 @@ export default function HomePage() {
               </a>
             </div>
             <p className="from" data-reveal style={{ "--d": "700ms" } as React.CSSProperties}>
-              From R950 a month on a 12-month plan.
+              From R950 a month on a 12-month plan, plus hosting.
             </p>
           </div>
         </section>
@@ -105,7 +105,7 @@ export default function HomePage() {
           <div className="in">
             <Lines text="Your website./Made simple." />
             <p className="lead" data-reveal>
-              GoodGround plans, builds, launches and looks after your website. For one monthly fee (just that).
+              GoodGround plans, builds, launches and looks after your website. One plan fee, paid monthly or once off. Hosting is separate, usually about R100 a month.
             </p>
             <div data-reveal>
               <a className="v3-btn lime" href="#how">
@@ -118,7 +118,7 @@ export default function HomePage() {
                 From R950
                 <br />a month*
               </p>
-              <p className="small">*12-month plan. No VAT added.</p>
+              <p className="small">*12-month plan. Hosting extra. No VAT added.</p>
             </aside>
           </div>
           <div className="words">

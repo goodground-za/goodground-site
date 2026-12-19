@@ -29,7 +29,7 @@ const schema = {
 const STEPS: { tone: Tone; n: string; title: string; text: string; you: string; get: string; src: string; alt: string }[] = [
   { tone: "lav", n: "01", title: "Brief", text: "We send a short form and go through it with you on a call.", you: "Tell us about your business.", get: "Dates for every stage.", src: "/v3/step-brief-designer.webp", alt: "A café owner pointing at a page layout a GoodGround designer is sketching" },
   { tone: "butter", n: "02", title: "Plan", text: "We map the page layout and the design direction in Figma.", you: "Comment on it, right on the page.", get: "A layout you can see before we build.", src: "/v3/step-plan.webp", alt: "A guesthouse owner pointing at a website layout on a large screen" },
-  { tone: "ink", n: "03", title: "Set up", text: "We put your domain, hosting and backend in place.", you: "Share your logins if you already have a domain.", get: "A domain in your own name.", src: "/v3/step-setup.webp", alt: "A surf school owner on a laptop outside her surfboard shed by the sea" },
+  { tone: "ink", n: "03", title: "Set up", text: "We put your domain, hosting and backend in place.", you: "If you already have a domain, add us as a user. Never send passwords.", get: "A domain in your own name.", src: "/v3/step-setup.webp", alt: "A surf school owner on a laptop outside her surfboard shed by the sea" },
   { tone: "mint", n: "04", title: "Build and test", text: "We build on a private test site and check it on phones, tablets and desktops.", you: "Open the link and send us your changes.", get: "A finished site only you can see.", src: "/v3/step-build.webp", alt: "A website being built on a laptop, with the phone version beside it" },
   { tone: "peach", n: "05", title: "Launch", text: "We push it live when you say yes.", you: "Approve it.", get: "A complete handoff pack.", src: "/v3/step-launch.webp", alt: "A salon owner smiling at her new website on her phone" },
 ];
@@ -41,7 +41,7 @@ export default function ProcessPage() {
     <Page close={<Close title="Ready when/you are." />}>
       <BreadcrumbSchema trail={[{ name: "Our process", path }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Hero tone="lav" kick="Our web design process" title="Live in 10 to 15/working days." lead="Counted from the day we have your deposit and your brief. Five stages, and you know the date of each one before we start." />
+      <Hero tone="lav" kick="Our web design process" title="Built in 10 to 15/working days." lead="Counted from the day we have your deposit and your brief. Five stages, and you know the date of each one before we start. Your site goes live when you approve it." />
 
       <Sec tone="white" className="tight" label="The five stages">
         <ol className="v3-stages">

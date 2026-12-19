@@ -7,6 +7,6 @@ export const contentType = OG_CONTENT_TYPE;
 export default async function Image() {
   return renderOgCard({
     eyebrow: "Our process",
-    title: "Live in 10 to 15 working days.",
+    title: "Built in 10 to 15 working days.",
   });
 }
