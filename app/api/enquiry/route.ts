@@ -172,7 +172,9 @@ export async function POST(request: Request) {
     return bad(400);
   }
 
-  const kind: FormKind = (FORM_KINDS as string[]).includes(get("formType")) ? (get("formType") as FormKind) : "start-project";
+  const asked: FormKind = (FORM_KINDS as string[]).includes(get("formType")) ? (get("formType") as FormKind) : "start-project";
+  // A page loaded before the offer closed can still post the offer form: take it as a plan enquiry.
+  const kind: FormKind = asked === "new-business-offer" && !newBusinessOffer.open ? "local-preview" : asked;
 
   const done = (extra: { copy: boolean; name: string; email: string; result?: EnquiryResponse["result"]; message?: string; business?: string; date?: string }) => {
     if (wantsJson) {

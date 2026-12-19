@@ -6,6 +6,7 @@ import { FAQSchema } from "@/components/Schema";
 import { formatRand } from "@/components/gg/format";
 import { Plans } from "@/components/v3/Plans";
 import { Close, Faq, Hero, Lines, Page, Review, Sec, type Tone } from "@/components/v3/ui";
+import { newBusinessOffer } from "@/content/newBusinessOffer";
 import { localPlans, planTotal } from "@/content/pricing";
 import { site } from "@/content/site";
 import { pageSocialMeta } from "@/lib/metadata";
@@ -185,24 +186,26 @@ export default function PricingPage() {
         </div>
       </Sec>
 
-      <Sec tone="white" className="tight" label="New business offer">
-        <div className="v3-panel t-butter v3-offer" data-reveal>
-          <Lines text="New business?/First month free." className="h-l" />
-          <div>
-            <p className="lead-txt">
-              On the Start plan, with a business mailbox free for 12 months. Two new businesses a month.
-            </p>
-            <div className="go">
-              <Link className="v3-btn ink" href="/start-project?offer=new-business&ref=pricing-monthly">
-                Claim the offer
-              </Link>
-              <Link className="v3-link" href="/website-launch">
-                See how it works
-              </Link>
+      {newBusinessOffer.open && (
+        <Sec tone="white" className="tight" label="New business offer">
+          <div className="v3-panel t-butter v3-offer" data-reveal>
+            <Lines text="New business?/First month free." className="h-l" />
+            <div>
+              <p className="lead-txt">
+                On the Start plan, with a business mailbox free for 12 months. Two new businesses a month.
+              </p>
+              <div className="go">
+                <Link className="v3-btn ink" href="/start-project?offer=new-business&ref=pricing-monthly">
+                  Claim the offer
+                </Link>
+                <Link className="v3-link" href="/website-launch">
+                  See how it works
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
-      </Sec>
+        </Sec>
+      )}
 
       <Sec tone="lav" id="custom" label="Custom builds">
         <div className="v3-head">

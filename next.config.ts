@@ -83,6 +83,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The New Business Offer is closed (content/newBusinessOffer.ts). Temporary.
+      { source: "/website-launch", destination: "/pricing", permanent: false },
       // Ad management is quoted privately for now (19 December 2026), so its pages
       // are parked. Temporary redirects: the pages may come back.
       { source: "/services/google-ads", destination: "/services", permanent: false },

@@ -46,10 +46,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes: { path: string; priority: number; file: string }[] = [
     { path: "", priority: 1, file: "app/page.tsx" },
     { path: "/pricing", priority: 0.95, file: "app/(gg)/pricing/page.tsx" },
-    // The New Business Offer (same URL as the retired Website Launch promotion).
-    // Its two confirmation routes are deliberately absent: both are noindex
-    // transactional endpoints. /launch-offer-intake-form was retired and 308s here.
-    { path: "/website-launch", priority: 0.9, file: "content/websiteLaunch.ts" },
     { path: "/services", priority: 0.9, file: "app/(gg)/services/page.tsx" },
     ...servicePages.filter(({ slug }) => slug !== "google-ads" && slug !== "meta-ads").map(({ slug }) => ({ path: `/services/${slug}`, priority: 0.8, file: "content/servicePages.ts" })),
     // AI visibility check and monthly report (v2). A service page under /services, not in servicePages.

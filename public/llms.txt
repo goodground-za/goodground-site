@@ -18,7 +18,6 @@
 - Full Service: for custom designs, month to month, priced in a quote.
 - Care Plan: for custom-build clients after launch, a monthly retainer priced per site, with 30 days’ notice.
 - Add-ons for the plans: AI Visibility Fix Pack R2 950 once-off (R1 450 on Plus, included in Pro), Visibility Watch R199 a month (the monthly AI Visibility Report on its own, for sites GoodGround has built), and business email R49 a month per mailbox.
-- New Business Offer, for businesses going online for the first time: the first month of Start free, plus a business mailbox free for 12 months. A one-month deposit is paid to start the build and is credited against the second month. Two spaces are available each month. Redesigns and replacements are not part of this offer.
 
 ## Pages
 
@@ -35,7 +34,6 @@
   - [Professional and consulting](https://www.goodground.co.za/services/professional-and-consulting)
   - [Non-profits and community](https://www.goodground.co.za/services/non-profits-and-community)
 - [Pricing](https://www.goodground.co.za/pricing): The three monthly plans, compared.
-- [New Business Offer](https://www.goodground.co.za/website-launch): First month of Start free for new businesses, with this month's availability.
 - [Process](https://www.goodground.co.za/process): How a project runs step by step: what we do, what we need from you, how long it takes and when you pay.
 - [Projects](https://www.goodground.co.za/work): Case studies, each ending in numbers measured on the live site, with instructions to check them.
   - [Renovation Solutions](https://www.goodground.co.za/work/renovation-solutions): Client website for a Brackenfell renovation contractor, with photo galleries for five real projects, before and after sliders, area pages and a quote form. Lighthouse 100 for accessibility, best practices and SEO.

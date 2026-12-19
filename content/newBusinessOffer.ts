@@ -17,6 +17,8 @@
  */
 
 export const newBusinessOffer = {
+  /** Closed on 19 December 2026. While false, nothing public shows or accepts the offer. */
+  open: false as boolean,
   name: "New Business Offer",
   /** Slug of the localPlans entry the offer applies to. */
   planSlug: "local-start",

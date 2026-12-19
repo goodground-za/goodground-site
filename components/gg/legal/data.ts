@@ -382,7 +382,7 @@ const planList = localPlans.map(
   (p) => `${p.name} (${formatRand(planTotal(p.monthly))}, or ${formatRand(p.monthly)} a month for 12 months)`,
 );
 
-export const termsSections: TermsSection[] = [
+const allTermsSections: TermsSection[] = [
   {
     id: "terms-about",
     n: "01",
@@ -591,6 +591,11 @@ export const termsSections: TermsSection[] = [
       "We may update these terms. Changes apply to new plans and quotes, never to a plan or contract that has already started.",
   },
 ];
+
+/** The offer's clause only shows while the offer is open; numbering follows what shows. */
+export const termsSections: TermsSection[] = allTermsSections
+  .filter((s) => newBusinessOffer.open || s.id !== "terms-offer")
+  .map((s, i) => ({ ...s, n: String(i + 1).padStart(2, "0") }));
 
 export const docOf = (id: string): DocKey | null => {
   if (noticeSections.some((s) => s.id === id)) return "notice";

@@ -1,3 +1,4 @@
+import { newBusinessOffer } from "@/content/newBusinessOffer";
 import { formatRand } from "@/components/gg/format";
 import { localPlanBySlug, buildTime, planDepositFor } from "@/content/pricing";
 
@@ -100,6 +101,8 @@ export function resolvePlanOffer(planRaw: unknown, offerRaw: unknown): { plan?: 
   if (planRaw === "launch") offer ??= "new-business";
   else if (planRaw === "launch-waitlist") offer ??= "new-business-waitlist";
   if (offer) plan = "local-start";
+  // A link to a closed offer still opens the Start plan, without the offer.
+  if (!newBusinessOffer.open) offer = undefined;
   return { plan, offer };
 }
 

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Form
 import { mailtoFor, postEnquiry } from "@/components/gg/enquiry";
 import { packageName, parseArrival, type Answers, type Context } from "@/components/gg/start/data";
 import { useLiveCounters, type LiveOffer } from "@/components/gg/useLiveCounters";
+import { newBusinessOffer } from "@/content/newBusinessOffer";
 import { suggestedTowns, site } from "@/content/site";
 import { funnelEvents, trackEvent } from "@/lib/analytics";
 import { EMAIL_RE, LIMITS, WEBSITE_RE, firstName } from "@/lib/enquiryShared";
@@ -144,7 +145,7 @@ export function StartJourney({ spots: typed }: { spots: LiveOffer }) {
   const route = ROUTES[track];
   const now = route[step];
   const sent = state === "sent";
-  const offer = context.offer && (!answers.service || track === "local") ? (spots.soldOut ? "new-business-waitlist" : "new-business") : undefined;
+  const offer = newBusinessOffer.open && context.offer && (!answers.service || track === "local") ? (spots.soldOut ? "new-business-waitlist" : "new-business") : undefined;
 
   /* Arrival: the link first, then whatever this tab saved. Read after load, so the page itself stays static. */
   useEffect(() => {
