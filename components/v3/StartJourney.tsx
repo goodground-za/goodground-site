@@ -532,12 +532,7 @@ export function StartJourney({ spots: typed }: { spots: LiveOffer }) {
                     Start over
                   </button>
                 </div>
-              ) : (
-                <figure className="quote">
-                  <blockquote>“Communication was excellent, everything was clearly explained, and we always knew where the project stood.”</blockquote>
-                  <figcaption>Roam Local, Google review</figcaption>
-                </figure>
-              )}
+              ) : null}
             </div>
           )}
 

@@ -12,7 +12,7 @@ register: brand
 
 GoodGround is a website studio in George, on the Garden Route (Western Cape), founded in 2026. This is its own marketing site, and it is also the portfolio: a studio selling hand-built websites cannot have a site that looks templated.
 
-**Proof is real and still small.** `/work` shows actual client projects (`content/caseStudies.ts`) and there is one real client review (Roam Local, shown by the `Review` component). Everything else that agency sites lean on (client counts, logos, ratings) does not exist yet and must not be invented.
+**Proof is real and still small.** `/work` shows actual client projects (`content/caseStudies.ts`). No client review is shown at present. Everything else that agency sites lean on (client counts, logos, ratings) does not exist yet and must not be invented.
 
 **Pricing is public.** Every plan shows its full price and its monthly price on the page. Most competitors hide their prices, so this is a genuine wedge.
 
@@ -53,7 +53,7 @@ Every public form posts to `/api/enquiry` with a formType: `start-project` (the 
 
 - **Make the price and how to pay it unmistakable.** One price per plan, shown in full or monthly, with the deposit rule right next to it. A monthly plan must never read as an open-ended subscription: it is a 12-month plan.
 - **Prove craft through the build itself.** Motion, speed and detail are the case study. Targets: LCP under 2.5s, CLS 0, Lighthouse Accessibility, Best Practices and SEO 100.
-- **Stay honest.** Real projects and the one real review only. Where proof doesn't exist, show nothing.
+- **Stay honest.** Real projects and real reviews only. Where proof doesn't exist, show nothing.
 - **Work on a phone first.**
 
 ## Tone of voice

@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
-import { testimonials } from "@/content/testimonials";
 import { v3Fonts } from "./fonts";
 import { Footer } from "./Footer";
 import { Motion } from "./Motion";
@@ -187,42 +186,10 @@ export function Faq({ title = "Got questions?", items, more = true, id }: { titl
   );
 }
 
-/** The Roam Local Google review, verbatim, linked to the listing. */
-export function Review({ line = "pull" }: { line?: "pull" | "comms" }) {
-  const r = testimonials[0];
-  const text = line === "pull" ? r.pullQuote : r.excerpt[1];
-  return (
-    <section className="v3-said">
-      <div className="in">
-        <figure className="panel" data-reveal>
-          <p className="stars" role="img" aria-label="Five stars">
-            {[0, 1, 2, 3, 4].map((s) => (
-              <span key={s} aria-hidden="true" style={vars({ "--i": s })}>
-                ★
-              </span>
-            ))}
-          </p>
-          <div>
-            <p className="h">What clients say</p>
-            <blockquote>
-              <p>“{text}”</p>
-            </blockquote>
-            <figcaption>
-              <span className="av" aria-hidden="true">
-                RL
-              </span>
-              <span>
-                <strong>{r.author}</strong>
-                <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer">
-                  Google review<span className="sr"> (opens in a new tab)</span>
-                </a>
-              </span>
-            </figcaption>
-          </div>
-        </figure>
-      </div>
-    </section>
-  );
+/** No client review is shown at present (19 December 2026). */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function Review(_props: { line?: "pull" | "comms" }) {
+  return null;
 }
 
 /** Small uppercase label above a heading. */
