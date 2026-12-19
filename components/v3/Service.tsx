@@ -510,7 +510,7 @@ export function Industry({ slug }: { slug: string }) {
   return (
     <Page close={<Close title={p.close} />}>
       <ServiceData name={entry.title} description={entry.metaDescription} path={path} faq={p.faq} />
-      <ServiceTop tone={p.tone} kick={p.kick} h1={p.h1} lead={p.lead} go={go} from="From R950 a month, on a 12-month plan." icon={p.icon} photo={p.photo} />
+      <ServiceTop tone={p.tone} kick={p.kick} h1={p.h1} lead={p.lead} go={go} from="From R950 a month, on a 12-month plan, plus hosting." icon={p.icon} photo={p.photo} />
       <Points items={p.points} />
       {slug === "trades-and-home-services" ? <Built /> : <Review />}
       <Detail

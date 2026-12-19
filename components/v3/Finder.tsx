@@ -52,7 +52,7 @@ export function Finder() {
         <p className="big" key={plan.slug}>
           {formatRand(plan.monthly)}
         </p>
-        <p>a month, on a 12-month plan</p>
+        <p>a month, on a 12-month plan, plus hosting</p>
         <Link className="v3-btn lime" href={`/start-project?plan=${plan.slug}`}>
           Choose {short}
         </Link>
