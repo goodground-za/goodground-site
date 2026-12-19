@@ -7,7 +7,6 @@
 - Website development: custom-coded websites, built mobile-first and made to grow with a business.
 - Website redesign, UX and design: sites structured around how customers actually decide.
 - SEO: foundations in every build, with Advanced SEO available as an add-on.
-- Google Ads and Meta (Facebook and Instagram) Ads management.
 - Full Service: the website build plus hosting, mailboxes, ongoing SEO, updates and maintenance, for one monthly price.
 - AI visibility: a free check (by request, one per business) of how often ChatGPT, Gemini and Google’s AI recommend a local business, and a monthly AI Visibility Report with the Plus and Pro plans. A person runs every check; there is no instant scanner and no guaranteed result.
 
@@ -25,8 +24,6 @@
 
 - [Home](https://www.goodground.co.za/): Website development in South Africa, on a monthly plan.
 - [Services](https://www.goodground.co.za/services): Every service in depth, how they fit together, and what is included in every build.
-  - [Google Ads](https://www.goodground.co.za/services/google-ads)
-  - [Meta Ads](https://www.goodground.co.za/services/meta-ads)
   - [AI visibility](https://www.goodground.co.za/services/ai-visibility): Does AI recommend your business? How the free check works, a sample report (example data), and how we report without fake scores.
   - [Website redesign](https://www.goodground.co.za/services/website-redesign)
   - [SEO](https://www.goodground.co.za/services/seo)
@@ -53,7 +50,7 @@
   - [Why hand-coded websites beat drag-and-drop builders](https://www.goodground.co.za/insights/hand-coded-websites-vs-drag-and-drop-builders)
   - [The biggest website mistakes South African SMEs make](https://www.goodground.co.za/insights/biggest-website-mistakes-south-african-smes-make)
   - [Why every small business in South Africa needs a website](https://www.goodground.co.za/insights/why-small-businesses-in-south-africa-need-a-website)
-- [FAQ](https://www.goodground.co.za/faq): Monthly plans and AI visibility, payment options, scope, timelines and the ads services, answered directly.
+- [FAQ](https://www.goodground.co.za/faq): Monthly plans and AI visibility, payment options, scope and timelines, answered directly.
 - [Start a project](https://www.goodground.co.za/start-project): Project enquiry form.
 - [Contact](https://www.goodground.co.za/contact): Get in touch.
 - [Legal](https://www.goodground.co.za/legal): Legal notice, privacy policy (POPIA) and terms.

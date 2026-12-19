@@ -51,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // transactional endpoints. /launch-offer-intake-form was retired and 308s here.
     { path: "/website-launch", priority: 0.9, file: "content/websiteLaunch.ts" },
     { path: "/services", priority: 0.9, file: "app/(gg)/services/page.tsx" },
-    ...servicePages.map(({ slug }) => ({ path: `/services/${slug}`, priority: 0.8, file: "content/servicePages.ts" })),
+    ...servicePages.filter(({ slug }) => slug !== "google-ads" && slug !== "meta-ads").map(({ slug }) => ({ path: `/services/${slug}`, priority: 0.8, file: "content/servicePages.ts" })),
     // AI visibility check and monthly report (v2). A service page under /services, not in servicePages.
     { path: "/services/ai-visibility", priority: 0.85, file: "content/aiVisibility.ts" },
     ...industryPages.map(({ slug }) => ({ path: `/services/${slug}`, priority: 0.75, file: "content/industryPages.ts" })),

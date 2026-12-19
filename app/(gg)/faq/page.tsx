@@ -6,7 +6,7 @@ import { Close, Faq, Hero, Page } from "@/components/v3/ui";
 import { pageSocialMeta } from "@/lib/metadata";
 
 const title = { absolute: "Frequently Asked Questions | GoodGround" };
-const description = "Short answers about website plans, prices, deposits, timelines, SEO and ads, before you start with GoodGround.";
+const description = "Short answers about website plans, prices, deposits, timelines and SEO, before you start with GoodGround.";
 const path = "/faq";
 
 export const metadata: Metadata = {
@@ -43,15 +43,6 @@ const GROUPS: { title: string; items: [string, string][] }[] = [
       ["Can you get me to number one?", "Nobody honest can promise that."],
       ["Does AI recommend my business?", "We can check. The first one is free."],
       ["Do you work outside George?", "Yes. We build websites for businesses all over South Africa, and the whole process runs online."],
-    ],
-  },
-  {
-    title: "Ads.",
-    items: [
-      ["How much should I spend?", "Start with what you’re comfortable with. Spend more only when it pays off."],
-      ["Google or Meta?", "Google reaches people who are searching. Meta reaches them before they search."],
-      ["Is there a long contract?", "Not for ads. It’s month to month, with 30 days’ notice."],
-      ["Who owns the ad account?", "You do, always."],
     ],
   },
 ];

@@ -39,7 +39,6 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
       { label: "Monthly plans", href: "/pricing#monthly" },
       { label: "SEO", href: "/services/seo" },
       { label: "AI visibility", href: "/services/ai-visibility", badge: "NEW" },
-      { label: "Google & Meta Ads", short: "Ads", href: "/services/google-ads" },
     ],
   },
 ];

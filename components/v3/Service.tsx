@@ -213,8 +213,6 @@ const articleLinks = (slugs: string[] = []): Link2[] =>
 const SERVICE_LINKS: Record<string, Link2> = {
   "website-development": { label: "Website plans and prices", href: "/pricing" },
   "seo-foundations": { label: "SEO services", href: "/services/seo" },
-  "google-ads": { label: "Google Ads management", href: "/services/google-ads" },
-  "meta-ads": { label: "Facebook and Instagram ads", href: "/services/meta-ads" },
   "ux-design": { label: "UX and UI design", href: "/services/ux-design" },
 };
 

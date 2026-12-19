@@ -83,6 +83,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Ad management is quoted privately for now (19 December 2026), so its pages
+      // are parked. Temporary redirects: the pages may come back.
+      { source: "/services/google-ads", destination: "/services", permanent: false },
+      { source: "/services/meta-ads", destination: "/services", permanent: false },
       // Website Care Plans was retired 2026-08-25 and replaced by the Full
       // Service monthly package, which lives on /pricing rather than its own
       // service page — permanent redirect so the old indexed/bookmarked URL

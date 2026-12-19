@@ -9,7 +9,7 @@ import { services } from "@/content/services";
 import { pageSocialMeta } from "@/lib/metadata";
 
 const title = { absolute: "Website Development Services in South Africa | GoodGround" };
-const description = "Monthly website plans, custom websites, redesigns, SEO, AI visibility, and Google and Meta ads. One South African team, from R950 a month.";
+const description = "Monthly website plans, custom websites, redesigns, SEO and AI visibility. One South African team, from R950 a month.";
 const path = "/services";
 
 export const metadata: Metadata = {
@@ -38,8 +38,6 @@ const GROUPS: { tone: Tone; title: string; rows: Row[] }[] = [
     rows: [
       ["SEO", "Basics in every site", "/services/seo"],
       ["AI visibility", "Free check", "/services/ai-visibility"],
-      ["Google Ads", "Month to month", "/services/google-ads"],
-      ["Meta Ads", "Month to month", "/services/meta-ads"],
     ],
   },
   {
@@ -56,7 +54,7 @@ export default function ServicesPage() {
     <Page close={<Close />}>
       <BreadcrumbSchema trail={[{ name: "Services", path }]} />
       <ServicesSchema services={services} />
-      <Hero tone="ink" kick="Web design and marketing services" title="What/we do." lead="Websites, and everything that gets them found." />
+      <Hero tone="ink" kick="Web design and SEO services" title="What/we do." lead="Websites, and everything that gets them found." />
       {GROUPS.map((g, gi) => (
         <Sec key={g.title} tone={g.tone} label={g.title.replace("/", " ")}>
           <div className="v3-split">
